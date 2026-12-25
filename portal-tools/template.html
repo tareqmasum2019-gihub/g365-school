@@ -46,6 +46,7 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad);border-width:2px}
 .num{font-weight:700;font-size:20px;letter-spacing:.5px}
 .note{font-size:14px;color:var(--muted)}
 
+.apkbar{max-width:620px;margin:10px auto 0;padding:0 14px}.apkbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;background:#e8f3ec;color:#0e5a2d;border:1.5px solid #1f7d47;font-weight:700;text-decoration:none;font-size:.92rem}.apkbar small{display:block;text-align:center;color:#5b6b60;font-size:.72rem;margin-top:4px}
 .tabs2{display:flex;gap:8px;max-width:620px;margin:0 auto;padding:12px 14px 0}
 .tab2{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:48px;font-weight:700;font-size:15px;cursor:pointer}
 .tab2.on{background:var(--head);color:#fff;border-color:var(--gold);box-shadow:0 3px 0 var(--gold)}
@@ -71,6 +72,8 @@ table.rt th{color:var(--muted);font-weight:600;font-size:13px}
   <div class="sub">Admission &amp; Student Updates</div>
 </header>
 
+<div class="apkbar" id="apkbar" hidden><a href="https://github.com/tareqmasum2019-gihub/g365-school/raw/main/android/G365-School.apk">📱 Android অ্যাপ ডাউনলোড করুন</a><small>ইনস্টলের সময় "অজানা উৎস" জিজ্ঞেস করলে Allow দিন</small></div>
+<script>(function(){try{var u=navigator.userAgent||"";if(/Android/i.test(u)&&!/; wv\)/.test(u)&&!/Version\/[\d.]+ Chrome/.test(u))document.getElementById("apkbar").hidden=false}catch(e){}})()</script>
 <div class="tabs2"><button class="tab2 on" id="tAdm" type="button">📝 ভর্তি</button><button class="tab2" id="tPor" type="button">📊 সন্তানের আপডেট</button></div>
 
 <main>

@@ -46,6 +46,7 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad);border-width:2px}
 .num{font-weight:700;font-size:20px;letter-spacing:.5px}
 .note{font-size:14px;color:var(--muted)}
 
+.apkbar{max-width:620px;margin:10px auto 0;padding:0 14px}.apkbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;background:#e8f3ec;color:#0e5a2d;border:1.5px solid #1f7d47;font-weight:700;text-decoration:none;font-size:.92rem}.apkbar small{display:block;text-align:center;color:#5b6b60;font-size:.72rem;margin-top:4px}
 .tabs2{display:flex;gap:8px;max-width:620px;margin:0 auto;padding:12px 14px 0}
 .tab2{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:48px;font-weight:700;font-size:15px;cursor:pointer}
 .tab2.on{background:var(--head);color:#fff;border-color:var(--gold);box-shadow:0 3px 0 var(--gold)}
@@ -71,6 +72,8 @@ table.rt th{color:var(--muted);font-weight:600;font-size:13px}
   <div class="sub">Admission &amp; Student Updates</div>
 </header>
 
+<div class="apkbar" id="apkbar" hidden><a href="https://github.com/tareqmasum2019-gihub/g365-school/raw/main/android/G365-School.apk">📱 Android অ্যাপ ডাউনলোড করুন</a><small>ইনস্টলের সময় "অজানা উৎস" জিজ্ঞেস করলে Allow দিন</small></div>
+<script>(function(){try{var u=navigator.userAgent||"";if(/Android/i.test(u)&&!/; wv\)/.test(u)&&!/Version\/[\d.]+ Chrome/.test(u))document.getElementById("apkbar").hidden=false}catch(e){}})()</script>
 <div class="tabs2"><button class="tab2 on" id="tAdm" type="button">📝 ভর্তি</button><button class="tab2" id="tPor" type="button">📊 সন্তানের আপডেট</button></div>
 
 <main>
@@ -274,7 +277,7 @@ $("again").addEventListener("click", ()=>{
   $("doneView").hidden = true; $("formView").hidden = false; window.scrollTo(0,0);
 });
 </script>
-<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"RuVRrS8KtLS4m1X1sGlbIw==","i":"R1KNAYaB0l5mo6xL","c":"m7KPO7/2koEgv7j9UsCC5MskG7zBbErWI3qF9+JAeLr88sI2mRhl+zmurw4LusPRtyHwfx5x3eEgAWmyJBr0uz4JcLsqUaQVRN6pYzRQQITO5MV08kBHUKCYIZePWAiSJSk7W8koxqomF+kWflgXq8EbI7Hwie2GyjzgpWF1Q5vDN/90mEVPkdTca8vum5CEkZiV4zTxSUA10+SFnmwh6RzH4YGn40g6be/veP2VixJqURFj0dn1T4iP0AcurJwfoaUlf0coDNzEALvjN2qDlwbTYuCt2miWtUJ3L+fXyPfw+oxDeSbHaXU+HZk8VIE5GTVFVBibTUotQ5cu2Op7bxge8Hkp7TVVs4pnT5aSZBtPk7NrjjtffExdBPeVtDlijve2lCLPc7WkPus512EBHnVpKyHFP/bbp/Qi+ucvhBuDTvJPnxlOzWzZWNH0G0enl7FgLNuO12kKBXnNO8byc3gbBTEHfmbGZuxz+gyzUvKnSQf1RmRvH8icu1dqHpTY3aThfP35QPYbfagEaS7hmvDxyYFOrzKM5pgsKZuIlcPMEVjCGQ5mtmbBfGYoWbwYJhVT2yq12DvPsofOlhlIrNHIRdyxA9nLCyl6gjs2RHgfGjmh1ol02CLUtIwNRrdJTmlDdWGuU0BjliQ5q9yizEc8sG5bx/Bzy4lZ2aSk2+EDjAr1THYdPmdz8xMVs+5T0qMfzTfN/rnkdAhubghTDctBaC4sCfZsubiWlTp0lAMLDgU1jxj2IWf3lt202P9j207IwKsWqsIIqm4AgTs1IKeIHfNdHDh0zo4XE23e5OaNBdK6LFBH+t2gbAF3RDvnVrVqdKgt2QX4dUgfGfYXii4FssCb6cCQ4xKc0Q=="}}}</script>
+<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"BjnLbusZPfI0Kr39W1h0rQ==","i":"jm3JhT2lKpEmszhF","c":"O+2eM77JRnI99jSMsn7vz1Hf9juGVCC2A9L6RmR9KYLciUQkv9D9V3hzLc+WR/cn1hNaDGKtvxYITZej8s+PGgWL1Lj8hAYi7zoFyC+hDQ6P+iYYTGsXCGSRWzpUbtMEeWS+kSbYNXGOKratJgg7g7N/Nb7Is3zytD8su9cfHvLkYnibCFADCpkJvUqHJJoqJMLjaXkOHREcDGDquXXnh5ae0fTxQW0KMbzG+/3BueE5hP8QuTranQs0/G6VR03+AfuYamOOhXrMYlcH6p2k8J42kJtx0UzopkosChaKTWSbAU+XDc6/18CjtE1vVG86Qp0k4Bb+bKO/u3oTGtc5tq8/T2Flac/SWd5L+tYJit2WhGZwdY0lqIiCEpC+pvqbS8BohvaD2aFRzbn+ZmjPHvfegUTpfAW1HoNItFfuZQqP2CrcrrIeBvGbtlDIm6gFCUXSvgubJabEt8BrQrUhJmCPJVpR/2gUft1+e4eLbEZbpFWL0H0OQbuYiTX57FoEc2WMeLIKtPs29XVV9Fmxw5nlLJUcgOENScsWGhL1bg3pa9NdXBzHBckxhvdjTpkXFkjmd4q22S4jixQAQSSdRvRIS9+gQllmY9Lt8KwtP6nJ41yOhkCFY0QYHuKZJdp4OVu4zMmh6e39jHn4XaQMRryGUvRquZ+3B+xT3D7U9GfUtWfmmXX2pxe6j8IdIPOwydIf0Gx2+bEgQbr9maJ9/Iva35ARXEmQtlYQJ9nKS0o/Yfn0QbNhz2D3HI8vzgWhjUiWo7YDVpI6Z/vk6990c1tJqDnXNHRTpgKq75tymb0QCprHQTKco2u03QTegfZC5lpMPQLJsJy7uXKV3DVNl/F5iaBRFUFgK1N13A=="}}}</script>
 
 <script>
 /* ===== অভিভাবক পোর্টাল ===== */
