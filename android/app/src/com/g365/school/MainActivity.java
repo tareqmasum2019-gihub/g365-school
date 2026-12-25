@@ -23,7 +23,7 @@ public class MainActivity extends Activity {
     final MainActivity a; Client(MainActivity a){ this.a=a; }
     @Override public void onReceivedError(WebView v, WebResourceRequest r, WebResourceError e){ if(r.isForMainFrame()) a.loadBundled(); }
     @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r){
-      Uri u=r.getUrl(); if("g365.local".equals(u.getHost())||"tareqmasum2019-gihub.github.io".equals(u.getHost())) return false;
+      Uri u=r.getUrl(); String h=u.getHost(); if(h!=null&&(h.equals("g365.local")||h.equals("tareqmasum2019-gihub.github.io")||h.equals("g365school.com")||h.equals("www.g365school.com"))) return false;
       try{ a.startActivity(new Intent(Intent.ACTION_VIEW,u)); }catch(Exception e){} return true; }
   }
 }
