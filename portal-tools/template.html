@@ -309,11 +309,26 @@ function chart(points){
     const t=document.createElementNS(ns,"text"); t.setAttribute("x",X(i)); t.setAttribute("y",Y(p.v)-9); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","11"); t.setAttribute("fill","currentColor"); t.textContent=bnD(p.v)+"%"; svg.append(t); });
   return svg;
 }
+
+function loadLive(prog,box){
+  if(!SHEET_URL) return;
+  fetch(SHEET_URL+"?live=1&t="+Date.now()).then(x=>x.json()).then(list=>{
+    if(!Array.isArray(list)) return;
+    const mine=list.filter(x=>/^https:\/\//.test(x.u||"") && (!x.c || /^(সব|all)/i.test(x.c) || x.c.toLowerCase()===String(prog).toLowerCase())).slice(-3).reverse();
+    mine.forEach(x=>{
+      box.append(el("div",{class:"card",style:"border:2px solid #15803d"},el("b",{},"🎯 লাইভ ক্লাস (Kahoot)"),
+        x.w?el("div",{class:"note",style:"margin-top:4px"},"🕒 "+x.w):"",
+        x.n?el("div",{style:"margin-top:4px;white-space:pre-wrap"},x.n):"",
+        el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ Kahoot ক্লাসে যোগ দিন")));
+    });
+  }).catch(()=>{});
+}
 function renderPortal(r){
   const v=$("pView"); v.replaceChildren();
   const taken=(r.ex||[]).filter(e=>!e.a);
   const last=taken[taken.length-1], prev=taken[taken.length-2];
   v.append(el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:""))));
+  const lv=el("div",{id:"liveBox"}); v.append(lv); loadLive(r.p,lv);
   if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); v.append(c); }
   if(last){
     let imp=null;
