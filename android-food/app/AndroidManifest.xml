@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.g365.food" android:versionCode="1" android:versionName="1.0">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.g365.food" android:versionCode="2" android:versionName="1.1">
   <uses-sdk android:minSdkVersion="23" android:targetSdkVersion="34"/>
   <uses-permission android:name="android.permission.INTERNET"/>
   <application android:label="G365 Food" android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round" android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar" android:allowBackup="false">
