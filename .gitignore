@@ -4,3 +4,9 @@ android/app/gen/
 android/app/*.apk
 android/app/*.zip
 android/app/classes.dex
+
+# food app build output
+android-food/app/obj/
+android-food/app/gen/
+android-food/*.idsig
+*.jks
