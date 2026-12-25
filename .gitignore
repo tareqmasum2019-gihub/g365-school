@@ -1,0 +1,6 @@
+*.jks
+android/app/obj/
+android/app/gen/
+android/app/*.apk
+android/app/*.zip
+android/app/classes.dex

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G365 School Admission</title>
+<meta name="claude:search" content="An online admission form for an English coaching program for Bangladeshi students (Class 1 to 12, honours, job exams, spoken English). A parent fills in the student's details, gets a ready message to send on WhatsApp, payment steps and the WhatsApp group link. Nothing is stored on the page. Bengali, mobile-first.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1b1f2a;--muted:#5d6577;--line:#e3e0d6;--gold:#f2b705;--head:#16254f;--ok:#15803d;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#10131c;--card:#1a1f2d;--ink:#eef0f6;--muted:#a3abbd;--line:#2c3346;--head:#0b1330}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.5}
+button,input,select,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--head);color:#fff;padding:16px;text-align:center}
+header .logo{font-weight:700;font-size:24px}
+header .logo b{color:var(--gold)}
+header .sub{font-size:15px;opacity:.9}
+main{max-width:620px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:22px;margin:4px 0 6px}
+.lead{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.info div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px}
+.info b{display:block;color:var(--head)}
+@media (prefers-color-scheme:dark){.info b{color:var(--gold)}}
+label{display:block;font-weight:600;margin:14px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
+textarea{min-height:90px}
+input.bad,select.bad,textarea.bad{border-color:var(--bad);border-width:2px}
+.err{color:var(--bad);font-size:14px;margin-top:4px}
+.btn{display:block;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:14px 18px;font-weight:700;min-height:52px;background:var(--head);color:#fff;width:100%;margin-top:12px;cursor:pointer}
+.btn.gold{background:var(--gold);color:#241a00}
+.btn.green{background:#15803d;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#241a00;font-weight:700;display:grid;place-items:center}
+.step .t b{display:block}
+.num{font-weight:700;font-size:20px;letter-spacing:.5px}
+.note{font-size:14px;color:var(--muted)}
+
+.tabs2{display:flex;gap:8px;max-width:620px;margin:0 auto;padding:12px 14px 0}
+.tab2{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:48px;font-weight:700;font-size:15px;cursor:pointer}
+.tab2.on{background:var(--head);color:#fff;border-color:var(--gold);box-shadow:0 3px 0 var(--gold)}
+.hero{background:linear-gradient(135deg,var(--head),#26397a);color:#fff;border-radius:18px;padding:16px;margin:12px 0}
+.hero .nm{font-size:22px;font-weight:700}.hero .sm{opacity:.85;font-size:14px}
+.rank{display:flex;align-items:center;gap:14px}
+.rank .big{font-size:54px;font-weight:800;line-height:1;color:var(--gold)}
+.rank .of{opacity:.85;font-size:14px}
+.badge{display:inline-block;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.badge.up{background:#dcfce7;color:#166534}.badge.down{background:#fee2e2;color:#991b1b}.badge.same{background:#e5e7eb;color:#374151}
+.upd{border-left:4px solid var(--gold);padding:6px 10px;margin:8px 0;background:var(--bg);border-radius:0 10px 10px 0}
+.upd .d{font-size:13px;color:var(--muted)}
+table.rt{width:100%;border-collapse:collapse;font-size:15px}
+table.rt th,table.rt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+table.rt th{color:var(--muted);font-weight:600;font-size:13px}
+.pill2{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:700;font-size:14px}
+.pill2.ok{background:#dcfce7;color:#166534}.pill2.no{background:#fee2e2;color:#991b1b}
+[hidden]{display:none!important}
+</style>
+
+<header>
+  <div class="logo"><b>G365</b> School</div>
+  <div class="sub">Admission &amp; Student Updates</div>
+</header>
+
+<div class="tabs2"><button class="tab2 on" id="tAdm" type="button">📝 ভর্তি</button><button class="tab2" id="tPor" type="button">📊 সন্তানের আপডেট</button></div>
+
+<main>
+<div id="admWrap">
+  <section id="formView">
+    <h1>ভর্তি ফর্ম</h1>
+    <p class="lead">অনলাইনে ইংরেজি শেখার কোর্স। অভিভাবক ফর্মটি পূরণ করুন।</p>
+    <div class="card" style="margin-top:0">
+      <div class="info">
+        <div><b>কোর্স শুরু</b>১ জানুয়ারি ২০২৭</div>
+        <div><b>মাসিক ফি</b>১০০ টাকা</div>
+        <div><b>ক্লাস</b>অনলাইন</div>
+        <div><b>গ্যারান্টি</b>ভালো না লাগলে ১০০ টাকা ফেরত</div>
+      </div>
+    </div>
+
+    <form id="f" novalidate autocomplete="off">
+      <div class="card">
+        <label for="sname">শিক্ষার্থীর নাম *</label>
+        <input id="sname" type="text" placeholder="শিক্ষার্থীর পূর্ণ নাম">
+        <div class="err" id="e_sname" hidden>শিক্ষার্থীর নাম লিখুন।</div>
+
+        <label for="prog">ক্লাস / প্রোগ্রাম *</label>
+        <select id="prog"><option value="">বেছে নিন</option></select>
+        <div class="err" id="e_prog" hidden>ক্লাস বা প্রোগ্রাম বেছে নিন।</div>
+
+        <label for="age">বয়স <small>(ঐচ্ছিক)</small></label>
+        <input id="age" type="text" inputmode="numeric" placeholder="যেমন: ৭">
+
+        <label for="school">স্কুল বা কলেজের নাম <small>(ঐচ্ছিক)</small></label>
+        <input id="school" type="text" placeholder="স্কুল/কলেজের নাম">
+      </div>
+
+      <div class="card">
+        <label for="gname">পিতা/অভিভাবকের নাম *</label>
+        <input id="gname" type="text" placeholder="অভিভাবকের নাম">
+        <div class="err" id="e_gname" hidden>অভিভাবকের নাম লিখুন।</div>
+
+        <label for="phone">অভিভাবকের WhatsApp নম্বর *</label>
+        <input id="phone" type="text" inputmode="tel" placeholder="01XXXXXXXXX">
+        <div class="err" id="e_phone" hidden>১১ অঙ্কের সঠিক WhatsApp নম্বর লিখুন (যেমন 01712345678)।</div>
+
+        <label for="fb">অভিভাবকের Facebook নাম <small>(ঐচ্ছিক)</small></label>
+        <input id="fb" type="text" placeholder="Facebook-এ যে নামে আছেন">
+
+        <label for="addr">ঠিকানা *</label>
+        <textarea id="addr" placeholder="গ্রাম/মহল্লা, উপজেলা, জেলা"></textarea>
+        <div class="err" id="e_addr" hidden>ঠিকানা লিখুন।</div>
+      </div>
+
+      <div class="card">
+        <label for="trx">বিকাশ TrxID <small>(টাকা পাঠানোর পর পেলে লিখুন, আগে পূরণ না করলেও চলবে)</small></label>
+        <input id="trx" type="text" placeholder="যেমন: 8N7A6D5E4C">
+        <label for="paynum">যে নম্বর থেকে বিকাশ করেছেন <small>(ঐচ্ছিক)</small></label>
+        <input id="paynum" type="text" inputmode="tel" placeholder="01XXXXXXXXX">
+      </div>
+
+      <button class="btn gold" type="submit">আমার বার্তা তৈরি করো</button>
+      <p class="note" style="text-align:center">এই পেজ আপনার কোনো তথ্য জমা রাখে না। তথ্য শুধু আপনার ফোনে থেকে বার্তা তৈরি করে।</p>
+    </form>
+  </section>
+
+  <section id="doneView" hidden>
+    <h1>প্রায় শেষ! ৩টি ধাপ বাকি</h1>
+    <p class="lead" id="doneLead"></p>
+
+    <div class="card">
+      <div class="step"><div class="n">১</div><div class="t"><b>বিকাশে ১০০ টাকা পাঠান</b>
+        <span class="num" id="bk"></span><div class="note">Send Money করুন। কোর্স ভালো না লাগলে সাথে সাথে ১০০ টাকা ফেরত।</div></div></div>
+      <div class="step"><div class="n">২</div><div class="t"><b>নিচের বার্তাটি WhatsApp-এ পাঠান</b>
+        <div class="note">বার্তাটি ব্যক্তিগতভাবে পাঠান, গ্রুপে নয়, কারণ এতে আপনার মোবাইল নম্বর ও ঠিকানা আছে।</div></div></div>
+      <div class="step"><div class="n">৩</div><div class="t"><b>ক্লাসের WhatsApp গ্রুপে যোগ দিন</b>
+        <div class="note">ভর্তি নিশ্চিত হলে শিক্ষার্থীকে ID ও ক্লাসরুমের পাসওয়ার্ড দেওয়া হবে।</div></div></div>
+    </div>
+
+    <div class="card">
+      <b>আপনার বার্তা</b>
+      <textarea id="msg" readonly style="min-height:220px;margin-top:8px"></textarea>
+      <button class="btn green" id="waBtn" type="button">WhatsApp-এ পাঠান</button>
+      <button class="btn gold" id="copyBtn" type="button">বার্তা কপি করুন</button>
+    </div>
+
+    <a class="btn" id="grpBtn" href="#" target="_blank" rel="noopener">ক্লাসের WhatsApp গ্রুপে যোগ দিন</a>
+    <button class="btn ghost" id="again" type="button">নতুন ফর্ম পূরণ করুন</button>
+  </section>
+</div>
+
+<section id="portalView" hidden>
+  <div id="pLogin">
+    <h1>সন্তানের আপডেট দেখুন</h1>
+    <p class="lead">শিক্ষার্থীর বর্তমান অবস্থা, সর্বশেষ রেজাল্ট এবং আগের সব রেজাল্ট এখানে দেখতে পাবেন।</p>
+    <div class="card" style="margin-top:0">
+      <label for="pId">শিক্ষার্থীর ID *</label>
+      <input id="pId" type="text" placeholder="যেমন: G365-C1-001" autocapitalize="characters" autocomplete="off">
+      <label for="pPh">অভিভাবকের WhatsApp নম্বর *</label>
+      <input id="pPh" type="text" inputmode="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="off">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="pRem" type="checkbox" checked style="width:22px;min-height:22px"> এই ফোনে মনে রাখুন</label>
+      <div class="err" id="pErr" hidden></div>
+      <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখুন</button>
+    </div>
+    <p class="note">ID না জানলে বা নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করুন। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
+  </div>
+  <div id="pView" hidden></div>
+</section>
+</main>
+
+
+<script>
+/* ---- সেটিংস (শিক্ষক বদলাতে চাইলে শুধু এখানে) ---- */
+const BKASH = "01752958832";       /* বিকাশ নম্বর */
+const TEACHER_WA = "8801752958832"; /* বার্তা পাঠানোর WhatsApp নম্বর (দেশের কোডসহ) */
+const FEE = "১০০ টাকা";
+const START_TEXT = "১ জানুয়ারি ২০২৭";
+const Q = "?s=cl&p=a&mlu=4&ilr=4";
+const G = "https://chat.whatsapp.com/";
+const PROGRAMS = [
+ ["Class 1", G+"Kw3P4yOt6BPE6vOhCl4DiL"+Q+"&iam=2"],
+ ["Class 2", G+"IVbb9KFsnYQ6zuRNt7WsvZ"+Q+"&iam=2"],
+ ["Class 3", G+"I2mahFoUcCC3AQyfxMPAHz"+Q+"&iam=2"],
+ ["Class 4", G+"Cpv2q5z1qQ4JuTnHX917cK"+Q+"&iam=2"],
+ ["Class 5", G+"JtNJ9GlSK6EFyrEY24qer5"+Q+"&iam=2"],
+ ["Class 6", G+"Ioko4kHYWquCpX7ted4qtO"+Q],
+ ["Class 7", G+"H1UYdFTDYOdBUpEJPglAlK"+Q],
+ ["Class 8", G+"H9BPsOZfd0H6R6EM1UVWQ8"+Q],
+ ["Class 9", G+"HXSVFIUuGkYBehibxYDkJE"+Q+"&iam=2"],
+ ["Class 10", G+"DsIN1vO2YZf91IDXHJeFUq"+Q+"&iam=2"],
+ ["Class 11", G+"HfL3Gow7NkZA2fjChY9vjw"+Q+"&iam=2"],
+ ["Class 12", G+"FcafiZXR6aPAaxj9D7ZQqD"+Q+"&iam=2"],
+ ["ENG Hons 1st Year", G+"EJi1pyxWBUD4i2xUbenSNW"+Q+"&iam=2"],
+ ["ENG Hons 2nd Year", G+"GgyGVBTFoRd8v9yFp7DZXB"+Q+"&iam=2"],
+ ["ENG Hons 3rd Year", G+"LmGUNfwdprv2eNIQkM5MCh"+Q+"&iam=2"],
+ ["ENG Hons 4th Year", G+"BWc7vbSkVs31kuNLSbpwJK"+Q+"&iam=2"],
+ ["ENG Masters", G+"G3f2frYWSAdKQ5GdYuzjv1"+Q+"&iam=2"],
+ ["NTRCA", G+"BDAOm7BUUQ3Ff9zXFVhPHF"+Q+"&iam=2"],
+ ["Primary Exam", G+"F2ytw7NMwBh03xBsY53t7r"+Q+"&iam=2"],
+ ["BCS", G+"KVlHXG4yVoF6kqoqC462Uq"+Q+"&iam=2"],
+ ["Class 3 Job", G+"LH2YO3TJDdgJrvhmIUo83I"+Q+"&iam=2"],
+ ["Spoken English", G+"GEEyU7CCYrM6mHHfHhCH3l"+Q+"&iam=2"],
+ ["Writing English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"]
+];
+
+const $ = id => document.getElementById(id);
+const toEn = s => String(s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+const sel = $("prog");
+PROGRAMS.forEach((p,i)=>{ const o=document.createElement("option"); o.value=String(i); o.textContent=p[0]; sel.appendChild(o); });
+$("bk").textContent = BKASH;
+
+function flag(id, bad){ $(id).classList.toggle("bad", bad); const e=$("e_"+id); if(e) e.hidden = !bad; return bad; }
+
+$("f").addEventListener("submit", ev=>{
+  ev.preventDefault();
+  const name=$("sname").value.trim(), g=$("gname").value.trim(), addr=$("addr").value.trim();
+  const phone = toEn($("phone").value).replace(/[\s-]/g,"");
+  const bads = [
+    flag("sname", !name), flag("prog", $("prog").value===""), flag("gname", !g),
+    flag("phone", !/^(\+?88)?01[3-9]\d{8}$/.test(phone)), flag("addr", !addr)
+  ];
+  if(bads.some(Boolean)){ const first=document.querySelector(".bad"); if(first) first.focus(); return; }
+  const prog = PROGRAMS[Number($("prog").value)];
+  const lines = [
+    "G365 School ভর্তি আবেদন",
+    "শিক্ষার্থীর নাম: "+name,
+    "ক্লাস/প্রোগ্রাম: "+prog[0],
+    $("age").value.trim() ? "বয়স: "+$("age").value.trim() : null,
+    $("school").value.trim() ? "স্কুল/কলেজ: "+$("school").value.trim() : null,
+    "অভিভাবকের নাম: "+g,
+    "WhatsApp নম্বর: "+phone,
+    $("fb").value.trim() ? "Facebook নাম: "+$("fb").value.trim() : null,
+    "ঠিকানা: "+addr,
+    $("trx").value.trim() ? "বিকাশ TrxID: "+$("trx").value.trim() : "বিকাশ TrxID: (পরে দেব)",
+    $("paynum").value.trim() ? "যে নম্বর থেকে বিকাশ: "+$("paynum").value.trim() : null
+  ].filter(Boolean);
+  const text = lines.join("\n");
+  $("msg").value = text;
+  $("doneLead").textContent = name+" এর ("+prog[0]+") ভর্তির জন্য নিচের ধাপগুলো সম্পন্ন করুন।";
+  $("waBtn").onclick = ()=>{ window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(text), "_blank"); };
+  $("grpBtn").href = prog[1];
+  $("grpBtn").textContent = prog[0]+" এর WhatsApp গ্রুপে যোগ দিন";
+  $("formView").hidden = true; $("doneView").hidden = false; window.scrollTo(0,0);
+});
+
+$("copyBtn").addEventListener("click", async ()=>{
+  const b=$("copyBtn"), t=$("msg");
+  try{ await navigator.clipboard.writeText(t.value); b.textContent="কপি হয়েছে ✓"; }
+  catch(_){ t.focus(); t.select(); b.textContent="উপরের লেখা চেপে ধরে কপি করুন"; }
+});
+$("again").addEventListener("click", ()=>{
+  $("f").reset(); document.querySelectorAll(".bad").forEach(e=>e.classList.remove("bad"));
+  $("copyBtn").textContent="বার্তা কপি করুন";
+  $("doneView").hidden = true; $("formView").hidden = false; window.scrollTo(0,0);
+});
+</script>
+<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"sBoVtRwDT4MQPIQ2opulcg==","i":"saUKSBVD+SePq9Nu","c":"tHniYHUHI/fGdNk0h08XSX4kIeIZq3eX9Z1jMFD9gJ67PsOxM4ofzh5soZvh9LYd6+NJxtK6BHwGyWOE/5AE1di7cTho3uQENADJ3jj27ACILb99evpkgxNTeJrhtkUB48e2WY0N4cnaF0XUW0dfWrxuAe9dadnS6hWfUH0gx/YvO80bmkKr5uRrGYED9jUDKlzUQmLlCXiNXObcASmKES4qU97wfeMuWDHUcVB33l8xGJlp7p8OJKzUld10ZY5ISyTdqM+NwK3sT0y21Oes8U08+A2i3eBwrA1/YdA9BdBMwpEHRh/I4d0drgeUIFb1hTI49wa32ik5QCJcnpbjB94deBDZwtTWogqiIUEdSIh+lQzqSHGvxs1J2VsR1pzJJhLq9l5mDCDj8PcuQ+HB2B+rYYrT/6ThNuCmvNqjUwC66CaaOnCD/GRJCQ2YSmyLuOsQd0WqnIsHV7UdN4Fq60AY0R/GhAKhucSNlbQQ1B+Uyxe0Tg/vZ39aVJibS6KTD7ls31Q+S9f/zwAx6mmD+C1EojZX4wxqOkbqluBCC6baRxakPNUSRnMvnH3SK2BlTIFeS4m95C+baMAh08tghphCm2HniJoapB3JalEajLCrZ0sHZXBd9U7hM72FKepXuJq2QpnZXVoXq89Cejr9oLEPDtVe9UPzUFsG2FjWduDD7Ja3l61jfaknOLlmePH7XvLtTIyyT2AtjNH/60iS3ym6ZysrcV0aClfjhK+M5pI4heRVBGPuj0cdqjAIMLuC8uzV+6V/WQetmnoK7MKfFTnIRqXUiNw6CQs6fA0kjRiHaIwM1SQy3YCmhbZB8IddfenuDjowCDYhv2OMyUUPQ+CwKFenC1+IQlnJuA=="}}}</script>
+
+<script>
+/* ===== অভিভাবক পোর্টাল ===== */
+const bnD = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+const MON = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const fmtD = d => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||""); return m? bnD(+m[3])+" "+MON[+m[2]-1]+" "+bnD(m[1]) : (d||""); };
+let GD=null; try{ GD=JSON.parse($("gdata").textContent); }catch(_){ GD=null; }
+const b64=u8=>btoa(String.fromCharCode(...u8)), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function sha16(str){ const h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str))); return Array.from(h.slice(0,8)).map(x=>x.toString(16).padStart(2,"0")).join(""); }
+async function openRecord(id,phone){
+  if(!GD||!GD.rec) return null;
+  const rec=GD.rec[await sha16("g365|"+id)]; if(!rec) return null;
+  try{
+    const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(id+"|"+phone),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:unb64(rec.s),iterations:GD.it,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(rec.i)},key,unb64(rec.c));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }catch(_){ return null; }
+}
+function el(tag,attrs,...kids){ const e=document.createElement(tag); for(const k in (attrs||{})){ if(k==="class") e.className=attrs[k]; else if(k.startsWith("on")) e.addEventListener(k.slice(2),attrs[k]); else e.setAttribute(k,attrs[k]); } kids.flat().forEach(c=>{ if(c==null||c===false) return; e.append(c.nodeType?c:document.createTextNode(String(c))); }); return e; }
+const pct=e=>{ const t=(e.c||0)+(e.i||0); return (e.c!=null&&t>0)?Math.round(100*e.c/t):null; };
+function chart(points){
+  const W=300,H=120,pad=32; const n=points.length; const ns="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(ns,"svg"); svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("width","100%"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","সঠিক উত্তরের শতাংশের ধারা");
+  const X=i=>n===1?W/2:pad+i*(W-2*pad)/(n-1), Y=v=>H-pad-(v/100)*(H-2*pad);
+  [0,50,100].forEach(g=>{ const l=document.createElementNS(ns,"line"); l.setAttribute("x1",pad); l.setAttribute("x2",W-pad); l.setAttribute("y1",Y(g)); l.setAttribute("y2",Y(g)); l.setAttribute("stroke","#9993"); svg.append(l); });
+  const pl=document.createElementNS(ns,"polyline"); pl.setAttribute("fill","none"); pl.setAttribute("stroke","#f2b705"); pl.setAttribute("stroke-width","3"); pl.setAttribute("points",points.map((p,i)=>X(i)+","+Y(p.v)).join(" ")); svg.append(pl);
+  points.forEach((p,i)=>{ const c=document.createElementNS(ns,"circle"); c.setAttribute("cx",X(i)); c.setAttribute("cy",Y(p.v)); c.setAttribute("r","5"); c.setAttribute("fill","#16254f"); c.setAttribute("stroke","#f2b705"); c.setAttribute("stroke-width","2"); svg.append(c);
+    const t=document.createElementNS(ns,"text"); t.setAttribute("x",X(i)); t.setAttribute("y",Y(p.v)-9); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","11"); t.setAttribute("fill","currentColor"); t.textContent=bnD(p.v)+"%"; svg.append(t); });
+  return svg;
+}
+function renderPortal(r){
+  const v=$("pView"); v.replaceChildren();
+  const taken=(r.ex||[]).filter(e=>!e.a);
+  const last=taken[taken.length-1], prev=taken[taken.length-2];
+  v.append(el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:""))));
+  if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); v.append(c); }
+  if(last){
+    let imp=null;
+    if(prev){ const dr=prev.r-last.r, pn=pct(last), pp=pct(prev), dp=(pn!=null&&pp!=null)?pn-pp:0;
+      imp = dr>0||(dr===0&&dp>0)? ["up", dr>0?"▲ "+bnD(dr)+" ধাপ উপরে উঠেছে":"▲ আগের চেয়ে ভালো"] : (dr<0||(dr===0&&dp<0)? ["down", dr<0?"▼ "+bnD(-dr)+" ধাপ নিচে নেমেছে":"▼ আগের চেয়ে একটু কম"] : ["same","আগের মতোই"]); }
+    const pn=pct(last);
+    v.append(el("div",{class:"card"},el("b",{},"🏅 সর্বশেষ পরীক্ষা"),
+      el("div",{class:"note"},last.t+" · "+fmtD(last.d)),
+      el("div",{class:"rank",style:"margin-top:8px"},el("div",{class:"big",style:"color:#b8860b"},bnD(last.r)),el("div",{},el("div",{style:"font-weight:700"},"অবস্থান"),el("div",{class:"of"},"মোট "+bnD(last.of)+" জনের মধ্যে"))),
+      el("div",{class:"info"},el("div",{},el("b",{},"স্কোর"),bnD(Math.round(last.s))),el("div",{},el("b",{},"সঠিক উত্তর"),last.c!=null?bnD(last.c)+"/"+bnD((last.c||0)+(last.i||0))+(pn!=null?" ("+bnD(pn)+"%)":""):"–")),
+      imp?el("div",{style:"margin-top:10px"},el("span",{class:"badge "+imp[0]},imp[1]),prev?el("div",{class:"note",style:"margin-top:4px"},"আগের পরীক্ষায় ("+prev.t+") অবস্থান ছিল "+bnD(prev.r)+(pct(prev)!=null?", সঠিক উত্তর "+bnD(pct(prev))+"%":"")):null):el("div",{class:"note",style:"margin-top:8px"},"এটি প্রথম পরীক্ষা। পরের পরীক্ষা থেকে আগের সাথে তুলনা দেখানো হবে।")));
+    const pts=taken.map(e=>({v:pct(e)})).filter(p=>p.v!=null).slice(-8);
+    if(pts.length>1) v.append(el("div",{class:"card"},el("b",{},"📈 অগ্রগতি (সঠিক উত্তর %)"),chart(pts)));
+  } else v.append(el("div",{class:"card note"},"এখনো কোনো পরীক্ষার রেজাল্ট নেই। পরীক্ষা হলে এখানে দেখতে পাবেন।"));
+  if(r.ex&&r.ex.length){
+    const t=el("table",{class:"rt"},el("tr",{},el("th",{},"তারিখ"),el("th",{},"পরীক্ষা"),el("th",{},"অবস্থান"),el("th",{},"সঠিক")));
+    [...r.ex].reverse().forEach(e=>t.append(e.a?el("tr",{},el("td",{},fmtD(e.d)),el("td",{},e.t),el("td",{colspan:"2",class:"note"},"অনুপস্থিত")):el("tr",{},el("td",{},fmtD(e.d)),el("td",{},e.t),el("td",{},bnD(e.r)+"/"+bnD(e.of)),el("td",{},pct(e)!=null?bnD(pct(e))+"%":"–"))));
+    v.append(el("div",{class:"card",style:"overflow-x:auto"},el("b",{},"📜 আগের সব রেজাল্ট"),t));
+  }
+  if(r.fee){ const keys=Object.keys(r.fee).sort().slice(-4).reverse(); const c=el("div",{class:"card"},el("b",{},"💳 মাসিক ফি"));
+    keys.forEach(k=>{ const [y,m]=k.split("-"); c.append(el("div",{style:"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"},el("span",{},MON[+m-1]+" "+bnD(y)),el("span",{class:"pill2 "+(r.fee[k]?"ok":"no")},r.fee[k]?"পরিশোধিত ✓":"বাকি"))); }); v.append(c); }
+  v.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
+  v.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করুন"));
+  v.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
+  $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
+}
+async function portalLogin(id,ph,remember){
+  const e=$("pErr"); e.hidden=true;
+  id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
+  if(!id||!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লিখুন।"; e.hidden=false; return false; }
+  $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
+  const r=await openRecord(id,ph);
+  $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখুন";
+  if(!r){ e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দিন। সমস্যা হলে শিক্ষককে জানান।"; e.hidden=false; return false; }
+  if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id,ph})); }catch(_){} }
+  renderPortal(r); return true;
+}
+$("pGo").addEventListener("click",()=>portalLogin($("pId").value,$("pPh").value,$("pRem").checked));
+[ "pId","pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
+function showTab(t){
+  const por=t==="P"; $("admWrap").hidden=por; $("portalView").hidden=!por;
+  $("tAdm").classList.toggle("on",!por); $("tPor").classList.toggle("on",por); window.scrollTo(0,0);
+  if(por && $("pView").hidden){ try{ const sv=JSON.parse(localStorage.getItem("g365:guardian")||"null"); if(sv&&sv.id&&sv.ph) portalLogin(sv.id,sv.ph,true); }catch(_){} }
+}
+$("tAdm").addEventListener("click",()=>showTab("A")); $("tPor").addEventListener("click",()=>showTab("P"));
+if(/update|আপডেট/i.test(location.hash||"")) showTab("P");
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
