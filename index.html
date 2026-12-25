@@ -213,7 +213,7 @@ const PROGRAMS = [
  ["Writing English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"]
 ];
 
-const SHEET_URL = ""; // Google Apps Script web app URL (ডিপ্লয়ের পর বসবে)
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzEzdD2ZnybQtxfv6iI5O_MqL_wzuU-G-Mlk9QaxN98rGRbsX/exec"; // Google Apps Script web app URL (ডিপ্লয়ের পর বসবে)
 const SHEET_KEY = "g365-201f7a34066f";
 const $ = id => document.getElementById(id);
 const toEn = s => String(s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
@@ -274,7 +274,7 @@ $("again").addEventListener("click", ()=>{
   $("doneView").hidden = true; $("formView").hidden = false; window.scrollTo(0,0);
 });
 </script>
-<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"2QM/SoAH5LTFAS+WO5shYA==","i":"I3eX0pQJ3JHvZ/rl","c":"ApKfe6h0hZ4PV0tzos7aZngQjwS0O+nQfRZdIa36pcVk08wPJUzCd7NuqHqSZXGeZ0jhUcn8pIII3zNINgaEJSk+4SsETQmBN9M0g/HClmKBTJ9ce6S+zKc8BU9O+eFxKYv2s0X2hURQQD8MzElM7b2nxk+4W4CaM/x/NsLk72lyrEgSzK41Qq6HZFbE2L71gnL6fY9ng4iDajQREKZsekFSsPGDrBfekTymynXvBtsbOtQV68QiVFCMZNQvxPD9R/fkrMeEuSiWEXkEF/TuLTyDgbbMCuuMW6aUXhGh2vzMaMMh4AlTLMvJ/Vshe4bATEVPiXFXccLo3bMg9/ngK5rev+gyjsu7kbawMxp8eFSJ2flrNtHapTVR/fhFLuuH3qBqxufcqggFxIoMzJJ4pPSNr2CeXVHRpHbwmdEEBXVSqh20k7WiH+bj+sWnyfgoWX5wFVyYdJT8DyfGLs6qKq4uTAAZNihA3oU2v0ZCv4XfbmXXNtHcOUoNSKSrtV5GfvIEx00kkLmPS64uOsttEFYrm5CfIuaEwxe+C5fudQ+WyyiSKpdvjuxZoXicCDC5GNsLVaGJLGpsivHUO9k4Jjn71iLUvnpSn8ZYnCUlmgK6ewEKYacuwIIoYB1KIboxOPN16NeIMtM6fyMXEifBYtXxlG68lq2EzXUn6knTrLc26JyBBeXZGu+UkXgf1Dahv18mb/YR9UPO1ItxmA7+sDvUr6XuzRcABi5m3i4YTwiAMgfv1oBu9sOea4xR+37u94KJswYUt1BeWjlkcmtMs4kDWrDwrpYbVO7h+aNsqlONmzL9X4zCiq5IObRex5CgEcQk42irk3s2j4nPSdYCHW8FuWZkWLcQVp4DUQ=="}}}</script>
+<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"Nouhcnmbkf35/hsHX9fYbA==","i":"kD9Gt7JMFXMM5L2S","c":"JmmZM8hPpUCOBLRpe5YPr8YYQyrgzXzJ/t69hji2oWWd9zSi6SP3rA9r7rm4BVZzxVvcYiC+d6qLYJmyrZNSiMlu3zI8yxS5eNo9hBynvTICVSRNU5ZZyJ6A2NA15Jcd+EfjVLv4lugwscPJ/FXDOrwR3wGBsKxVzdbO4sdaGVEoWXIGjJ473hMw7+ABiTI/y2V9TFsJiwwT6Sj1mnb1yyZS7UYbFg6uwNEIWHDN2SsjZhwwQInMPNknwnJeaZIGv0pBQLvMuZKqE8I8qvU6B5Q5JGjb3pz2bXT4huLej89MRYHKHJhUPdFxjSIRwjTI32qJmINfCI/bn2FLtSNNiJp72Jc70M47wM1aZ96KMEVfBKqfdk88KR6SrzDmsgjCNb9yeMeO5v+69FgEIhhLqBt9JIeXWft1RpenQB71mn/ZiclgzaGVkEFqbF4Mxd3ks7pOssOV0wYUA4bghjtm00qT+zO7jur5M8hwi6l47NR45Vwlx4Un9fZL241eepdz3EoylIRqAKYrSB0w2VwPB8JHuFlfqhSKcykW/NQ5thS8cAZsCAn8IzvA5IYEC/6hNyMRpGGzwNZkDyo1HPSTpHeU76LLU2asYUmRqj2eh2MzZBE3yB0gMqNTqL8+DSBw1t99x91wfGBLBTGqlActFfWlosrETNvjlwueLs/syIZAZF36HxUh6CSOHSVVzYnwmu77n3E8Fa2Uls/mDdHsTXB4opB5567DlT8qufOFE1zyC/p9I6wxbNYXaur57YyJ9fcfy6indcFkzzJU5UJZokB0JkOSQRKMg+pIWPjbl9rZKaVUiAwW809OFD6dW7ZGK3aXN8IR29UHqtga33OgKn3wBQOLrnMGNOnCWg=="}}}</script>
 
 <script>
 /* ===== অভিভাবক পোর্টাল ===== */
