@@ -200,17 +200,17 @@ const PROGRAMS = [
  ["Class 10", G+"DsIN1vO2YZf91IDXHJeFUq"+Q+"&iam=2"],
  ["Class 11", G+"HfL3Gow7NkZA2fjChY9vjw"+Q+"&iam=2"],
  ["Class 12", G+"FcafiZXR6aPAaxj9D7ZQqD"+Q+"&iam=2"],
- ["ENG Hons 1st Year", G+"EJi1pyxWBUD4i2xUbenSNW"+Q+"&iam=2"],
- ["ENG Hons 2nd Year", G+"GgyGVBTFoRd8v9yFp7DZXB"+Q+"&iam=2"],
- ["ENG Hons 3rd Year", G+"LmGUNfwdprv2eNIQkM5MCh"+Q+"&iam=2"],
- ["ENG Hons 4th Year", G+"BWc7vbSkVs31kuNLSbpwJK"+Q+"&iam=2"],
- ["ENG Masters", G+"G3f2frYWSAdKQ5GdYuzjv1"+Q+"&iam=2"],
- ["NTRCA", G+"BDAOm7BUUQ3Ff9zXFVhPHF"+Q+"&iam=2"],
- ["Primary Exam", G+"F2ytw7NMwBh03xBsY53t7r"+Q+"&iam=2"],
- ["BCS", G+"KVlHXG4yVoF6kqoqC462Uq"+Q+"&iam=2"],
- ["Class 3 Job", G+"LH2YO3TJDdgJrvhmIUo83I"+Q+"&iam=2"],
+ ["BA 1st Year", G+"EJi1pyxWBUD4i2xUbenSNW"+Q+"&iam=2"],
+ ["BA 2nd Year", G+"GgyGVBTFoRd8v9yFp7DZXB"+Q+"&iam=2"],
+ ["BA 3rd Year", G+"LmGUNfwdprv2eNIQkM5MCh"+Q+"&iam=2"],
+ ["BA 4th Year", G+"BWc7vbSkVs31kuNLSbpwJK"+Q+"&iam=2"],
+ ["MA", G+"G3f2frYWSAdKQ5GdYuzjv1"+Q+"&iam=2"],
+ ["Job: NTRCA", G+"BDAOm7BUUQ3Ff9zXFVhPHF"+Q+"&iam=2"],
+ ["Job: Primary", G+"F2ytw7NMwBh03xBsY53t7r"+Q+"&iam=2"],
  ["Spoken English", G+"GEEyU7CCYrM6mHHfHhCH3l"+Q+"&iam=2"],
- ["Writing English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"]
+ ["Written English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"],
+ ["Listening", ""],
+ ["Reading", ""]
 ];
 
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzEzdD2ZnybQtxfv6iI5O_MqL_wzuU-G-Mlk9QaxN98rGRbsX/exec"; // Google Apps Script web app URL (ডিপ্লয়ের পর বসবে)
@@ -250,8 +250,8 @@ $("f").addEventListener("submit", ev=>{
   $("msg").value = text;
   $("doneLead").textContent = name+" এর ("+prog[0]+") ভর্তির জন্য নিচের ধাপগুলো সম্পন্ন করুন।";
   $("waBtn").onclick = ()=>{ window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(text), "_blank"); };
-  $("grpBtn").href = prog[1];
-  $("grpBtn").textContent = prog[0]+" এর WhatsApp গ্রুপে যোগ দিন";
+  $("grpBtn").hidden = !prog[1];
+  if(prog[1]){ $("grpBtn").href = prog[1]; $("grpBtn").textContent = prog[0]+" এর WhatsApp গ্রুপে যোগ দিন"; }
   $("formView").hidden = true; $("doneView").hidden = false; window.scrollTo(0,0);
   const st=$("sendState"); st.hidden=true;
   if(SHEET_URL){
@@ -274,7 +274,7 @@ $("again").addEventListener("click", ()=>{
   $("doneView").hidden = true; $("formView").hidden = false; window.scrollTo(0,0);
 });
 </script>
-<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"Nouhcnmbkf35/hsHX9fYbA==","i":"kD9Gt7JMFXMM5L2S","c":"JmmZM8hPpUCOBLRpe5YPr8YYQyrgzXzJ/t69hji2oWWd9zSi6SP3rA9r7rm4BVZzxVvcYiC+d6qLYJmyrZNSiMlu3zI8yxS5eNo9hBynvTICVSRNU5ZZyJ6A2NA15Jcd+EfjVLv4lugwscPJ/FXDOrwR3wGBsKxVzdbO4sdaGVEoWXIGjJ473hMw7+ABiTI/y2V9TFsJiwwT6Sj1mnb1yyZS7UYbFg6uwNEIWHDN2SsjZhwwQInMPNknwnJeaZIGv0pBQLvMuZKqE8I8qvU6B5Q5JGjb3pz2bXT4huLej89MRYHKHJhUPdFxjSIRwjTI32qJmINfCI/bn2FLtSNNiJp72Jc70M47wM1aZ96KMEVfBKqfdk88KR6SrzDmsgjCNb9yeMeO5v+69FgEIhhLqBt9JIeXWft1RpenQB71mn/ZiclgzaGVkEFqbF4Mxd3ks7pOssOV0wYUA4bghjtm00qT+zO7jur5M8hwi6l47NR45Vwlx4Un9fZL241eepdz3EoylIRqAKYrSB0w2VwPB8JHuFlfqhSKcykW/NQ5thS8cAZsCAn8IzvA5IYEC/6hNyMRpGGzwNZkDyo1HPSTpHeU76LLU2asYUmRqj2eh2MzZBE3yB0gMqNTqL8+DSBw1t99x91wfGBLBTGqlActFfWlosrETNvjlwueLs/syIZAZF36HxUh6CSOHSVVzYnwmu77n3E8Fa2Uls/mDdHsTXB4opB5567DlT8qufOFE1zyC/p9I6wxbNYXaur57YyJ9fcfy6indcFkzzJU5UJZokB0JkOSQRKMg+pIWPjbl9rZKaVUiAwW809OFD6dW7ZGK3aXN8IR29UHqtga33OgKn3wBQOLrnMGNOnCWg=="}}}</script>
+<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"RuVRrS8KtLS4m1X1sGlbIw==","i":"R1KNAYaB0l5mo6xL","c":"m7KPO7/2koEgv7j9UsCC5MskG7zBbErWI3qF9+JAeLr88sI2mRhl+zmurw4LusPRtyHwfx5x3eEgAWmyJBr0uz4JcLsqUaQVRN6pYzRQQITO5MV08kBHUKCYIZePWAiSJSk7W8koxqomF+kWflgXq8EbI7Hwie2GyjzgpWF1Q5vDN/90mEVPkdTca8vum5CEkZiV4zTxSUA10+SFnmwh6RzH4YGn40g6be/veP2VixJqURFj0dn1T4iP0AcurJwfoaUlf0coDNzEALvjN2qDlwbTYuCt2miWtUJ3L+fXyPfw+oxDeSbHaXU+HZk8VIE5GTVFVBibTUotQ5cu2Op7bxge8Hkp7TVVs4pnT5aSZBtPk7NrjjtffExdBPeVtDlijve2lCLPc7WkPus512EBHnVpKyHFP/bbp/Qi+ucvhBuDTvJPnxlOzWzZWNH0G0enl7FgLNuO12kKBXnNO8byc3gbBTEHfmbGZuxz+gyzUvKnSQf1RmRvH8icu1dqHpTY3aThfP35QPYbfagEaS7hmvDxyYFOrzKM5pgsKZuIlcPMEVjCGQ5mtmbBfGYoWbwYJhVT2yq12DvPsofOlhlIrNHIRdyxA9nLCyl6gjs2RHgfGjmh1ol02CLUtIwNRrdJTmlDdWGuU0BjliQ5q9yizEc8sG5bx/Bzy4lZ2aSk2+EDjAr1THYdPmdz8xMVs+5T0qMfzTfN/rnkdAhubghTDctBaC4sCfZsubiWlTp0lAMLDgU1jxj2IWf3lt202P9j207IwKsWqsIIqm4AgTs1IKeIHfNdHDh0zo4XE23e5OaNBdK6LFBH+t2gbAF3RDvnVrVqdKgt2QX4dUgfGfYXii4FssCb6cCQ4xKc0Q=="}}}</script>
 
 <script>
 /* ===== অভিভাবক পোর্টাল ===== */

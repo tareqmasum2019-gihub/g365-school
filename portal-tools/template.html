@@ -200,17 +200,17 @@ const PROGRAMS = [
  ["Class 10", G+"DsIN1vO2YZf91IDXHJeFUq"+Q+"&iam=2"],
  ["Class 11", G+"HfL3Gow7NkZA2fjChY9vjw"+Q+"&iam=2"],
  ["Class 12", G+"FcafiZXR6aPAaxj9D7ZQqD"+Q+"&iam=2"],
- ["ENG Hons 1st Year", G+"EJi1pyxWBUD4i2xUbenSNW"+Q+"&iam=2"],
- ["ENG Hons 2nd Year", G+"GgyGVBTFoRd8v9yFp7DZXB"+Q+"&iam=2"],
- ["ENG Hons 3rd Year", G+"LmGUNfwdprv2eNIQkM5MCh"+Q+"&iam=2"],
- ["ENG Hons 4th Year", G+"BWc7vbSkVs31kuNLSbpwJK"+Q+"&iam=2"],
- ["ENG Masters", G+"G3f2frYWSAdKQ5GdYuzjv1"+Q+"&iam=2"],
- ["NTRCA", G+"BDAOm7BUUQ3Ff9zXFVhPHF"+Q+"&iam=2"],
- ["Primary Exam", G+"F2ytw7NMwBh03xBsY53t7r"+Q+"&iam=2"],
- ["BCS", G+"KVlHXG4yVoF6kqoqC462Uq"+Q+"&iam=2"],
- ["Class 3 Job", G+"LH2YO3TJDdgJrvhmIUo83I"+Q+"&iam=2"],
+ ["BA 1st Year", G+"EJi1pyxWBUD4i2xUbenSNW"+Q+"&iam=2"],
+ ["BA 2nd Year", G+"GgyGVBTFoRd8v9yFp7DZXB"+Q+"&iam=2"],
+ ["BA 3rd Year", G+"LmGUNfwdprv2eNIQkM5MCh"+Q+"&iam=2"],
+ ["BA 4th Year", G+"BWc7vbSkVs31kuNLSbpwJK"+Q+"&iam=2"],
+ ["MA", G+"G3f2frYWSAdKQ5GdYuzjv1"+Q+"&iam=2"],
+ ["Job: NTRCA", G+"BDAOm7BUUQ3Ff9zXFVhPHF"+Q+"&iam=2"],
+ ["Job: Primary", G+"F2ytw7NMwBh03xBsY53t7r"+Q+"&iam=2"],
  ["Spoken English", G+"GEEyU7CCYrM6mHHfHhCH3l"+Q+"&iam=2"],
- ["Writing English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"]
+ ["Written English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"],
+ ["Listening", ""],
+ ["Reading", ""]
 ];
 
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzEzdD2ZnybQtxfv6iI5O_MqL_wzuU-G-Mlk9QaxN98rGRbsX/exec"; // Google Apps Script web app URL (ডিপ্লয়ের পর বসবে)
@@ -250,8 +250,8 @@ $("f").addEventListener("submit", ev=>{
   $("msg").value = text;
   $("doneLead").textContent = name+" এর ("+prog[0]+") ভর্তির জন্য নিচের ধাপগুলো সম্পন্ন করুন।";
   $("waBtn").onclick = ()=>{ window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(text), "_blank"); };
-  $("grpBtn").href = prog[1];
-  $("grpBtn").textContent = prog[0]+" এর WhatsApp গ্রুপে যোগ দিন";
+  $("grpBtn").hidden = !prog[1];
+  if(prog[1]){ $("grpBtn").href = prog[1]; $("grpBtn").textContent = prog[0]+" এর WhatsApp গ্রুপে যোগ দিন"; }
   $("formView").hidden = true; $("doneView").hidden = false; window.scrollTo(0,0);
   const st=$("sendState"); st.hidden=true;
   if(SHEET_URL){
