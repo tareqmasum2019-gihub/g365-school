@@ -129,12 +129,13 @@ table.rt th{color:var(--muted);font-weight:600;font-size:13px}
       </div>
 
       <button class="btn gold" type="submit">আমার বার্তা তৈরি করো</button>
-      <p class="note" style="text-align:center">এই পেজ আপনার কোনো তথ্য জমা রাখে না। তথ্য শুধু আপনার ফোনে থেকে বার্তা তৈরি করে।</p>
+      <p class="note" style="text-align:center">আপনার দেওয়া তথ্য শুধু ভর্তির উদ্দেশ্যে শিক্ষকের কাছে যাবে এবং বার্তা তৈরিতে ব্যবহার হবে।</p>
     </form>
   </section>
 
   <section id="doneView" hidden>
     <h1>প্রায় শেষ! ৩টি ধাপ বাকি</h1>
+    <div class="info" id="sendState" hidden style="margin-bottom:10px"></div>
     <p class="lead" id="doneLead"></p>
 
     <div class="card">
@@ -212,6 +213,8 @@ const PROGRAMS = [
  ["Writing English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"]
 ];
 
+const SHEET_URL = ""; // Google Apps Script web app URL (ডিপ্লয়ের পর বসবে)
+const SHEET_KEY = "g365-201f7a34066f";
 const $ = id => document.getElementById(id);
 const toEn = s => String(s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
 const sel = $("prog");
@@ -250,6 +253,14 @@ $("f").addEventListener("submit", ev=>{
   $("grpBtn").href = prog[1];
   $("grpBtn").textContent = prog[0]+" এর WhatsApp গ্রুপে যোগ দিন";
   $("formView").hidden = true; $("doneView").hidden = false; window.scrollTo(0,0);
+  const st=$("sendState"); st.hidden=true;
+  if(SHEET_URL){
+    st.hidden=false; st.textContent="আবেদন জমা হচ্ছে…";
+    const body=JSON.stringify({key:SHEET_KEY,name,prog:prog[0],age:$("age").value.trim(),school:$("school").value.trim(),guardian:g,phone,fb:$("fb").value.trim(),addr,trx:$("trx").value.trim(),paynum:$("paynum").value.trim()});
+    fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
+      .then(()=>{ st.textContent="✓ আপনার আবেদন শিক্ষকের কাছে জমা হয়েছে। এখন নিচের ধাপগুলো সম্পন্ন করুন।"; })
+      .catch(()=>{ st.textContent="আবেদন সরাসরি জমা হয়নি (ইন্টারনেট সমস্যা)। অনুগ্রহ করে নিচের বার্তাটি WhatsApp-এ পাঠান।"; });
+  }
 });
 
 $("copyBtn").addEventListener("click", async ()=>{

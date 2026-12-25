@@ -129,12 +129,13 @@ table.rt th{color:var(--muted);font-weight:600;font-size:13px}
       </div>
 
       <button class="btn gold" type="submit">আমার বার্তা তৈরি করো</button>
-      <p class="note" style="text-align:center">এই পেজ আপনার কোনো তথ্য জমা রাখে না। তথ্য শুধু আপনার ফোনে থেকে বার্তা তৈরি করে।</p>
+      <p class="note" style="text-align:center">আপনার দেওয়া তথ্য শুধু ভর্তির উদ্দেশ্যে শিক্ষকের কাছে যাবে এবং বার্তা তৈরিতে ব্যবহার হবে।</p>
     </form>
   </section>
 
   <section id="doneView" hidden>
     <h1>প্রায় শেষ! ৩টি ধাপ বাকি</h1>
+    <div class="info" id="sendState" hidden style="margin-bottom:10px"></div>
     <p class="lead" id="doneLead"></p>
 
     <div class="card">
@@ -212,6 +213,8 @@ const PROGRAMS = [
  ["Writing English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"]
 ];
 
+const SHEET_URL = ""; // Google Apps Script web app URL (ডিপ্লয়ের পর বসবে)
+const SHEET_KEY = "g365-201f7a34066f";
 const $ = id => document.getElementById(id);
 const toEn = s => String(s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
 const sel = $("prog");
@@ -250,6 +253,14 @@ $("f").addEventListener("submit", ev=>{
   $("grpBtn").href = prog[1];
   $("grpBtn").textContent = prog[0]+" এর WhatsApp গ্রুপে যোগ দিন";
   $("formView").hidden = true; $("doneView").hidden = false; window.scrollTo(0,0);
+  const st=$("sendState"); st.hidden=true;
+  if(SHEET_URL){
+    st.hidden=false; st.textContent="আবেদন জমা হচ্ছে…";
+    const body=JSON.stringify({key:SHEET_KEY,name,prog:prog[0],age:$("age").value.trim(),school:$("school").value.trim(),guardian:g,phone,fb:$("fb").value.trim(),addr,trx:$("trx").value.trim(),paynum:$("paynum").value.trim()});
+    fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
+      .then(()=>{ st.textContent="✓ আপনার আবেদন শিক্ষকের কাছে জমা হয়েছে। এখন নিচের ধাপগুলো সম্পন্ন করুন।"; })
+      .catch(()=>{ st.textContent="আবেদন সরাসরি জমা হয়নি (ইন্টারনেট সমস্যা)। অনুগ্রহ করে নিচের বার্তাটি WhatsApp-এ পাঠান।"; });
+  }
 });
 
 $("copyBtn").addEventListener("click", async ()=>{
@@ -263,7 +274,7 @@ $("again").addEventListener("click", ()=>{
   $("doneView").hidden = true; $("formView").hidden = false; window.scrollTo(0,0);
 });
 </script>
-<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"sBoVtRwDT4MQPIQ2opulcg==","i":"saUKSBVD+SePq9Nu","c":"tHniYHUHI/fGdNk0h08XSX4kIeIZq3eX9Z1jMFD9gJ67PsOxM4ofzh5soZvh9LYd6+NJxtK6BHwGyWOE/5AE1di7cTho3uQENADJ3jj27ACILb99evpkgxNTeJrhtkUB48e2WY0N4cnaF0XUW0dfWrxuAe9dadnS6hWfUH0gx/YvO80bmkKr5uRrGYED9jUDKlzUQmLlCXiNXObcASmKES4qU97wfeMuWDHUcVB33l8xGJlp7p8OJKzUld10ZY5ISyTdqM+NwK3sT0y21Oes8U08+A2i3eBwrA1/YdA9BdBMwpEHRh/I4d0drgeUIFb1hTI49wa32ik5QCJcnpbjB94deBDZwtTWogqiIUEdSIh+lQzqSHGvxs1J2VsR1pzJJhLq9l5mDCDj8PcuQ+HB2B+rYYrT/6ThNuCmvNqjUwC66CaaOnCD/GRJCQ2YSmyLuOsQd0WqnIsHV7UdN4Fq60AY0R/GhAKhucSNlbQQ1B+Uyxe0Tg/vZ39aVJibS6KTD7ls31Q+S9f/zwAx6mmD+C1EojZX4wxqOkbqluBCC6baRxakPNUSRnMvnH3SK2BlTIFeS4m95C+baMAh08tghphCm2HniJoapB3JalEajLCrZ0sHZXBd9U7hM72FKepXuJq2QpnZXVoXq89Cejr9oLEPDtVe9UPzUFsG2FjWduDD7Ja3l61jfaknOLlmePH7XvLtTIyyT2AtjNH/60iS3ym6ZysrcV0aClfjhK+M5pI4heRVBGPuj0cdqjAIMLuC8uzV+6V/WQetmnoK7MKfFTnIRqXUiNw6CQs6fA0kjRiHaIwM1SQy3YCmhbZB8IddfenuDjowCDYhv2OMyUUPQ+CwKFenC1+IQlnJuA=="}}}</script>
+<script type="application/json" id="gdata">{"it":120000,"gen":"2026-12-25","rec":{"96e89ba38f1c85cb":{"s":"2QM/SoAH5LTFAS+WO5shYA==","i":"I3eX0pQJ3JHvZ/rl","c":"ApKfe6h0hZ4PV0tzos7aZngQjwS0O+nQfRZdIa36pcVk08wPJUzCd7NuqHqSZXGeZ0jhUcn8pIII3zNINgaEJSk+4SsETQmBN9M0g/HClmKBTJ9ce6S+zKc8BU9O+eFxKYv2s0X2hURQQD8MzElM7b2nxk+4W4CaM/x/NsLk72lyrEgSzK41Qq6HZFbE2L71gnL6fY9ng4iDajQREKZsekFSsPGDrBfekTymynXvBtsbOtQV68QiVFCMZNQvxPD9R/fkrMeEuSiWEXkEF/TuLTyDgbbMCuuMW6aUXhGh2vzMaMMh4AlTLMvJ/Vshe4bATEVPiXFXccLo3bMg9/ngK5rev+gyjsu7kbawMxp8eFSJ2flrNtHapTVR/fhFLuuH3qBqxufcqggFxIoMzJJ4pPSNr2CeXVHRpHbwmdEEBXVSqh20k7WiH+bj+sWnyfgoWX5wFVyYdJT8DyfGLs6qKq4uTAAZNihA3oU2v0ZCv4XfbmXXNtHcOUoNSKSrtV5GfvIEx00kkLmPS64uOsttEFYrm5CfIuaEwxe+C5fudQ+WyyiSKpdvjuxZoXicCDC5GNsLVaGJLGpsivHUO9k4Jjn71iLUvnpSn8ZYnCUlmgK6ewEKYacuwIIoYB1KIboxOPN16NeIMtM6fyMXEifBYtXxlG68lq2EzXUn6knTrLc26JyBBeXZGu+UkXgf1Dahv18mb/YR9UPO1ItxmA7+sDvUr6XuzRcABi5m3i4YTwiAMgfv1oBu9sOea4xR+37u94KJswYUt1BeWjlkcmtMs4kDWrDwrpYbVO7h+aNsqlONmzL9X4zCiq5IObRex5CgEcQk42irk3s2j4nPSdYCHW8FuWZkWLcQVp4DUQ=="}}}</script>
 
 <script>
 /* ===== অভিভাবক পোর্টাল ===== */
