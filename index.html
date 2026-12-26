@@ -539,6 +539,38 @@ function bookPane(prog,sid){
   let tick=false; window.addEventListener("scroll",()=>{ if(mode!=="all"||tick||Date.now()<lock||!document.body.contains(list)||root.closest("[hidden]")) return; tick=true; requestAnimationFrame(()=>{ tick=false; let cur=LIM; for(let i=0;i<N;i++){ if(boxes[i].getBoundingClientRect().bottom>28){ cur=i+1; break; } } if(cur!==p) setP(cur); }); },{passive:true});
   root.goLast=()=>{ place(); setTimeout(()=>go(p),60); }; place(); return root;
 }
+let SUBLOAD=null;
+function subPane(r){
+  const box=el("div",{class:"card",style:"margin-top:14px"});
+  const TYPES=["✏️ হাতের লেখা","📝 Sentence লেখা","🔡 Spelling / Dictation","🌐 অনুবাদ","📄 অন্যান্য"];
+  const sel=el("select",{style:"width:100%;min-height:46px;margin:6px 0"},...TYPES.map(t=>el("option",{value:t},t)));
+  const note=el("input",{type:"text",placeholder:"নোট (ঐচ্ছিক)",maxlength:"80",style:"width:100%;min-height:44px;margin:6px 0;box-sizing:border-box"});
+  const fi=el("input",{type:"file",accept:"image/*",hidden:""}), fc=el("input",{type:"file",accept:"image/*",capture:"environment",hidden:""});
+  const prev=el("img",{alt:"",style:"max-width:100%;border-radius:10px;display:none;margin:6px 0;border:1px solid var(--line)"});
+  const msg=el("div",{class:"note",style:"min-height:20px;margin:4px 0"}), list=el("div",{style:"margin-top:10px"});
+  let data=null;
+  const send=el("button",{class:"btn green",type:"button",style:"width:100%"},"📤 জমা দিন"); send.disabled=true;
+  const load=f=>{ if(!f) return; const u=URL.createObjectURL(f), im=new Image();
+    im.onload=()=>{ const M=1280, s=Math.min(1,M/Math.max(im.width,im.height)), cv=document.createElement("canvas"); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); data=cv.toDataURL("image/jpeg",.72); prev.src=data; prev.style.display="block"; send.disabled=false; msg.textContent="ছবি ঠিক আছে? নিচে 'জমা দিন' চাপুন।"; URL.revokeObjectURL(u); };
+    im.onerror=()=>{ msg.textContent="ছবিটি খোলা যায়নি। আবার চেষ্টা করুন।"; }; im.src=u; };
+  fi.addEventListener("change",()=>load(fi.files[0])); fc.addEventListener("change",()=>load(fc.files[0]));
+  const showList=a=>{ list.replaceChildren(); if(!a.length){ list.append(el("div",{class:"note"},"এখনো কিছু জমা দেননি।")); return; }
+    a.forEach(x=>list.append(el("div",{style:"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)"},el("div",{},el("b",{},x.ty||"জমা"),el("div",{class:"note"},x.t+(x.n?" · "+x.n:""))),el("div",{style:"text-align:right"},String(x.m||"").trim()?el("b",{style:"color:#15803d"},"নম্বর: "+x.m):el("span",{class:"note"},"⏳ দেখা হয়নি"),String(x.c||"").trim()?el("div",{class:"note"},x.c):null)))); };
+  const fetchList=()=>{ if(!SHEET_URL) return Promise.resolve([]); return fetch(SHEET_URL+"?sub=1&id="+encodeURIComponent(r.id)+"&ph="+encodeURIComponent(window.G365PH||"")+"&t="+Date.now()).then(x=>x.json()).then(a=>Array.isArray(a)?a:[]).catch(()=>null); };
+  const refresh=()=>fetchList().then(a=>{ if(a) showList(a); else list.replaceChildren(el("div",{class:"note"},"তালিকা এখন আনা যাচ্ছে না।")); return a; });
+  send.addEventListener("click",async()=>{
+    if(!data||!SHEET_URL) return; send.disabled=true; msg.textContent="পাঠানো হচ্ছে…";
+    const cid="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const body=JSON.stringify({key:SHEET_KEY,act:"sub",cid,id:r.id,ph:window.G365PH||"",name:r.n,prog:r.p,type:sel.value,note:note.value.trim(),img:data});
+    try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); }catch(_){ msg.textContent="পাঠানো যায়নি (ইন্টারনেট সমস্যা)। আবার চেষ্টা করুন।"; send.disabled=false; return; }
+    let ok=false; for(let i=0;i<5&&!ok;i++){ await new Promise(z=>setTimeout(z,2500)); const a=await fetchList(); if(a&&a.some(x=>x.k===cid)){ ok=true; showList(a); } }
+    if(ok){ msg.textContent="✓ জমা হয়েছে। শিক্ষক দেখে নম্বর দেবেন।"; msg.style.color="#15803d"; data=null; prev.style.display="none"; note.value=""; fi.value=""; fc.value=""; }
+    else{ msg.textContent="পাঠানো হয়েছে, তবে নিশ্চিত হওয়া যায়নি। কিছুক্ষণ পর তালিকায় দেখুন; না থাকলে আবার জমা দিন."; send.disabled=false; refresh(); } });
+  box.append(el("b",{style:"font-size:17px"},"📸 হাতের লেখা জমা দিন"),el("div",{class:"note",style:"margin:4px 0 6px"},"খাতায় লিখে ছবি তুলুন (বা গ্যালারি থেকে ছবি দিন)। শিক্ষক দেখে নম্বর দেবেন।"),sel,note,
+    el("div",{style:"display:flex;gap:8px;margin:6px 0"},el("button",{class:"btn",type:"button",style:"flex:1;margin:0",onclick:()=>fc.click()},"📷 ছবি তুলুন"),el("button",{class:"btn ghost",type:"button",style:"flex:1;margin:0",onclick:()=>fi.click()},"🖼️ গ্যালারি")),
+    fi,fc,prev,msg,send,el("b",{style:"display:block;margin-top:14px"},"📋 আমার জমা ও নম্বর"),list);
+  refresh(); return box;
+}
 function renderPortal(r){
   const v=$("pView"); v.replaceChildren();
   const taken=(r.ex||[]).filter(e=>!e.a);
@@ -573,7 +605,7 @@ function renderPortal(r){
   home.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
   home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করুন"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); } $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
-  const panes={home,book:el("div",{hidden:""},bookPane(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ুন। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"))};
+  const panes={home,book:el("div",{hidden:""},bookPane(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ুন। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"),subPane(r))};
   v.append(panes.home,panes.book,panes.note,panes.prop,panes.prac);
   const old=document.getElementById("snav"); if(old) old.remove();
   const items=[["home","🏠","Home"],["book","📖","My Book"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
@@ -589,7 +621,7 @@ async function portalLogin(id,ph,remember){
   id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
   if(!id||!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লিখুন।"; e.hidden=false; return false; }
   $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
-  const r=await openRecord(id,ph); if(r) await loadCtl(id);
+  const r=await openRecord(id,ph); if(r){ window.G365PH=ph; await loadCtl(id); }
   $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখুন";
   if(!r){ e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দিন। সমস্যা হলে শিক্ষককে জানান।"; e.hidden=false; return false; }
   if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ আপনার ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু করে দেওয়া হবে।"; e.hidden=false; const sn=document.getElementById("snav"); if(sn) sn.remove(); document.body.classList.remove("hasnav"); $("pView").hidden=true; $("pLogin").hidden=false; return false; }
