@@ -449,32 +449,46 @@ function fileList(arr,prog,icon,emptyIc,emptyT,emptyTxt){
   const L=arr.filter(x=>stuClsOk(x,prog)&&/^https:\/\//.test(x.u||"")); const box=el("div",{});
   if(!L.length){ box.append(emptyCard(emptyIc,emptyT,emptyTxt)); return box; }
   L.forEach(x=>box.append(el("a",{class:"fl",href:x.u,target:"_blank",rel:"noopener"},el("div",{class:"fi"},icon),el("div",{style:"flex:1;min-width:0"},el("b",{},x.t),x.d?el("small",{},x.d):null),el("div",{style:"font-size:20px"},"⬇")))); return box; }
-function bookPane(prog){
+function bookPane(prog,sid){
   const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
-  const N=B.n, key="g365:sbk:"+prog, mkey="g365:sbkm", dkey="g365:sbkd:"+prog;
+  const N=B.n, key="g365:sbk:"+sid, mkey="g365:sbkm", dkey="g365:sbkd:"+sid, pkey="g365:spin:"+sid;
   let p=1, mode="all"; try{ p=Number(localStorage.getItem(key))||1; mode=localStorage.getItem(mkey)||"all"; }catch(_){}
   p=Math.max(1,Math.min(N,p)); if(mode!=="one") mode="all";
   let done=new Set(); try{ done=new Set(JSON.parse(localStorage.getItem(dkey)||"[]")); }catch(_){}
   const src=i=>B.dir+String(i).padStart(3,"0")+".webp";
   const navH=()=>(document.getElementById("snav")||{}).offsetHeight||68;
   const cnt=el("div",{class:"note",style:"margin:4px 0 6px"});
-  const upCnt=()=>{ cnt.textContent="📖 "+B.name+" · শেষ করা "+bnD(done.size)+"/"+bnD(N)+" পাতা · ট্যাপ করলে ✓ শেষ (ফিরাতে 🔒 পিন লাগবে)"; };
+  const upCnt=()=>{ cnt.textContent="📖 "+B.name+" · শেষ করা "+bnD(done.size)+"/"+bnD(N)+" পাতা · ট্যাপ করলে ✓ শেষ (ফিরাতে নিজের 🔒 পিন লাগবে)"; };
   const boxes=[];
   function paint(i){ const x=boxes[i-1], d=done.has(i); x.style.borderColor=d?"#16a34a":""; x.style.borderWidth=d?"3px":"1px"; x.querySelector(".ov").style.display=d?"block":"none"; const t=x.querySelector(".dn"); t.textContent=d?"✓ শেষ":"○ শেষ করিনি"; t.style.background=d?"#16a34a":"#0008"; }
   function save(){ try{ localStorage.setItem(dkey,JSON.stringify([...done])); }catch(_){} }
   function tog(i){ if(done.has(i)){ unmarkDlg(i,i); return; } done.add(i); save(); paint(i); upCnt(); }
   function unmarkDlg(a,b){
-    const PIN="2339";
+    const MASTER="2339"; /* শিক্ষকের মাস্টার পিন: শুধু ভুলে যাওয়া পিন নতুন করতে */
     const ov=el("div",{style:"position:fixed;inset:0;background:#000a;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px"});
     const card=el("div",{style:"background:#fff;color:#111;border-radius:16px;padding:16px;width:100%;max-width:340px;box-sizing:border-box"});
     ov.append(card); document.body.append(ov);
     const close=()=>ov.remove(), inpS="width:100%;min-height:46px;font-size:18px;text-align:center;margin:6px 0;padding:0 8px";
     const btn=(t,f,c)=>el("button",{type:"button",class:"btn "+(c||"ghost"),style:"margin:5px 0",onclick:f},t);
-    function pinStep(){
-      card.replaceChildren(); const pi=el("input",{type:"password",inputmode:"numeric",placeholder:"পিন",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
-      const ok=()=>{ if(pi.value===PIN) rangeStep(); else { msg.textContent="পিন ভুল"; pi.value=""; } };
+    const enc=v=>{ try{ return btoa(unescape(encodeURIComponent("g365|"+sid+"|"+v))); }catch(_){ return "g365|"+sid+"|"+v; } };
+    const myPin=()=>{ try{ return localStorage.getItem(pkey); }catch(_){ return null; } };
+    function setStep(){
+      card.replaceChildren(); const p1=el("input",{type:"password",inputmode:"numeric",maxlength:"6",placeholder:"নতুন পিন (৪-৬ অঙ্ক)",style:inpS}), p2=el("input",{type:"password",inputmode:"numeric",maxlength:"6",placeholder:"আবার লিখুন",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
+      const ok=()=>{ const a=toEn(p1.value).trim(), b=toEn(p2.value).trim(); if(!/^\d{4,6}$/.test(a)){ msg.textContent="৪ থেকে ৬ অঙ্কের পিন দিন"; return; } if(a!==b){ msg.textContent="দুই ঘরে পিন মেলেনি"; return; } try{ localStorage.setItem(pkey,enc(a)); }catch(_){} rangeStep(); };
+      card.append(el("b",{style:"font-size:18px"},"🔒 নিজের পিন বানান"),el("div",{class:"note",style:"margin:4px 0"},"পড়া মার্ক ফেরাতে এই পিন লাগবে। পিনটা মনে রাখুন।"),p1,p2,msg,btn("পিন সেট করুন",ok,"gold"),btn("বাতিল",close)); setTimeout(()=>p1.focus(),50);
+    }
+    function forgotStep(){
+      card.replaceChildren(); const pi=el("input",{type:"password",inputmode:"numeric",placeholder:"শিক্ষকের কোড",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
+      const ok=()=>{ if(toEn(pi.value).trim()===MASTER) setStep(); else { msg.textContent="কোড ভুল"; pi.value=""; } };
       pi.addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
-      card.append(el("b",{style:"font-size:18px"},"🔒 পড়া হয়নি করতে পিন দিন"),pi,msg,btn("ঠিক আছে",ok,"gold"),btn("বাতিল",close)); setTimeout(()=>pi.focus(),50);
+      card.append(el("b",{style:"font-size:18px"},"পিন ভুলে গেছেন?"),el("div",{class:"note",style:"margin:4px 0"},"নতুন পিন বানাতে শিক্ষকের কাছ থেকে কোড নিন।"),pi,msg,btn("ঠিক আছে",ok,"gold"),btn("পিছনে",pinStep));
+    }
+    function pinStep(){
+      if(!myPin()){ setStep(); return; }
+      card.replaceChildren(); const pi=el("input",{type:"password",inputmode:"numeric",placeholder:"আপনার পিন",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
+      const ok=()=>{ if(enc(toEn(pi.value).trim())===myPin()) rangeStep(); else { msg.textContent="পিন ভুল"; pi.value=""; } };
+      pi.addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
+      card.append(el("b",{style:"font-size:18px"},"🔒 পড়া হয়নি করতে পিন দিন"),pi,msg,btn("ঠিক আছে",ok,"gold"),el("button",{type:"button",class:"btn ghost",style:"margin:5px 0;min-height:40px;font-size:14px",onclick:forgotStep},"পিন ভুলে গেছি"),btn("বাতিল",close)); setTimeout(()=>pi.focus(),50);
     }
     function rangeStep(){
       card.replaceChildren();
@@ -544,7 +558,7 @@ function renderPortal(r){
   home.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
   home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করুন"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); } $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
-  const panes={home,book:el("div",{hidden:""},bookPane(r.p)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ুন। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"))};
+  const panes={home,book:el("div",{hidden:""},bookPane(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ুন। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"))};
   v.append(panes.home,panes.book,panes.note,panes.prop,panes.prac);
   const old=document.getElementById("snav"); if(old) old.remove();
   const items=[["home","🏠","Home"],["book","📖","My Book"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
