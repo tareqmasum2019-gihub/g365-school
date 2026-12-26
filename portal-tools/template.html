@@ -13,6 +13,32 @@
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.5}
 button,input,select,textarea{font:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- প্রিমিয়াম ক্লাস-পিকার ---- */
+.pickbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f2b705,#e8590c 45%,#7048e8) border-box;color:var(--ink);box-shadow:0 6px 16px #16254f26;cursor:pointer}
+.pickbtn.bad{background:var(--card);border-color:var(--bad)}
+.pickbtn .pv{flex:1;font-weight:700}.pickbtn .pv small{display:block;font-weight:500;color:var(--muted);font-size:12px}.pickbtn .pa{font-size:18px;color:#7048e8}
+#pkOv{position:fixed;inset:0;z-index:99;background:#0a1230b8;backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+#pkSh{width:100%;max-width:520px;max-height:86vh;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #0008;display:flex;flex-direction:column;overflow:hidden;animation:pkUp .22s ease-out}
+@keyframes pkUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#pkHd{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;background:linear-gradient(135deg,#16254f,#2b3f8f 60%,#7048e8);color:#fff}
+#pkHd b{flex:1;font-size:18px}#pkHd i{font-style:normal;color:#ffd24d}
+#pkX{border:0;background:#ffffff26;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+#pkLs{overflow:auto;padding:12px 12px 20px;-webkit-overflow-scrolling:touch}
+.pkG{margin:10px 4px 8px;font-size:13px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.pkG span{padding:3px 12px;border-radius:99px;color:#fff}
+.pkG .on{background:linear-gradient(135deg,#16a34a,#0d9488)}.pkG .soon{background:linear-gradient(135deg,#8b93a7,#5d6577)}
+.pkR{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 10px;padding:10px 12px;border-radius:16px;border:2px solid transparent;background:var(--card);color:var(--ink);box-shadow:0 5px 14px #16254f1f,inset 0 1px 0 #fff8;cursor:pointer;transition:transform .08s}
+.pkR:active:not(:disabled){transform:scale(.985)}
+.pkR .bd{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;text-shadow:0 2px 4px #0005;box-shadow:0 6px 12px var(--sh,#0004),inset 0 2px 0 #fff5}
+.pkR .nm{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.25}
+.pkR .ch{flex:none;max-width:112px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.25;padding:5px 9px;border-radius:12px;color:#7a4a00;background:linear-gradient(135deg,#fff3c4,#ffd966);box-shadow:0 2px 6px #f2b70555}
+.pkR.sel{border-color:#f2b705;background:linear-gradient(135deg,var(--card),#fff7da)}
+.pkR.sel .nm::after{content:" ✓";color:#16a34a}
+.pkR:disabled{cursor:not-allowed;box-shadow:none;background:var(--bg);border:2px dashed var(--line)}
+.pkR:disabled .bd{background:linear-gradient(135deg,#b8bfcd,#8b93a7)!important;box-shadow:none;text-shadow:none}
+.pkR:disabled .nm{color:var(--muted)}
+.pkR:disabled .ch{color:#475569;background:linear-gradient(135deg,#e2e8f0,#cbd5e1);box-shadow:none}
 </style>
 </head>
 <body>
@@ -221,13 +247,39 @@ const SHEET_KEY = "g365-201f7a34066f";
 const $ = id => document.getElementById(id);
 const toEn = s => String(s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
 const sel = $("prog");
+const OPEN_N=10; /* Class 1–10 চালু */
 PROGRAMS.forEach((p,i)=>{ const o=document.createElement("option"); o.value=String(i);
-  const isCls=/^Class (\d+)$/.test(p[0]); const open=i<10; /* Class 1–10 চালু, বাকিগুলো এপ্রিল থেকে */
+  const isCls=/^Class (\d+)$/.test(p[0]); const open=i<OPEN_N; /* Class 1–10 চালু, বাকিগুলো এপ্রিল থেকে */
   o.textContent=p[0]+(isCls?"  ·  English 1st & 2nd Paper":"")+(open?"":"  ·  এপ্রিলে শুরু");
   if(!open) o.disabled=true; sel.appendChild(o); });
+/* ---- প্রিমিয়াম ক্লাস-পিকার (লুকানো select-এর মান সেট করে) ---- */
+(function(){
+  const COL=[["#ff6b6b","#e03131"],["#ffa94d","#e8590c"],["#ffd43b","#f08c00"],["#69db7c","#2f9e44"],["#38d9a9","#0c8599"],["#4dabf7","#1971c2"],["#748ffc","#4263eb"],["#9775fa","#6741d9"],["#e599f7","#ae3ec9"],["#f783ac","#c2255c"]];
+  const OTH=["#8b93a7","#5d6577"];
+  const btn=document.createElement("button"); btn.type="button"; btn.id="progBtn"; btn.className="pickbtn"; btn.setAttribute("aria-haspopup","dialog");
+  const paint=()=>{ const v=sel.value; const p=v===""?null:PROGRAMS[Number(v)];
+    btn.innerHTML='<span class="pv">'+(p?esc(p[0])+(/^Class \d+$/.test(p[0])?'<small>English 1st &amp; 2nd Paper</small>':''):'বেছে নিন<small>ক্লাস বা প্রোগ্রাম ট্যাপ করুন</small>')+'</span><span class="pa">▾</span>'; };
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  sel.style.display="none"; sel.parentNode.insertBefore(btn,sel); sel.addEventListener("change",paint); paint();
+  function close(){ const o=document.getElementById("pkOv"); if(o) o.remove(); document.body.style.overflow=""; }
+  function row(i,open){ const p=PROGRAMS[i], isC=/^Class (\d+)$/.test(p[0]), n=isC?Number(p[0].slice(6)):0;
+    const c=isC?COL[(n-1)%10]:OTH; const b=document.createElement("button"); b.type="button"; b.className="pkR"+(sel.value===String(i)?" sel":""); b.disabled=!open;
+    const short=isC?String(n):(p[0].replace(/[^A-Za-z]/g,"").slice(0,2)||"•");
+    b.innerHTML='<span class="bd" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+');--sh:'+c[1]+'88">'+esc(short)+'</span><span class="nm">'+esc(p[0])+'</span>'+(isC&&open?'<span class="ch">English 1st &amp; 2nd Paper</span>':'')+(!open?'<span class="ch">🔒 এপ্রিলে শুরু</span>':'');
+    if(open) b.addEventListener("click",()=>{ sel.value=String(i); sel.dispatchEvent(new Event("change",{bubbles:true})); btn.classList.remove("bad"); sel.classList.remove("bad"); const e=$("e_prog"); if(e) e.hidden=true; close(); }); return b; }
+  btn.addEventListener("click",()=>{ close(); const ov=document.createElement("div"); ov.id="pkOv"; document.body.style.overflow="hidden";
+    ov.innerHTML='<div id="pkSh" role="dialog" aria-label="ক্লাস বা প্রোগ্রাম"><div id="pkHd"><b>ক্লাস / প্রোগ্রাম বেছে নিন<br><i style="font-size:13px;font-weight:500">ভর্তি চলছে: Class 1–10</i></b><button id="pkX" type="button" aria-label="বন্ধ">✕</button></div><div id="pkLs"></div></div>';
+    document.body.appendChild(ov); const ls=ov.querySelector("#pkLs");
+    ov.addEventListener("click",e=>{ if(e.target===ov) close(); }); ov.querySelector("#pkX").addEventListener("click",close);
+    const g1=document.createElement("div"); g1.className="pkG"; g1.innerHTML='<span class="on">✅ ভর্তি চলমান</span>'; ls.appendChild(g1);
+    for(let i=0;i<PROGRAMS.length;i++){ if(i===OPEN_N){ const g2=document.createElement("div"); g2.className="pkG"; g2.innerHTML='<span class="soon">🔒 এপ্রিল থেকে শুরু</span>'; ls.appendChild(g2); } ls.appendChild(row(i,i<OPEN_N)); }
+    const s=ls.querySelector(".sel"); if(s) setTimeout(()=>s.scrollIntoView({block:"center"}),30); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+})();
+
 $("bk").textContent = BKASH;
 
-function flag(id, bad){ $(id).classList.toggle("bad", bad); const e=$("e_"+id); if(e) e.hidden = !bad; return bad; }
+function flag(id, bad){ $(id).classList.toggle("bad", bad); if(id==="prog"){ const pb=$("progBtn"); if(pb) pb.classList.toggle("bad",bad); } const e=$("e_"+id); if(e) e.hidden = !bad; return bad; }
 
 $("f").addEventListener("submit", ev=>{
   ev.preventDefault();
@@ -237,7 +289,7 @@ $("f").addEventListener("submit", ev=>{
     flag("sname", !name), flag("prog", $("prog").value===""), flag("gname", !g),
     flag("phone", !/^(\+?88)?01[3-9]\d{8}$/.test(phone)), flag("addr", !addr)
   ];
-  if(bads.some(Boolean)){ const first=document.querySelector(".bad"); if(first) first.focus(); return; }
+  if(bads.some(Boolean)){ const first=document.querySelector(".bad:not([style*=\"display: none\"])"); if(first){ first.focus(); try{ first.scrollIntoView({block:"center"}); }catch(_){} } return; }
   const prog = PROGRAMS[Number($("prog").value)];
   const lines = [
     "G365 School ভর্তি আবেদন",
