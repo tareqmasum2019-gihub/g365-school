@@ -231,6 +231,7 @@ input:focus,textarea:focus{outline:none;border-color:#7048e8;box-shadow:0 0 0 3p
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="pRem" type="checkbox" checked style="width:22px;min-height:22px"> এই ফোনে মনে রাখুন</label>
       <div class="err" id="pErr" hidden></div>
       <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখুন</button>
+      <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখুন (নমুনা শিক্ষার্থী)</button>
     </div>
     <p class="note">ID না জানলে বা নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করুন। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
   </div>
@@ -454,6 +455,7 @@ async function portalLogin(id,ph,remember){
   renderPortal(r); return true;
 }
 $("pGo").addEventListener("click",()=>portalLogin($("pId").value,$("pPh").value,$("pRem").checked));
+$("pDemo").addEventListener("click",()=>{ $("pId").value="G365-DEMO-000"; $("pPh").value="01700000000"; portalLogin("G365-DEMO-000","01700000000",false); });
 [ "pId","pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
 function showTab(t){
   const por=t==="P"; $("admWrap").hidden=por; $("portalView").hidden=!por;
