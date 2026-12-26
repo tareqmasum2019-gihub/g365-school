@@ -458,11 +458,21 @@ async function loadCtl(id){
     try{
       const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),5000);
       const j=await fetch(SHEET_URL+"?ctl=1&id="+encodeURIComponent(id)+"&t="+Date.now(),{signal:ac.signal}).then(x=>x.json()); clearTimeout(tm);
-      if(j&&typeof j==="object"&&j.o&&typeof j.o==="object"){ CTL={o:j.o,s:j.s==="blocked"?"blocked":"ok"}; try{ localStorage.setItem(ck,JSON.stringify(CTL)); }catch(_){} return CTL; }
+      if(j&&typeof j==="object"&&j.o&&typeof j.o==="object"){ CTL={o:j.o,d:(j.d&&typeof j.d==="object")?j.d:{},s:j.s==="blocked"?"blocked":"ok"}; try{ localStorage.setItem(ck,JSON.stringify(CTL)); }catch(_){} return CTL; }
     }catch(_){}
   }
   try{ const c=JSON.parse(localStorage.getItem(ck)||"null"); if(c&&c.o) CTL=c; }catch(_){}
   return CTL;
+}
+function dayNote(prog,LIM){
+  const k=String(prog).toLowerCase().replace(/\s+/g," ").trim(), d=CTL&&CTL.d?CTL.d[k]:null;
+  const MB=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  let t=d&&d.t?String(d.t).split("-"):null; const dt=t&&t.length===3?bnD(Number(t[2]))+" "+MB[Number(t[1])-1]:"";
+  if(d&&!d.man){
+    if(!d.n) return "ক্লাস শুরু হলে প্রথম Day-এর পাতা খুলবে"+(dt?" ("+dt+" সকাল ৬টা)":"")+"। প্রতিদিন একটু একটু করে পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করুন।";
+    return "আজ Day "+bnD(d.n)+" · "+bnD(LIM)+" পাতা পর্যন্ত খোলা আছে। "+(dt?"পরের পাতা খুলবে "+dt+" সকাল ৬টায়। ":"")+"আগের সব পাতা আবার পড়তে পারবেন।";
+  }
+  return "আজ "+bnD(LIM)+" পাতা পর্যন্ত খোলা আছে। শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবেন।";
 }
 function bookPane(prog,sid){
   const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
@@ -522,7 +532,7 @@ function bookPane(prog,sid){
     el("span",{style:"pointer-events:none"},bnD(i))));
   const list=el("div",{style:"width:100%"},boxes), wrap=el("div",{style:"overflow-x:auto;-webkit-overflow-scrolling:touch"},list);
   const ins=[], mb=[]; let zoom=false, lock=0;
-  const lockCard=LIM<N?el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:34px"},"🔒"),el("b",{},"পরের পাতাগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},"আজ "+bnD(LIM)+" পাতা পর্যন্ত খোলা আছে। প্রতিদিন শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবেন।")):null;
+  const lockCard=LIM<N?el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:34px"},"🔒"),el("b",{},"পরের পাতাগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},dayNote(prog,LIM))):null;
   const vis=()=>{ boxes.forEach((x,i)=>{ x.hidden=(i>=LIM||(mode==="one"&&i!==p-1)); }); if(lockCard) lockCard.hidden=!(mode==="all"||p>=LIM); };
   const setP=i=>{ p=i; ins.forEach(x=>{x.value=String(p)}); try{localStorage.setItem(key,String(p));}catch(_){} };
   function go(i){ i=Math.max(1,Math.min(LIM,Math.round(i)||1)); setP(i); lock=Date.now()+700; if(mode==="one"){ vis(); window.scrollTo(0,0); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); } else boxes[i-1].scrollIntoView({block:"start"}); }

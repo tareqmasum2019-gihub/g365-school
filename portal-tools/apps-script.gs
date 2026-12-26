@@ -37,12 +37,33 @@ function doGet(e){
     if(!c){ c=ss.insertSheet("Control"); c.appendRow(["ক্লাস (যেমন Class 1)","আজ কত পাতা পর্যন্ত খোলা (শুধু সংখ্যা)","নোট"]); c.appendRow(["Class 1",10,"উদাহরণ — সংখ্যা বদলে দিন। ফাঁকা বা এই সারি না থাকলে সব পাতা খোলা"]); c.setFrozenRows(1); }
     let b=ss.getSheetByName("Block");
     if(!b){ b=ss.insertSheet("Block"); b.appendRow(["ID (যেমন G365-001)","নাম (মনে রাখার জন্য)","অবস্থা (বন্ধ / চালু)","নোট"]); b.setFrozenRows(1); }
-    const o={}; let n=c.getLastRow();
-    if(n>1){ c.getRange(2,1,n-1,2).getValues().forEach(r=>{ const k=String(r[0]).toLowerCase().replace(/\s+/g," ").trim(), v=Number(r[1]); if(k&&v>0) o[k]=Math.floor(v); }); }
+    const o={}, dd={}; let n=c.getLastRow();
+    /* ১) রুটিন (Plan ট্যাব): ক্লাস | Day | কবে খুলবে (yyyy-mm-dd) | কত পাতা পর্যন্ত খোলা | নোট। প্রতিদিন সকাল ৬টায় পরের Day খোলে */
+    let pl=ss.getSheetByName("Plan");
+    if(!pl){ pl=ss.insertSheet("Plan"); pl.appendRow(["ক্লাস (যেমন Class 1)","Day","কবে খুলবে (yyyy-mm-dd)","কত পাতা পর্যন্ত খোলা","নোট"]); pl.setFrozenRows(1); }
+    const pn=pl.getLastRow();
+    if(pn>1){
+      const now=new Date(), tz="Asia/Dhaka";
+      const nowKey=Utilities.formatDate(now,tz,"yyyy-MM-dd")+(Number(Utilities.formatDate(now,tz,"HH"))>=6?"~1":"~0"); /* ৬টার পর আজকের তারিখ খোলা */
+      const by={};
+      pl.getRange(2,1,pn-1,4).getValues().forEach(r=>{
+        const k=String(r[0]).toLowerCase().replace(/\s+/g," ").trim(), pg=Math.floor(Number(r[3])), dn=Number(r[1]);
+        let ds=r[2]; try{ ds=(ds instanceof Date)?Utilities.formatDate(ds,tz,"yyyy-MM-dd"):String(ds).trim().slice(0,10); }catch(_){ ds=""; }
+        if(!k||!(pg>0)||!/^\d{4}-\d{2}-\d{2}$/.test(ds)) return;
+        (by[k]=by[k]||[]).push({d:dn,t:ds,p:pg});
+      });
+      Object.keys(by).forEach(k=>{
+        const L=by[k].sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:a.d-b.d); let cur=null, nxt=null;
+        L.forEach(x=>{ const open=(x.t+"~1")<=nowKey || (x.t+"~0")<nowKey; if(open) cur=x; else if(!nxt) nxt=x; });
+        o[k]=cur?cur.p:1; dd[k]={n:cur?cur.d:0,t:nxt?nxt.t:"",tp:nxt?nxt.p:0,max:L[L.length-1].p};
+      });
+    }
+    /* ২) হাতে বদলানো (Control ট্যাব) — রুটিনের চেয়ে এটা আগে চলে। "উদাহরণ" লেখা সারি ধরা হয় না */
+    if(n>1){ c.getRange(2,1,n-1,3).getValues().forEach(r=>{ const k=String(r[0]).toLowerCase().replace(/\s+/g," ").trim(), v=Number(r[1]); if(k&&v>0&&!/^\s*উদাহরণ/.test(String(r[2]))){ o[k]=Math.floor(v); if(dd[k]) dd[k].man=1; } }); }
     const id=String(e.parameter.id||"").trim().toUpperCase().replace(/\s+/g,""); let s="ok";
     n=b.getLastRow();
     if(id && n>1){ b.getRange(2,1,n-1,3).getValues().forEach(r=>{ if(String(r[0]).trim().toUpperCase().replace(/\s+/g,"")===id && /বন্ধ|block|off|stop/i.test(String(r[2]))) s="blocked"; }); }
-    return ContentService.createTextOutput(JSON.stringify({o:o,s:s})).setMimeType(ContentService.MimeType.JSON);
+    return ContentService.createTextOutput(JSON.stringify({o:o,s:s,d:dd})).setMimeType(ContentService.MimeType.JSON);
   }
   if(e && e.parameter && e.parameter.sub==="1"){
     const id=String(e.parameter.id||"").trim().toUpperCase().replace(/\s+/g,""), ph=String(e.parameter.ph||"").replace(/\D/g,"").slice(-11);
