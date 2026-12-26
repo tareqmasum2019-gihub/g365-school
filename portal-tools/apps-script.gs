@@ -45,6 +45,16 @@ function doGet(e){
     if(pn>1){
       const now=new Date(), tz="Asia/Dhaka";
       const nowKey=Utilities.formatDate(now,tz,"yyyy-MM-dd")+(Number(Utilities.formatDate(now,tz,"HH"))>=6?"~1":"~0"); /* ৬টার পর আজকের তারিখ খোলা */
+      /* ছুটি (Holiday ট্যাব): ওই তারিখে ক্লাস নেই — পরের Day গুলো নিজে নিজে এক দিন করে পিছিয়ে যায় */
+      let hs=ss.getSheetByName("Holiday");
+      if(!hs){ hs=ss.insertSheet("Holiday"); hs.appendRow(["ছুটির তারিখ (yyyy-mm-dd)","ক্লাস (খালি = সব ক্লাস)","নোট"]); hs.appendRow(["2027-01-15","","উদাহরণ — এই তারিখে ক্লাস বন্ধ; পরের Day গুলো এক দিন পিছাবে"]); hs.setFrozenRows(1); }
+      const hol={"*":{}}, hn=hs.getLastRow();
+      if(hn>1){ hs.getRange(2,1,hn-1,3).getValues().forEach(r=>{
+        if(/^\s*উদাহরণ/.test(String(r[2]))) return;
+        let hd=r[0]; try{ hd=(hd instanceof Date)?Utilities.formatDate(hd,tz,"yyyy-MM-dd"):String(hd).trim().slice(0,10); }catch(_){ hd=""; }
+        if(!/^\d{4}-\d{2}-\d{2}$/.test(hd)) return;
+        const hk=String(r[1]).toLowerCase().replace(/\s+/g," ").trim()||"*"; (hol[hk]=hol[hk]||{})[hd]=1;
+      }); }
       const by={};
       pl.getRange(2,1,pn-1,4).getValues().forEach(r=>{
         const k=String(r[0]).toLowerCase().replace(/\s+/g," ").trim(), pg=Math.floor(Number(r[3])), dn=Number(r[1]);
@@ -54,6 +64,8 @@ function doGet(e){
       });
       Object.keys(by).forEach(k=>{
         const L=by[k].sort((a,b)=>a.t<b.t?-1:a.t>b.t?1:a.d-b.d); let cur=null, nxt=null;
+        const H=Object.assign({},hol["*"],hol[k]||{});
+        if(Object.keys(H).length){ let sh=0; L.forEach(x=>{ let e=addD(x.t,sh); while(H[e]){ sh++; e=addD(x.t,sh); } x.t=e; }); }
         L.forEach(x=>{ const open=(x.t+"~1")<=nowKey || (x.t+"~0")<nowKey; if(open) cur=x; else if(!nxt) nxt=x; });
         o[k]=cur?cur.p:0; dd[k]={n:cur?cur.d:0,t:nxt?nxt.t:"",tp:nxt?nxt.p:0,max:L[L.length-1].p};
       });
@@ -98,4 +110,5 @@ function subSave(d){
   sh.appendRow([new Date(),id,c(d.name),c(d.prog),c(d.type),c(d.note),f.getUrl(),"","","'"+ph,String(d.cid||"").slice(0,30)]);
   return out("ok");
 }
+function addD(s,k){ const d=new Date(s+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+k); return d.toISOString().slice(0,10); }
 function out(t){ return ContentService.createTextOutput(t); }

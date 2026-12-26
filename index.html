@@ -485,7 +485,7 @@ function classPane(prog,sid){
   const ck=String(prog).toLowerCase().replace(/\s+/g," ").trim();
   const dInfo=CTL&&CTL.d?CTL.d[ck]:null;
   const bookPaneEl=MYBOOKS[prog]?bookPane(prog,sid):null;
-  const folders=[["Vocabulary","📁",0],["Sentence","📁",n===1?1:0],["Book","📖",bookPaneEl?1:0],["Listening","🎧",0],["Speaking","🗣️",0],["Reading","📚",0],["Revision","🔁",0],["Translation","🌐",0],["Spelling & Dictation","🔡",0],["Phrases","🔗",0],["Sentence Patterns","🧩",0]];
+  const folders=[["Book","📖",bookPaneEl?1:0],["Vocabulary","📁",0],["Sentence","📁",n===1?1:0],["Listening","🎧",0],["Speaking","🗣️",0],["Reading","📚",0],["Revision","🔁",0],["Translation","🌐",0],["Spelling & Dictation","🔡",0],["Phrases","🔗",0],["Sentence Patterns","🧩",0]];
   if(n>=1&&n<=3) folders.push(["Phonics","🔊",0],["Handwriting","✏️",0]);
   const hue=i=>"hsl("+Math.round((i*7+3)*360/24)+" 55% 28%)";
   const grid=el("div",{}), view=el("div",{hidden:""});
