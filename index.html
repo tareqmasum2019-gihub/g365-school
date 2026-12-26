@@ -449,16 +449,30 @@ function fileList(arr,prog,icon,emptyIc,emptyT,emptyTxt){
   const L=arr.filter(x=>stuClsOk(x,prog)&&/^https:\/\//.test(x.u||"")); const box=el("div",{});
   if(!L.length){ box.append(emptyCard(emptyIc,emptyT,emptyTxt)); return box; }
   L.forEach(x=>box.append(el("a",{class:"fl",href:x.u,target:"_blank",rel:"noopener"},el("div",{class:"fi"},icon),el("div",{style:"flex:1;min-width:0"},el("b",{},x.t),x.d?el("small",{},x.d):null),el("div",{style:"font-size:20px"},"⬇")))); return box; }
+let CTL=null;
+function ctlLim(prog,N){ const v=CTL&&CTL.o?Number(CTL.o[String(prog).toLowerCase().replace(/\s+/g," ").trim()]):0; return v>0?Math.min(N,Math.floor(v)):N; }
+async function loadCtl(id){
+  const ck="g365:ctl:"+id; CTL=null;
+  if(SHEET_URL){
+    try{
+      const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),5000);
+      const j=await fetch(SHEET_URL+"?ctl=1&id="+encodeURIComponent(id)+"&t="+Date.now(),{signal:ac.signal}).then(x=>x.json()); clearTimeout(tm);
+      if(j&&typeof j==="object"&&j.o&&typeof j.o==="object"){ CTL={o:j.o,s:j.s==="blocked"?"blocked":"ok"}; try{ localStorage.setItem(ck,JSON.stringify(CTL)); }catch(_){} return CTL; }
+    }catch(_){}
+  }
+  try{ const c=JSON.parse(localStorage.getItem(ck)||"null"); if(c&&c.o) CTL=c; }catch(_){}
+  return CTL;
+}
 function bookPane(prog,sid){
   const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
-  const N=B.n, key="g365:sbk:"+sid, mkey="g365:sbkm", dkey="g365:sbkd:"+sid, pkey="g365:spin:"+sid;
+  const N=B.n, LIM=ctlLim(prog,N), key="g365:sbk:"+sid, mkey="g365:sbkm", dkey="g365:sbkd:"+sid, pkey="g365:spin:"+sid;
   let p=1, mode="all"; try{ p=Number(localStorage.getItem(key))||1; mode=localStorage.getItem(mkey)||"all"; }catch(_){}
-  p=Math.max(1,Math.min(N,p)); if(mode!=="one") mode="all";
+  p=Math.max(1,Math.min(LIM,p)); if(mode!=="one") mode="all";
   let done=new Set(); try{ done=new Set(JSON.parse(localStorage.getItem(dkey)||"[]")); }catch(_){}
   const src=i=>B.dir+String(i).padStart(3,"0")+".webp";
   const navH=()=>(document.getElementById("snav")||{}).offsetHeight||68;
   const cnt=el("div",{class:"note",style:"margin:4px 0 6px"});
-  const upCnt=()=>{ cnt.textContent="📖 "+B.name+" · শেষ করা "+bnD(done.size)+"/"+bnD(N)+" পাতা · ট্যাপ করলে ✓ শেষ (ফিরাতে নিজের 🔒 পিন লাগবে)"; };
+  const upCnt=()=>{ cnt.textContent="📖 "+B.name+" · শেষ করা "+bnD(done.size)+"/"+bnD(LIM)+" পাতা · ট্যাপ করলে ✓ শেষ (ফিরাতে নিজের 🔒 পিন লাগবে)"+(LIM<N?" · আজ "+bnD(LIM)+" পাতা পর্যন্ত খোলা":""); };
   const boxes=[];
   function paint(i){ const x=boxes[i-1], d=done.has(i); x.style.borderColor=d?"#16a34a":""; x.style.borderWidth=d?"3px":"1px"; x.querySelector(".ov").style.display=d?"block":"none"; const t=x.querySelector(".dn"); t.textContent=d?"✓ শেষ":"○ শেষ করিনি"; t.style.background=d?"#16a34a":"#0008"; }
   function save(){ try{ localStorage.setItem(dkey,JSON.stringify([...done])); }catch(_){} }
@@ -501,27 +515,28 @@ function bookPane(prog,sid){
     pinStep();
   }
   for(let i=1;i<=N;i++) boxes.push(el("div",{class:"pgx","data-p":String(i),onclick:()=>tog(i),style:"cursor:pointer;scroll-margin-top:8px"},
-    el("img",{alt:"Page "+i,loading:"lazy",decoding:"async",src:src(i)}),
+    i<=LIM?el("img",{alt:"Page "+i,loading:"lazy",decoding:"async",src:src(i)}):null,
     el("div",{class:"ov",style:"display:none;position:absolute;inset:0;background:rgba(34,197,94,.28);pointer-events:none"}),
     el("span",{class:"dn",style:"left:8px;top:8px;right:auto;bottom:auto;font-size:14px;font-weight:700;padding:3px 10px;pointer-events:none"},"○ শেষ করিনি"),
     el("span",{style:"pointer-events:none"},bnD(i))));
   const list=el("div",{style:"width:100%"},boxes), wrap=el("div",{style:"overflow-x:auto;-webkit-overflow-scrolling:touch"},list);
   const ins=[], mb=[]; let zoom=false, lock=0;
-  const vis=()=>boxes.forEach((x,i)=>{ x.hidden=(mode==="one"&&i!==p-1); });
+  const lockCard=LIM<N?el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:34px"},"🔒"),el("b",{},"পরের পাতাগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},"আজ "+bnD(LIM)+" পাতা পর্যন্ত খোলা আছে। প্রতিদিন শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবেন।")):null;
+  const vis=()=>{ boxes.forEach((x,i)=>{ x.hidden=(i>=LIM||(mode==="one"&&i!==p-1)); }); if(lockCard) lockCard.hidden=!(mode==="all"||p>=LIM); };
   const setP=i=>{ p=i; ins.forEach(x=>{x.value=String(p)}); try{localStorage.setItem(key,String(p));}catch(_){} };
-  function go(i){ i=Math.max(1,Math.min(N,Math.round(i)||1)); setP(i); lock=Date.now()+700; if(mode==="one"){ vis(); window.scrollTo(0,0); [i+1,i+2].forEach(j=>{ if(j<=N){ const x=new Image(); x.src=src(j); } }); } else boxes[i-1].scrollIntoView({block:"start"}); }
+  function go(i){ i=Math.max(1,Math.min(LIM,Math.round(i)||1)); setP(i); lock=Date.now()+700; if(mode==="one"){ vis(); window.scrollTo(0,0); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); } else boxes[i-1].scrollIntoView({block:"start"}); }
   const setMode=m=>{ mode=m; try{localStorage.setItem(mkey,m);}catch(_){} mb.forEach(x=>{x.textContent=mode==="all"?"📄 একটা":"📑 সব"}); vis(); setTimeout(()=>go(p),30); };
   const mk=(t,f,l)=>el("button",{type:"button","aria-label":l,style:"flex:none;min-width:42px;min-height:44px;padding:0 10px;border:0;border-radius:12px;font-weight:700;color:#fff;background:linear-gradient(180deg,#2b3f8f,#16254f);box-shadow:0 4px 10px #16254f44",onclick:f},t);
-  const inp=el("input",{type:"number",min:"1",max:String(N),value:String(p),inputmode:"numeric","aria-label":"পাতা নম্বর",style:"width:56px;min-height:44px;text-align:center;margin:0;padding:0 4px"});
+  const inp=el("input",{type:"number",min:"1",max:String(LIM),value:String(p),inputmode:"numeric","aria-label":"পাতা নম্বর",style:"width:56px;min-height:44px;text-align:center;margin:0;padding:0 4px"});
   ins.push(inp); inp.addEventListener("change",()=>go(Number(inp.value))); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(Number(inp.value)); });
   const m=mk(mode==="all"?"📄 একটা":"📑 সব",()=>setMode(mode==="all"?"one":"all"),"দেখার ধরন"); mb.push(m);
   const bar=el("div",{style:"position:sticky;z-index:4;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:4px;padding:6px 0;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 10px #0001"},
-    mk("◀",()=>go(p-1),"আগের পাতা"),inp,el("span",{class:"note"},"/ "+bnD(N)),mk("▶",()=>go(p+1),"পরের পাতা"),mk("🔍",()=>{ zoom=!zoom; list.style.width=zoom?"220%":"100%"; },"বড় করো"),m);
+    mk("◀",()=>go(p-1),"আগের পাতা"),inp,el("span",{class:"note"},"/ "+bnD(LIM)),mk("▶",()=>go(p+1),"পরের পাতা"),mk("🔍",()=>{ zoom=!zoom; list.style.width=zoom?"220%":"100%"; },"বড় করো"),m);
   const rb=el("button",{class:"btn ghost",type:"button",style:"min-height:40px;margin:0 0 8px",onclick:()=>unmarkDlg(p,p)},"🔒 পড়া হয়নি করুন (এক পাতা / কয়েক পাতা / পুরো বই)");
-  const root=el("div",{},cnt,rb,wrap,bar,el("div",{style:"height:80px"}));
+  const root=el("div",{},cnt,rb,wrap,lockCard,bar,el("div",{style:"height:80px"}));
   boxes.forEach((_,i)=>paint(i+1)); upCnt(); vis();
   const place=()=>{ bar.style.bottom=navH()+"px"; };
-  let tick=false; window.addEventListener("scroll",()=>{ if(mode!=="all"||tick||Date.now()<lock||!document.body.contains(list)||root.closest("[hidden]")) return; tick=true; requestAnimationFrame(()=>{ tick=false; let cur=N; for(let i=0;i<N;i++){ if(boxes[i].getBoundingClientRect().bottom>28){ cur=i+1; break; } } if(cur!==p) setP(cur); }); },{passive:true});
+  let tick=false; window.addEventListener("scroll",()=>{ if(mode!=="all"||tick||Date.now()<lock||!document.body.contains(list)||root.closest("[hidden]")) return; tick=true; requestAnimationFrame(()=>{ tick=false; let cur=LIM; for(let i=0;i<N;i++){ if(boxes[i].getBoundingClientRect().bottom>28){ cur=i+1; break; } } if(cur!==p) setP(cur); }); },{passive:true});
   root.goLast=()=>{ place(); setTimeout(()=>go(p),60); }; place(); return root;
 }
 function renderPortal(r){
@@ -574,9 +589,10 @@ async function portalLogin(id,ph,remember){
   id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
   if(!id||!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লিখুন।"; e.hidden=false; return false; }
   $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
-  const r=await openRecord(id,ph);
+  const r=await openRecord(id,ph); if(r) await loadCtl(id);
   $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখুন";
   if(!r){ e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দিন। সমস্যা হলে শিক্ষককে জানান।"; e.hidden=false; return false; }
+  if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ আপনার ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু করে দেওয়া হবে।"; e.hidden=false; const sn=document.getElementById("snav"); if(sn) sn.remove(); document.body.classList.remove("hasnav"); $("pView").hidden=true; $("pLogin").hidden=false; return false; }
   if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id,ph})); }catch(_){} }
   renderPortal(r); return true;
 }

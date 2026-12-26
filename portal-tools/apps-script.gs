@@ -30,6 +30,19 @@ function doGet(e){
     const list=rows.filter(r=>/^https:\/\//.test(String(r[1]).trim())).map(r=>({c:String(r[0]).trim(),u:String(r[1]).trim(),w:String(r[2]).trim(),n:String(r[3]).trim()})).slice(-20);
     return ContentService.createTextOutput(JSON.stringify(list)).setMimeType(ContentService.MimeType.JSON);
   }
+  if(e && e.parameter && e.parameter.ctl==="1"){
+    const ss=SpreadsheetApp.getActiveSpreadsheet();
+    let c=ss.getSheetByName("Control");
+    if(!c){ c=ss.insertSheet("Control"); c.appendRow(["ক্লাস (যেমন Class 1)","আজ কত পাতা পর্যন্ত খোলা (শুধু সংখ্যা)","নোট"]); c.appendRow(["Class 1",10,"উদাহরণ — সংখ্যা বদলে দিন। ফাঁকা বা এই সারি না থাকলে সব পাতা খোলা"]); c.setFrozenRows(1); }
+    let b=ss.getSheetByName("Block");
+    if(!b){ b=ss.insertSheet("Block"); b.appendRow(["ID (যেমন G365-001)","নাম (মনে রাখার জন্য)","অবস্থা (বন্ধ / চালু)","নোট"]); b.setFrozenRows(1); }
+    const o={}; let n=c.getLastRow();
+    if(n>1){ c.getRange(2,1,n-1,2).getValues().forEach(r=>{ const k=String(r[0]).toLowerCase().replace(/\s+/g," ").trim(), v=Number(r[1]); if(k&&v>0) o[k]=Math.floor(v); }); }
+    const id=String(e.parameter.id||"").trim().toUpperCase().replace(/\s+/g,""); let s="ok";
+    n=b.getLastRow();
+    if(id && n>1){ b.getRange(2,1,n-1,3).getValues().forEach(r=>{ if(String(r[0]).trim().toUpperCase().replace(/\s+/g,"")===id && /বন্ধ|block|off|stop/i.test(String(r[2]))) s="blocked"; }); }
+    return ContentService.createTextOutput(JSON.stringify({o:o,s:s})).setMimeType(ContentService.MimeType.JSON);
+  }
   return out("G365 School admission endpoint");
 }
 function out(t){ return ContentService.createTextOutput(t); }
