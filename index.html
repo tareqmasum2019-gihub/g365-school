@@ -250,18 +250,18 @@ input:focus,textarea:focus{outline:none;border-color:#7048e8;box-shadow:0 0 0 3p
 <section id="portalView" hidden>
   <div id="pLogin">
     <h1>🎓 My Classroom</h1>
-    <p class="lead">এটি শিক্ষার্থীর নিজের ক্লাসরুম। শিক্ষার্থীর বর্তমান অবস্থা, সর্বশেষ রেজাল্ট এবং আগের সব রেজাল্ট এখানে দেখতে পাবেন।</p>
+    <p class="lead">এটি শিক্ষার্থীর নিজের ক্লাসরুম। শিক্ষার্থীর বর্তমান অবস্থা, সর্বশেষ রেজাল্ট এবং আগের সব রেজাল্ট এখানে দেখতে পাবে।</p>
     <div class="card" style="margin-top:0">
       <label for="pId">শিক্ষার্থীর ID *</label>
       <input id="pId" type="text" placeholder="যেমন: G365-C1-001" autocapitalize="characters" autocomplete="off">
       <label for="pPh">অভিভাবকের WhatsApp নম্বর *</label>
       <input id="pPh" type="text" inputmode="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="off">
-      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="pRem" type="checkbox" checked style="width:22px;min-height:22px"> এই ফোনে মনে রাখুন</label>
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="pRem" type="checkbox" checked style="width:22px;min-height:22px"> এই ফোনে মনে রাখো</label>
       <div class="err" id="pErr" hidden></div>
-      <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখুন</button>
-      <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখুন (নমুনা শিক্ষার্থী)</button>
+      <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখো</button>
+      <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখো (নমুনা শিক্ষার্থী)</button>
     </div>
-    <p class="note">ID না জানলে বা নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করুন। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
+    <p class="note">ID না জানলে বা নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
   </div>
   <div id="pView" hidden></div>
 </section>
@@ -443,7 +443,7 @@ function loadLive(prog,box,cb){
       box.append(el("div",{class:"card",style:"border:2px solid #15803d"},el("b",{},"🎯 লাইভ ক্লাস (Kahoot)"),
         x.w?el("div",{class:"note",style:"margin-top:4px"},"🕒 "+x.w):"",
         x.n?el("div",{style:"margin-top:4px;white-space:pre-wrap"},x.n):"",
-        el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ Kahoot ক্লাসে যোগ দিন")));
+        el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ Kahoot ক্লাসে যোগ দাও")));
     });
     if(cb) cb(mine.length);
   }).catch(()=>{ if(cb) cb(0); });
@@ -497,7 +497,7 @@ function classPane(prog,sid){
     if(name==="Sentence"){
       const days=u1Days(), cur=dInfo&&!dInfo.man?dInfo.n:days.length;
       const dt=dInfo&&dInfo.t?String(dInfo.t).split("-"):null, nxt=dt&&dt.length===3?bnD(Number(dt[2]))+" "+MON[Number(dt[1])-1]:"";
-      view.append(el("p",{class:"note",style:"margin:0 0 8px"},cur<1?"ক্লাস শুরু হলে প্রতিদিন একটা করে সেট খুলবে।":"আজ পর্যন্ত খোলা সেট: Day "+bnD(Math.min(cur,days.length))+"। আগের সব সেট আবার পড়তে পারবেন।"));
+      view.append(el("p",{class:"note",style:"margin:0 0 8px"},cur<1?"ক্লাস শুরু হলে প্রতিদিন একটা করে সেট খুলবে।":"আজ পর্যন্ত খোলা সেট: Day "+bnD(Math.min(cur,days.length))+"। আগের সব সেট আবার পড়তে পারবে।"));
       days.forEach((d,i)=>{ if(i<cur) view.append(el("div",{class:"card",style:"margin:8px 0"},el("div",{class:"note"},"Day "+bnD(i+1)+" · "+d.t),el("div",{style:"font-size:18px;line-height:1.6;margin-top:4px"},d.items.map(x=>el("div",{},"• "+x))))); });
       if(cur<days.length) view.append(el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:30px"},"🔒"),el("b",{},"পরের সেটগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},nxt?"পরের সেট খুলবে "+nxt+" সকাল ৬টায়।":"প্রতিদিন নতুন সেট খুলবে।")));
       return;
@@ -516,10 +516,10 @@ function dayNote(prog,LIM0){ const B0=MYBOOKS[prog], LIM=LIM0-((B0&&B0.off)||0);
   const MB=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
   let t=d&&d.t?String(d.t).split("-"):null; const dt=t&&t.length===3?bnD(Number(t[2]))+" "+MB[Number(t[1])-1]:"";
   if(d&&!d.man){
-    if(!d.n) return "ক্লাস শুরু হলে প্রথম Day-এর পাতা খুলবে"+(dt?" ("+dt+" সকাল ৬টা)":"")+"। প্রতিদিন একটু একটু করে পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করুন।";
-    return "আজ Day "+bnD(d.n)+" · বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। "+(dt?"পরের পাতা খুলবে "+dt+" সকাল ৬টায়। ":"")+"আগের সব পাতা আবার পড়তে পারবেন।";
+    if(!d.n) return "ক্লাস শুরু হলে প্রথম Day-এর পাতা খুলবে"+(dt?" ("+dt+" সকাল ৬টা)":"")+"। প্রতিদিন একটু একটু করে পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করো।";
+    return "আজ Day "+bnD(d.n)+" · বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। "+(dt?"পরের পাতা খুলবে "+dt+" সকাল ৬টায়। ":"")+"আগের সব পাতা আবার পড়তে পারবে।";
   }
-  return "আজ বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবেন।";
+  return "আজ বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবে।";
 }
 function bookPane(prog,sid){
   const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
@@ -545,30 +545,30 @@ function bookPane(prog,sid){
     const enc=v=>{ try{ return btoa(unescape(encodeURIComponent("g365|"+sid+"|"+v))); }catch(_){ return "g365|"+sid+"|"+v; } };
     const myPin=()=>{ try{ return localStorage.getItem(pkey); }catch(_){ return null; } };
     function setStep(){
-      card.replaceChildren(); const p1=el("input",{type:"password",inputmode:"numeric",maxlength:"6",placeholder:"নতুন পিন (৪-৬ অঙ্ক)",style:inpS}), p2=el("input",{type:"password",inputmode:"numeric",maxlength:"6",placeholder:"আবার লিখুন",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
-      const ok=()=>{ const a=toEn(p1.value).trim(), b=toEn(p2.value).trim(); if(!/^\d{4,6}$/.test(a)){ msg.textContent="৪ থেকে ৬ অঙ্কের পিন দিন"; return; } if(a!==b){ msg.textContent="দুই ঘরে পিন মেলেনি"; return; } try{ localStorage.setItem(pkey,enc(a)); }catch(_){} rangeStep(); };
-      card.append(el("b",{style:"font-size:18px"},"🔒 নিজের পিন বানান"),el("div",{class:"note",style:"margin:4px 0"},"পড়া মার্ক ফেরাতে এই পিন লাগবে। পিনটা মনে রাখুন।"),p1,p2,msg,btn("পিন সেট করুন",ok,"gold"),btn("বাতিল",close)); setTimeout(()=>p1.focus(),50);
+      card.replaceChildren(); const p1=el("input",{type:"password",inputmode:"numeric",maxlength:"6",placeholder:"নতুন পিন (৪-৬ অঙ্ক)",style:inpS}), p2=el("input",{type:"password",inputmode:"numeric",maxlength:"6",placeholder:"আবার লেখো",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
+      const ok=()=>{ const a=toEn(p1.value).trim(), b=toEn(p2.value).trim(); if(!/^\d{4,6}$/.test(a)){ msg.textContent="৪ থেকে ৬ অঙ্কের পিন দাও"; return; } if(a!==b){ msg.textContent="দুই ঘরে পিন মেলেনি"; return; } try{ localStorage.setItem(pkey,enc(a)); }catch(_){} rangeStep(); };
+      card.append(el("b",{style:"font-size:18px"},"🔒 নিজের পিন বানাও"),el("div",{class:"note",style:"margin:4px 0"},"পড়া মার্ক ফেরাতে এই পিন লাগবে। পিনটা মনে রাখো।"),p1,p2,msg,btn("পিন সেট করো",ok,"gold"),btn("বাতিল",close)); setTimeout(()=>p1.focus(),50);
     }
     function forgotStep(){
       card.replaceChildren(); const pi=el("input",{type:"password",inputmode:"numeric",placeholder:"শিক্ষকের কোড",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
       const ok=()=>{ if(toEn(pi.value).trim()===MASTER) setStep(); else { msg.textContent="কোড ভুল"; pi.value=""; } };
       pi.addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
-      card.append(el("b",{style:"font-size:18px"},"পিন ভুলে গেছেন?"),el("div",{class:"note",style:"margin:4px 0"},"নতুন পিন বানাতে শিক্ষকের কাছ থেকে কোড নিন।"),pi,msg,btn("ঠিক আছে",ok,"gold"),btn("পিছনে",pinStep));
+      card.append(el("b",{style:"font-size:18px"},"পিন ভুলে গেছ?"),el("div",{class:"note",style:"margin:4px 0"},"নতুন পিন বানাতে শিক্ষকের কাছ থেকে কোড নাও।"),pi,msg,btn("ঠিক আছে",ok,"gold"),btn("পিছনে",pinStep));
     }
     function pinStep(){
       if(!myPin()){ setStep(); return; }
-      card.replaceChildren(); const pi=el("input",{type:"password",inputmode:"numeric",placeholder:"আপনার পিন",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
+      card.replaceChildren(); const pi=el("input",{type:"password",inputmode:"numeric",placeholder:"তোমার পিন",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
       const ok=()=>{ if(enc(toEn(pi.value).trim())===myPin()) rangeStep(); else { msg.textContent="পিন ভুল"; pi.value=""; } };
       pi.addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
-      card.append(el("b",{style:"font-size:18px"},"🔒 পড়া হয়নি করতে পিন দিন"),pi,msg,btn("ঠিক আছে",ok,"gold"),el("button",{type:"button",class:"btn ghost",style:"margin:5px 0;min-height:40px;font-size:14px",onclick:forgotStep},"পিন ভুলে গেছি"),btn("বাতিল",close)); setTimeout(()=>pi.focus(),50);
+      card.append(el("b",{style:"font-size:18px"},"🔒 পড়া হয়নি করতে পিন দাও"),pi,msg,btn("ঠিক আছে",ok,"gold"),el("button",{type:"button",class:"btn ghost",style:"margin:5px 0;min-height:40px;font-size:14px",onclick:forgotStep},"পিন ভুলে গেছি"),btn("বাতিল",close)); setTimeout(()=>pi.focus(),50);
     }
     function rangeStep(){
       card.replaceChildren();
       const f=el("input",{type:"number",min:"1",max:String(N-OFF),value:String(Math.max(1,a-OFF)),inputmode:"numeric",style:inpS}), t=el("input",{type:"number",min:"1",max:String(N-OFF),value:String(Math.max(1,b-OFF)),inputmode:"numeric",style:inpS});
       const clamp=v=>Math.max(1,Math.min(N-OFF,Math.round(Number(v))||1));
       const doRange=()=>{ let x=clamp(f.value), y=clamp(t.value); if(x>y)[x,y]=[y,x]; for(let i=x+OFF;i<=y+OFF;i++){ if(done.delete(i)) paint(i); } save(); upCnt(); close(); };
-      const doAll=()=>{ if(!confirm("পুরো বই 'পড়া হয়নি' করবেন?")) return; done.clear(); for(let i=1;i<=N;i++) paint(i); save(); upCnt(); close(); };
-      card.append(el("b",{style:"font-size:18px"},"কোন পাতা 'পড়া হয়নি' হবে?"),el("div",{class:"note",style:"margin-top:8px"},"পাতা থেকে (বইয়ের নিচের ★ নম্বর)"),f,el("div",{class:"note"},"পাতা পর্যন্ত (এক পাতা হলে একই নম্বর)"),t,btn("এই পাতাগুলো পড়া হয়নি করুন",doRange,"gold"),btn("📕 পুরো বই পড়া হয়নি করুন",doAll),btn("বাতিল",close));
+      const doAll=()=>{ if(!confirm("পুরো বই 'পড়া হয়নি' করবে?")) return; done.clear(); for(let i=1;i<=N;i++) paint(i); save(); upCnt(); close(); };
+      card.append(el("b",{style:"font-size:18px"},"কোন পাতা 'পড়া হয়নি' হবে?"),el("div",{class:"note",style:"margin-top:8px"},"পাতা থেকে (বইয়ের নিচের ★ নম্বর)"),f,el("div",{class:"note"},"পাতা পর্যন্ত (এক পাতা হলে একই নম্বর)"),t,btn("এই পাতাগুলো পড়া হয়নি করো",doRange,"gold"),btn("📕 পুরো বই পড়া হয়নি করো",doAll),btn("বাতিল",close));
     }
     pinStep();
   }
@@ -590,7 +590,7 @@ function bookPane(prog,sid){
   const m=mk(mode==="all"?"📄 একটা":"📑 সব",()=>setMode(mode==="all"?"one":"all"),"দেখার ধরন"); mb.push(m);
   const bar=el("div",{style:"position:sticky;z-index:4;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:4px;padding:6px 0;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 10px #0001"},
     mk("◀",()=>go(p-1),"আগের পাতা"),inp,el("span",{class:"note"},"/ "+bnD(LIM-OFF)),mk("▶",()=>go(p+1),"পরের পাতা"),mk("🔍",()=>{ zoom=!zoom; list.style.width=zoom?"220%":"100%"; },"বড় করো"),m);
-  const rb=el("button",{class:"btn ghost",type:"button",style:"min-height:40px;margin:0 0 8px",onclick:()=>unmarkDlg(p,p)},"🔒 পড়া হয়নি করুন (এক পাতা / কয়েক পাতা / পুরো বই)");
+  const rb=el("button",{class:"btn ghost",type:"button",style:"min-height:40px;margin:0 0 8px",onclick:()=>unmarkDlg(p,p)},"🔒 পড়া হয়নি করো (এক পাতা / কয়েক পাতা / পুরো বই)");
   const root=el("div",{},cnt,rb,wrap,lockCard,bar,el("div",{style:"height:80px"}));
   boxes.forEach((_,i)=>paint(i+1)); upCnt(); vis(); if(LIM-OFF<=0){ bar.style.display="none"; rb.style.display="none"; }
   const place=()=>{ bar.style.bottom=navH()+"px"; };
@@ -607,10 +607,10 @@ function subPane(r){
   const prev=el("img",{alt:"",style:"max-width:100%;border-radius:10px;display:none;margin:6px 0;border:1px solid var(--line)"});
   const msg=el("div",{class:"note",style:"min-height:20px;margin:4px 0"}), list=el("div",{style:"margin-top:10px"});
   let data=null;
-  const send=el("button",{class:"btn green",type:"button",style:"width:100%"},"📤 জমা দিন"); send.disabled=true;
+  const send=el("button",{class:"btn green",type:"button",style:"width:100%"},"📤 জমা দাও"); send.disabled=true;
   const load=f=>{ if(!f) return; const u=URL.createObjectURL(f), im=new Image();
-    im.onload=()=>{ const M=1280, s=Math.min(1,M/Math.max(im.width,im.height)), cv=document.createElement("canvas"); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); data=cv.toDataURL("image/jpeg",.72); prev.src=data; prev.style.display="block"; send.disabled=false; msg.textContent="ছবি ঠিক আছে? নিচে 'জমা দিন' চাপুন।"; URL.revokeObjectURL(u); };
-    im.onerror=()=>{ msg.textContent="ছবিটি খোলা যায়নি। আবার চেষ্টা করুন।"; }; im.src=u; };
+    im.onload=()=>{ const M=1280, s=Math.min(1,M/Math.max(im.width,im.height)), cv=document.createElement("canvas"); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); data=cv.toDataURL("image/jpeg",.72); prev.src=data; prev.style.display="block"; send.disabled=false; msg.textContent="ছবি ঠিক আছে? নিচে 'জমা দাও' চাপো।"; URL.revokeObjectURL(u); };
+    im.onerror=()=>{ msg.textContent="ছবিটি খোলা যায়নি। আবার চেষ্টা করো।"; }; im.src=u; };
   fi.addEventListener("change",()=>load(fi.files[0])); fc.addEventListener("change",()=>load(fc.files[0]));
   const showList=a=>{ list.replaceChildren(); if(!a.length){ list.append(el("div",{class:"note"},"এখনো কিছু জমা দেননি।")); return; }
     a.forEach(x=>list.append(el("div",{style:"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)"},el("div",{},el("b",{},x.ty||"জমা"),el("div",{class:"note"},x.t+(x.n?" · "+x.n:""))),el("div",{style:"text-align:right"},String(x.m||"").trim()?el("b",{style:"color:#15803d"},"নম্বর: "+x.m):el("span",{class:"note"},"⏳ দেখা হয়নি"),String(x.c||"").trim()?el("div",{class:"note"},x.c):null)))); };
@@ -620,12 +620,12 @@ function subPane(r){
     if(!data||!SHEET_URL) return; send.disabled=true; msg.textContent="পাঠানো হচ্ছে…";
     const cid="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
     const body=JSON.stringify({key:SHEET_KEY,act:"sub",cid,id:r.id,ph:window.G365PH||"",name:r.n,prog:r.p,type:sel.value,note:note.value.trim(),img:data});
-    try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); }catch(_){ msg.textContent="পাঠানো যায়নি (ইন্টারনেট সমস্যা)। আবার চেষ্টা করুন।"; send.disabled=false; return; }
+    try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); }catch(_){ msg.textContent="পাঠানো যায়নি (ইন্টারনেট সমস্যা)। আবার চেষ্টা করো।"; send.disabled=false; return; }
     let ok=false; for(let i=0;i<5&&!ok;i++){ await new Promise(z=>setTimeout(z,2500)); const a=await fetchList(); if(a&&a.some(x=>x.k===cid)){ ok=true; showList(a); } }
     if(ok){ msg.textContent="✓ জমা হয়েছে। শিক্ষক দেখে নম্বর দেবেন।"; msg.style.color="#15803d"; data=null; prev.style.display="none"; note.value=""; fi.value=""; fc.value=""; }
-    else{ msg.textContent="পাঠানো হয়েছে, তবে নিশ্চিত হওয়া যায়নি। কিছুক্ষণ পর তালিকায় দেখুন; না থাকলে আবার জমা দিন."; send.disabled=false; refresh(); } });
-  box.append(el("b",{style:"font-size:17px"},"📸 হাতের লেখা জমা দিন"),el("div",{class:"note",style:"margin:4px 0 6px"},"খাতায় লিখে ছবি তুলুন (বা গ্যালারি থেকে ছবি দিন)। শিক্ষক দেখে নম্বর দেবেন।"),sel,note,
-    el("div",{style:"display:flex;gap:8px;margin:6px 0"},el("button",{class:"btn",type:"button",style:"flex:1;margin:0",onclick:()=>fc.click()},"📷 ছবি তুলুন"),el("button",{class:"btn ghost",type:"button",style:"flex:1;margin:0",onclick:()=>fi.click()},"🖼️ গ্যালারি")),
+    else{ msg.textContent="পাঠানো হয়েছে, তবে নিশ্চিত হওয়া যায়নি। কিছুক্ষণ পর তালিকায় দেখো; না থাকলে আবার জমা দাও."; send.disabled=false; refresh(); } });
+  box.append(el("b",{style:"font-size:17px"},"📸 হাতের লেখা জমা দাও"),el("div",{class:"note",style:"margin:4px 0 6px"},"খাতায় লিখে ছবি তোলো (বা গ্যালারি থেকে ছবি দাও)। শিক্ষক দেখে নম্বর দেবেন।"),sel,note,
+    el("div",{style:"display:flex;gap:8px;margin:6px 0"},el("button",{class:"btn",type:"button",style:"flex:1;margin:0",onclick:()=>fc.click()},"📷 ছবি তোলো"),el("button",{class:"btn ghost",type:"button",style:"flex:1;margin:0",onclick:()=>fi.click()},"🖼️ গ্যালারি")),
     fi,fc,prev,msg,send,el("b",{style:"display:block;margin-top:14px"},"📋 আমার জমা ও নম্বর"),list);
   refresh(); return box;
 }
@@ -637,7 +637,7 @@ function renderPortal(r){
   const oex=el("button",{class:"oex",type:"button"},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1"},el("b",{},"Online Exam"),el("small",{},"পরীক্ষার তথ্য দেখা হচ্ছে…")),el("div",{style:"font-size:22px"},"›"));
   const lv=el("div",{id:"liveBox"});
   v.append(oex,lv);
-  loadLive(r.p,lv,n=>{ const sm=oex.querySelector("small"); if(n>0){ oex.classList.add("live"); sm.textContent="🟢 এখন চালু আছে, নিচে যোগ দিন"; oex.onclick=()=>lv.scrollIntoView({behavior:"smooth",block:"center"}); } else { sm.textContent="এখন কোনো অনলাইন পরীক্ষা চালু নেই"; oex.onclick=()=>{ sm.textContent="পরীক্ষা শুরু হলে এখানেই লিংক আসবে। আপডেটের জন্য আসতে থাকুন।"; }; } });
+  loadLive(r.p,lv,n=>{ const sm=oex.querySelector("small"); if(n>0){ oex.classList.add("live"); sm.textContent="🟢 এখন চালু আছে, নিচে যোগ দাও"; oex.onclick=()=>lv.scrollIntoView({behavior:"smooth",block:"center"}); } else { sm.textContent="এখন কোনো অনলাইন পরীক্ষা চালু নেই"; oex.onclick=()=>{ sm.textContent="পরীক্ষা শুরু হলে এখানেই লিংক আসবে। আপডেটের জন্য আসতে থাকো।"; }; } });
   const home=el("div",{id:"stHome"});
   if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); home.append(c); }
   if(last){
@@ -652,7 +652,7 @@ function renderPortal(r){
       imp?el("div",{style:"margin-top:10px"},el("span",{class:"badge "+imp[0]},imp[1]),prev?el("div",{class:"note",style:"margin-top:4px"},"আগের পরীক্ষায় ("+prev.t+") অবস্থান ছিল "+bnD(prev.r)+(pct(prev)!=null?", সঠিক উত্তর "+bnD(pct(prev))+"%":"")):null):el("div",{class:"note",style:"margin-top:8px"},"এটি প্রথম পরীক্ষা। পরের পরীক্ষা থেকে আগের সাথে তুলনা দেখানো হবে।")));
     const pts=taken.map(e=>({v:pct(e)})).filter(p=>p.v!=null).slice(-8);
     if(pts.length>1) home.append(el("div",{class:"card"},el("b",{},"📈 অগ্রগতি (সঠিক উত্তর %)"),chart(pts)));
-  } else home.append(el("div",{class:"card note"},"এখনো কোনো পরীক্ষার রেজাল্ট নেই। পরীক্ষা হলে এখানে দেখতে পাবেন।"));
+  } else home.append(el("div",{class:"card note"},"এখনো কোনো পরীক্ষার রেজাল্ট নেই। পরীক্ষা হলে এখানে দেখতে পাবে।"));
   if(r.ex&&r.ex.length){
     const t=el("table",{class:"rt"},el("tr",{},el("th",{},"তারিখ"),el("th",{},"পরীক্ষা"),el("th",{},"অবস্থান"),el("th",{},"সঠিক")));
     [...r.ex].reverse().forEach(e=>t.append(e.a?el("tr",{},el("td",{},fmtD(e.d)),el("td",{},e.t),el("td",{colspan:"2",class:"note"},"অনুপস্থিত")):el("tr",{},el("td",{},fmtD(e.d)),el("td",{},e.t),el("td",{},bnD(e.r)+"/"+bnD(e.of)),el("td",{},pct(e)!=null?bnD(pct(e))+"%":"–"))));
@@ -661,9 +661,9 @@ function renderPortal(r){
   if(r.fee){ const keys=Object.keys(r.fee).sort().slice(-4).reverse(); const c=el("div",{class:"card"},el("b",{},"💳 মাসিক ফি"));
     keys.forEach(k=>{ const [y,m]=k.split("-"); c.append(el("div",{style:"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"},el("span",{},MON[+m-1]+" "+bnD(y)),el("span",{class:"pill2 "+(r.fee[k]?"ok":"no")},r.fee[k]?"পরিশোধিত ✓":"বাকি"))); }); home.append(c); }
   home.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
-  home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করুন"));
+  home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করো"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); } $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
-  const panes={home,cls:el("div",{hidden:""},classPane(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ুন। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"),subPane(r))};
+  const panes={home,cls:el("div",{hidden:""},classPane(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ো। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"),subPane(r))};
   v.append(panes.home,panes.cls,panes.note,panes.prop,panes.prac);
   const old=document.getElementById("snav"); if(old) old.remove();
   const items=[["home","🏠","Home"],["cls","📁","Class"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
@@ -677,11 +677,11 @@ function renderPortal(r){
 async function portalLogin(id,ph,remember){
   const e=$("pErr"); e.hidden=true;
   id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
-  if(!id||!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লিখুন।"; e.hidden=false; return false; }
+  if(!id||!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
   $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
   const r=await openRecord(id,ph); if(r){ window.G365PH=ph; await loadCtl(id); }
-  $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখুন";
-  if(!r){ e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দিন। সমস্যা হলে শিক্ষককে জানান।"; e.hidden=false; return false; }
+  $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখো";
+  if(!r){ e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। সমস্যা হলে শিক্ষককে জানাও।"; e.hidden=false; return false; }
   if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ আপনার ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু করে দেওয়া হবে।"; e.hidden=false; const sn=document.getElementById("snav"); if(sn) sn.remove(); document.body.classList.remove("hasnav"); $("pView").hidden=true; $("pLogin").hidden=false; return false; }
   if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id,ph})); }catch(_){} }
   renderPortal(r); return true;
