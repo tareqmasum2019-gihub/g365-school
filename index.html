@@ -302,7 +302,7 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzE
 
 /* ---- শিক্ষক এখানে যোগ করবেন (বই, নোট, প্রপার্টি, অফলাইন) ---- */
 const SITE="https://tareqmasum2019-gihub.github.io/g365-school/";
-const MYBOOKS={"Class 1":{n:98,dir:SITE+"book1/p",name:"English for Today, Class One"}};
+const MYBOOKS={"Class 1":{n:98,off:5,dir:SITE+"book1/p",name:"English for Today, Class One"}}; /* off = সামনের ৫টা পাতা (মলাট/সূচি) আগে থেকেই খোলা; Plan/Control-এর সংখ্যা = বইয়ের নিচের ★ পাতার নম্বর */
 const MYNOTES=[]; /* {c:"Class 1", t:"নোটের নাম", u:"https://…pdf"} — c না দিলে সবার জন্য */
 const MYPROPS=[]; /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
 const MYPRAC=[];  /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
@@ -451,7 +451,7 @@ function fileList(arr,prog,icon,emptyIc,emptyT,emptyTxt){
   if(!L.length){ box.append(emptyCard(emptyIc,emptyT,emptyTxt)); return box; }
   L.forEach(x=>box.append(el("a",{class:"fl",href:x.u,target:"_blank",rel:"noopener"},el("div",{class:"fi"},icon),el("div",{style:"flex:1;min-width:0"},el("b",{},x.t),x.d?el("small",{},x.d):null),el("div",{style:"font-size:20px"},"⬇")))); return box; }
 let CTL=null;
-function ctlLim(prog,N){ const v=CTL&&CTL.o?Number(CTL.o[String(prog).toLowerCase().replace(/\s+/g," ").trim()]):0; return v>0?Math.min(N,Math.floor(v)):N; }
+function ctlLim(prog,N){ const raw=CTL&&CTL.o?CTL.o[String(prog).toLowerCase().replace(/\s+/g," ").trim()]:undefined; const v=(raw===undefined||raw===null||raw==="")?NaN:Number(raw); if(isNaN(v)||v<0) return N; const B=MYBOOKS[prog], off=(B&&B.off)||0; return Math.max(1,Math.min(N,Math.floor(v)+off)); }
 async function loadCtl(id){
   const ck="g365:ctl:"+id; CTL=null;
   if(SHEET_URL){
@@ -464,15 +464,15 @@ async function loadCtl(id){
   try{ const c=JSON.parse(localStorage.getItem(ck)||"null"); if(c&&c.o) CTL=c; }catch(_){}
   return CTL;
 }
-function dayNote(prog,LIM){
+function dayNote(prog,LIM0){ const B0=MYBOOKS[prog], LIM=LIM0-((B0&&B0.off)||0);
   const k=String(prog).toLowerCase().replace(/\s+/g," ").trim(), d=CTL&&CTL.d?CTL.d[k]:null;
   const MB=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
   let t=d&&d.t?String(d.t).split("-"):null; const dt=t&&t.length===3?bnD(Number(t[2]))+" "+MB[Number(t[1])-1]:"";
   if(d&&!d.man){
     if(!d.n) return "ক্লাস শুরু হলে প্রথম Day-এর পাতা খুলবে"+(dt?" ("+dt+" সকাল ৬টা)":"")+"। প্রতিদিন একটু একটু করে পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করুন।";
-    return "আজ Day "+bnD(d.n)+" · "+bnD(LIM)+" পাতা পর্যন্ত খোলা আছে। "+(dt?"পরের পাতা খুলবে "+dt+" সকাল ৬টায়। ":"")+"আগের সব পাতা আবার পড়তে পারবেন।";
+    return "আজ Day "+bnD(d.n)+" · বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। "+(dt?"পরের পাতা খুলবে "+dt+" সকাল ৬টায়। ":"")+"আগের সব পাতা আবার পড়তে পারবেন।";
   }
-  return "আজ "+bnD(LIM)+" পাতা পর্যন্ত খোলা আছে। শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবেন।";
+  return "আজ বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবেন।";
 }
 function bookPane(prog,sid){
   const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
