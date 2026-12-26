@@ -92,6 +92,29 @@ table.rt th{color:var(--muted);font-weight:600;font-size:13px}
 .pill2{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:700;font-size:14px}
 .pill2.ok{background:#dcfce7;color:#166534}.pill2.no{background:#fee2e2;color:#991b1b}
 [hidden]{display:none!important}
+/* ---- শিক্ষার্থীর নিচের নেভিগেশন ---- */
+.snav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:4px;background:linear-gradient(135deg,#0d1a40,#16254f 55%,#3b2a8f);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0a123077;border-top:2px solid #f2b705}
+.snav button{flex:1;border:0;background:transparent;color:#cfd6ee;font-weight:700;font-size:11px;min-height:56px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:transform .08s}
+.snav button span{font-size:21px;line-height:1.1}
+.snav button:active{transform:scale(.95)}
+.snav button.on{background:linear-gradient(180deg,#ffe07a,#f2b705 60%,#e09a00);color:#2b1d00;box-shadow:0 5px 12px #e0a00077,inset 0 1px 0 #fff9}
+body.hasnav main{padding-bottom:104px}
+.oex{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:14px 16px;margin:12px 0;color:#fff;background:linear-gradient(135deg,#e8590c,#c2255c 55%,#7048e8);box-shadow:0 10px 22px #c2255c55,inset 0 1px 0 #ffffff40,inset 0 -4px 0 #00000026;cursor:pointer}
+.oex .oi{flex:none;width:48px;height:48px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;font-size:26px}
+.oex b{display:block;font-size:19px}.oex small{display:block;opacity:.92;font-size:13px}
+.oex.live{background:linear-gradient(135deg,#16a34a,#0d9488 60%,#1971c2);box-shadow:0 10px 22px #16a34a55,inset 0 1px 0 #ffffff40,inset 0 -4px 0 #00000026;animation:oexp 2s ease-in-out infinite}
+@keyframes oexp{50%{transform:scale(1.015)}}
+.emp{text-align:center;padding:26px 14px}.emp .ei{font-size:44px}.emp b{display:block;font-size:19px;margin:6px 0 4px}
+.bkbar{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;align-items:center;padding:8px 0;background:var(--bg)}
+.bkbar button{min-width:44px;min-height:44px;border:0;border-radius:12px;font-weight:700;background:linear-gradient(180deg,#2b3f8f,#16254f);color:#fff;box-shadow:0 4px 10px #16254f44}
+.bkbar input{width:64px;min-height:44px;text-align:center;padding:0 4px}
+.pgx{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;aspect-ratio:914/1200}
+.pgx img{display:block;width:100%;height:100%;object-fit:contain}
+.pgx span{position:absolute;right:8px;bottom:6px;background:#0008;color:#fff;font-size:12px;padding:1px 8px;border-radius:99px}
+.fl{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;border-radius:14px;background:var(--card);box-shadow:0 5px 14px #16254f1f;text-decoration:none;color:var(--ink)}
+.fl .fi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#ffe07a,#f2b705)}
+.fl b{display:block}.fl small{color:var(--muted)}
+
 header{flex-wrap:wrap;row-gap:8px}
 header .qt{flex:0 0 100%;overflow:hidden;white-space:nowrap;border-top:1px solid #ffffff2e;padding-top:6px;margin-top:2px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
 header .qt span{display:inline-block;padding-left:100%;font-size:13.5px;font-style:italic;color:#fff;animation:qtm 26s linear infinite}
@@ -276,6 +299,13 @@ const PROGRAMS = [
 ];
 
 const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzEzdD2ZnybQtxfv6iI5O_MqL_wzuU-G-Mlk9QaxN98rGRbsX/exec"; // Google Apps Script web app URL (ডিপ্লয়ের পর বসবে)
+
+/* ---- শিক্ষক এখানে যোগ করবেন (বই, নোট, প্রপার্টি, অফলাইন) ---- */
+const SITE="https://tareqmasum2019-gihub.github.io/g365-school/";
+const MYBOOKS={"Class 1":{n:98,dir:SITE+"book1/p",name:"English for Today, Class One"}};
+const MYNOTES=[]; /* {c:"Class 1", t:"নোটের নাম", u:"https://…pdf"} — c না দিলে সবার জন্য */
+const MYPROPS=[]; /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
+const MYPRAC=[];  /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
 const SHEET_KEY = "g365-201f7a34066f";
 const $ = id => document.getElementById(id);
 const toEn = s => String(s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
@@ -398,8 +428,8 @@ function chart(points){
   return svg;
 }
 
-function loadLive(prog,box){
-  if(!SHEET_URL) return;
+function loadLive(prog,box,cb){
+  if(!SHEET_URL){ if(cb) cb(0); return; }
   fetch(SHEET_URL+"?live=1&t="+Date.now()).then(x=>x.json()).then(list=>{
     if(!Array.isArray(list)) return;
     const mine=list.filter(x=>/^https:\/\//.test(x.u||"") && (!x.c || /^(সব|all)/i.test(x.c) || x.c.toLowerCase()===String(prog).toLowerCase())).slice(-3).reverse();
@@ -409,38 +439,72 @@ function loadLive(prog,box){
         x.n?el("div",{style:"margin-top:4px;white-space:pre-wrap"},x.n):"",
         el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ Kahoot ক্লাসে যোগ দিন")));
     });
-  }).catch(()=>{});
+    if(cb) cb(mine.length);
+  }).catch(()=>{ if(cb) cb(0); });
+}
+
+function stuClsOk(it,prog){ return !it.c || String(it.c).toLowerCase()===String(prog).toLowerCase() || /^(সব|all)/i.test(it.c); }
+function emptyCard(icon,title,txt){ return el("div",{class:"card emp"},el("div",{class:"ei"},icon),el("b",{},title),el("div",{class:"note"},txt)); }
+function fileList(arr,prog,icon,emptyIc,emptyT,emptyTxt){
+  const L=arr.filter(x=>stuClsOk(x,prog)&&/^https:\/\//.test(x.u||"")); const box=el("div",{});
+  if(!L.length){ box.append(emptyCard(emptyIc,emptyT,emptyTxt)); return box; }
+  L.forEach(x=>box.append(el("a",{class:"fl",href:x.u,target:"_blank",rel:"noopener"},el("div",{class:"fi"},icon),el("div",{style:"flex:1;min-width:0"},el("b",{},x.t),x.d?el("small",{},x.d):null),el("div",{style:"font-size:20px"},"⬇")))); return box; }
+function bookPane(prog){
+  const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
+  const N=B.n, key="g365:sbk:"+prog; let p=1; try{ p=Number(localStorage.getItem(key))||1; }catch(_){} p=Math.max(1,Math.min(N,p));
+  const boxes=[]; for(let i=1;i<=N;i++) boxes.push(el("div",{class:"pgx","data-p":String(i),style:"scroll-margin-top:70px"},el("img",{alt:"Page "+i,loading:"lazy",decoding:"async",src:B.dir+String(i).padStart(3,"0")+".webp"}),el("span",{},bnD(i))));
+  const list=el("div",{style:"width:100%"},boxes), wrap=el("div",{style:"overflow-x:auto;-webkit-overflow-scrolling:touch"},list);
+  const inp=el("input",{type:"number",min:"1",max:String(N),value:String(p),inputmode:"numeric","aria-label":"পাতা নম্বর"}); let zoom=false, lock=0;
+  const go=i=>{ i=Math.max(1,Math.min(N,Math.round(i)||1)); p=i; inp.value=String(i); lock=Date.now()+700; try{localStorage.setItem(key,String(i));}catch(_){} boxes[i-1].scrollIntoView({block:"start"}); };
+  inp.addEventListener("change",()=>go(Number(inp.value))); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(Number(inp.value)); });
+  const bar=el("div",{class:"bkbar"},el("button",{type:"button",onclick:()=>go(p-1)},"◀"),inp,el("span",{class:"note"},"/ "+bnD(N)),el("button",{type:"button",onclick:()=>go(p+1)},"▶"),el("button",{type:"button",onclick:()=>{ zoom=!zoom; list.style.width=zoom?"220%":"100%"; }},"🔍"));
+  const root=el("div",{},el("div",{class:"note",style:"margin:4px 0"},"📖 "+B.name+" · "+bnD(N)+" পাতা"),bar,wrap);
+  let tick=false; window.addEventListener("scroll",()=>{ if(tick||Date.now()<lock||!document.body.contains(list)||root.closest("[hidden]")) return; tick=true; requestAnimationFrame(()=>{ tick=false; let cur=N; for(let i=0;i<N;i++){ if(boxes[i].getBoundingClientRect().bottom>70){ cur=i+1; break; } } if(cur!==p){ p=cur; inp.value=String(p); try{localStorage.setItem(key,String(p));}catch(_){} } }); },{passive:true});
+  root.dataset.go=""; root.goLast=()=>setTimeout(()=>go(p),60); return root;
 }
 function renderPortal(r){
   const v=$("pView"); v.replaceChildren();
   const taken=(r.ex||[]).filter(e=>!e.a);
   const last=taken[taken.length-1], prev=taken[taken.length-2];
   v.append(el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:""))));
-  const lv=el("div",{id:"liveBox"}); v.append(lv); loadLive(r.p,lv);
-  if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); v.append(c); }
+  const oex=el("button",{class:"oex",type:"button"},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1"},el("b",{},"Online Exam"),el("small",{},"পরীক্ষার তথ্য দেখা হচ্ছে…")),el("div",{style:"font-size:22px"},"›"));
+  const lv=el("div",{id:"liveBox"});
+  v.append(oex,lv);
+  loadLive(r.p,lv,n=>{ const sm=oex.querySelector("small"); if(n>0){ oex.classList.add("live"); sm.textContent="🟢 এখন চালু আছে, নিচে যোগ দিন"; oex.onclick=()=>lv.scrollIntoView({behavior:"smooth",block:"center"}); } else { sm.textContent="এখন কোনো অনলাইন পরীক্ষা চালু নেই"; oex.onclick=()=>{ sm.textContent="পরীক্ষা শুরু হলে এখানেই লিংক আসবে। আপডেটের জন্য আসতে থাকুন।"; }; } });
+  const home=el("div",{id:"stHome"});
+  if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); home.append(c); }
   if(last){
     let imp=null;
     if(prev){ const dr=prev.r-last.r, pn=pct(last), pp=pct(prev), dp=(pn!=null&&pp!=null)?pn-pp:0;
       imp = dr>0||(dr===0&&dp>0)? ["up", dr>0?"▲ "+bnD(dr)+" ধাপ উপরে উঠেছে":"▲ আগের চেয়ে ভালো"] : (dr<0||(dr===0&&dp<0)? ["down", dr<0?"▼ "+bnD(-dr)+" ধাপ নিচে নেমেছে":"▼ আগের চেয়ে একটু কম"] : ["same","আগের মতোই"]); }
     const pn=pct(last);
-    v.append(el("div",{class:"card"},el("b",{},"🏅 সর্বশেষ পরীক্ষা"),
+    home.append(el("div",{class:"card"},el("b",{},"🏅 সর্বশেষ পরীক্ষা"),
       el("div",{class:"note"},last.t+" · "+fmtD(last.d)),
       el("div",{class:"rank",style:"margin-top:8px"},el("div",{class:"big",style:"color:#b8860b"},bnD(last.r)),el("div",{},el("div",{style:"font-weight:700"},"অবস্থান"),el("div",{class:"of"},"মোট "+bnD(last.of)+" জনের মধ্যে"))),
       el("div",{class:"info"},el("div",{},el("b",{},"স্কোর"),bnD(Math.round(last.s))),el("div",{},el("b",{},"সঠিক উত্তর"),last.c!=null?bnD(last.c)+"/"+bnD((last.c||0)+(last.i||0))+(pn!=null?" ("+bnD(pn)+"%)":""):"–")),
       imp?el("div",{style:"margin-top:10px"},el("span",{class:"badge "+imp[0]},imp[1]),prev?el("div",{class:"note",style:"margin-top:4px"},"আগের পরীক্ষায় ("+prev.t+") অবস্থান ছিল "+bnD(prev.r)+(pct(prev)!=null?", সঠিক উত্তর "+bnD(pct(prev))+"%":"")):null):el("div",{class:"note",style:"margin-top:8px"},"এটি প্রথম পরীক্ষা। পরের পরীক্ষা থেকে আগের সাথে তুলনা দেখানো হবে।")));
     const pts=taken.map(e=>({v:pct(e)})).filter(p=>p.v!=null).slice(-8);
-    if(pts.length>1) v.append(el("div",{class:"card"},el("b",{},"📈 অগ্রগতি (সঠিক উত্তর %)"),chart(pts)));
-  } else v.append(el("div",{class:"card note"},"এখনো কোনো পরীক্ষার রেজাল্ট নেই। পরীক্ষা হলে এখানে দেখতে পাবেন।"));
+    if(pts.length>1) home.append(el("div",{class:"card"},el("b",{},"📈 অগ্রগতি (সঠিক উত্তর %)"),chart(pts)));
+  } else home.append(el("div",{class:"card note"},"এখনো কোনো পরীক্ষার রেজাল্ট নেই। পরীক্ষা হলে এখানে দেখতে পাবেন।"));
   if(r.ex&&r.ex.length){
     const t=el("table",{class:"rt"},el("tr",{},el("th",{},"তারিখ"),el("th",{},"পরীক্ষা"),el("th",{},"অবস্থান"),el("th",{},"সঠিক")));
     [...r.ex].reverse().forEach(e=>t.append(e.a?el("tr",{},el("td",{},fmtD(e.d)),el("td",{},e.t),el("td",{colspan:"2",class:"note"},"অনুপস্থিত")):el("tr",{},el("td",{},fmtD(e.d)),el("td",{},e.t),el("td",{},bnD(e.r)+"/"+bnD(e.of)),el("td",{},pct(e)!=null?bnD(pct(e))+"%":"–"))));
-    v.append(el("div",{class:"card",style:"overflow-x:auto"},el("b",{},"📜 আগের সব রেজাল্ট"),t));
+    home.append(el("div",{class:"card",style:"overflow-x:auto"},el("b",{},"📜 আগের সব রেজাল্ট"),t));
   }
   if(r.fee){ const keys=Object.keys(r.fee).sort().slice(-4).reverse(); const c=el("div",{class:"card"},el("b",{},"💳 মাসিক ফি"));
-    keys.forEach(k=>{ const [y,m]=k.split("-"); c.append(el("div",{style:"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"},el("span",{},MON[+m-1]+" "+bnD(y)),el("span",{class:"pill2 "+(r.fee[k]?"ok":"no")},r.fee[k]?"পরিশোধিত ✓":"বাকি"))); }); v.append(c); }
-  v.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
-  v.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করুন"));
-  v.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
+    keys.forEach(k=>{ const [y,m]=k.split("-"); c.append(el("div",{style:"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"},el("span",{},MON[+m-1]+" "+bnD(y)),el("span",{class:"pill2 "+(r.fee[k]?"ok":"no")},r.fee[k]?"পরিশোধিত ✓":"বাকি"))); }); home.append(c); }
+  home.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
+  home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করুন"));
+  home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); } $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
+  const panes={home,book:el("div",{hidden:""},bookPane(r.p)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ুন। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"))};
+  v.append(panes.home,panes.book,panes.note,panes.prop,panes.prac);
+  const old=document.getElementById("snav"); if(old) old.remove();
+  const items=[["home","🏠","Home"],["book","📖","My Book"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
+  const nav=el("nav",{class:"snav",id:"snav"}); const btns={};
+  const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); window.scrollTo(0,0); if(k==="book"){ const bp=panes.book.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
+  items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t); nav.append(btns[k]); });
+  document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
+  sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
 async function portalLogin(id,ph,remember){
@@ -460,6 +524,7 @@ $("pDemo").addEventListener("click",()=>{ $("pId").value="G365-DEMO-000"; $("pPh
 function showTab(t){
   const por=t==="P"; $("admWrap").hidden=por; $("portalView").hidden=!por;
   $("tAdm").classList.toggle("on",!por); $("tPor").classList.toggle("on",por); window.scrollTo(0,0);
+  { const n=document.getElementById("snav"); if(n) n.hidden=!por; document.body.classList.toggle("hasnav",!!n&&por); }
   if(por && $("pView").hidden){ try{ const sv=JSON.parse(localStorage.getItem("g365:guardian")||"null"); if(sv&&sv.id&&sv.ph) portalLogin(sv.id,sv.ph,true); }catch(_){} }
 }
 $("tAdm").addEventListener("click",()=>showTab("A")); $("tPor").addEventListener("click",()=>showTab("P"));
