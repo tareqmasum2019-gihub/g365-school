@@ -2,13 +2,15 @@ package com.g365.school;
 import android.app.Activity; import android.content.Intent; import android.graphics.Color; import android.net.Uri; import android.os.Bundle;
 import android.webkit.*; import java.io.*;
 public class MainActivity extends Activity {
-  WebView w;
+  WebView w; ValueCallback fcb;
+  @Override protected void onActivityResult(int rq,int rs,Intent d){ if(rq==77&&fcb!=null){ fcb.onReceiveValue(WebChromeClient.FileChooserParams.parseResult(rs,d)); fcb=null; } else super.onActivityResult(rq,rs,d); }
   @Override protected void onCreate(Bundle b){
     super.onCreate(b);
     getWindow().setStatusBarColor(Color.parseColor("#16254f"));
     w=new WebView(this); setContentView(w);
     WebSettings s=w.getSettings(); s.setJavaScriptEnabled(true); s.setDomStorageEnabled(true); s.setAllowFileAccess(false);
     w.setWebViewClient(new Client(this));
+    w.setWebChromeClient(new Chrome(this));
     if(b!=null){ w.restoreState(b); return; }
     w.loadUrl("https://tareqmasum2019-gihub.github.io/g365-school/");
   }
