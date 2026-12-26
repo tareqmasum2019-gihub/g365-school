@@ -476,14 +476,14 @@ function dayNote(prog,LIM0){ const B0=MYBOOKS[prog], LIM=LIM0-((B0&&B0.off)||0);
 }
 function bookPane(prog,sid){
   const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
-  const N=B.n, LIM=ctlLim(prog,N), key="g365:sbk:"+sid, mkey="g365:sbkm", dkey="g365:sbkd:"+sid, pkey="g365:spin:"+sid;
+  const N=B.n, OFF=B.off||0, LIM=ctlLim(prog,N), key="g365:sbk:"+sid, mkey="g365:sbkm", dkey="g365:sbkd:"+sid, pkey="g365:spin:"+sid;
   let p=1, mode="all"; try{ p=Number(localStorage.getItem(key))||1; mode=localStorage.getItem(mkey)||"all"; }catch(_){}
   p=Math.max(1,Math.min(LIM,p)); if(mode!=="one") mode="all";
   let done=new Set(); try{ done=new Set(JSON.parse(localStorage.getItem(dkey)||"[]")); }catch(_){}
   const src=i=>B.dir+String(i).padStart(3,"0")+".webp";
   const navH=()=>(document.getElementById("snav")||{}).offsetHeight||68;
   const cnt=el("div",{class:"note",style:"margin:4px 0 6px"});
-  const upCnt=()=>{ cnt.textContent="📖 "+B.name+" · শেষ করা "+bnD(done.size)+"/"+bnD(LIM)+" পাতা · ট্যাপ করলে ✓ শেষ (ফিরাতে নিজের 🔒 পিন লাগবে)"+(LIM<N?" · আজ "+bnD(LIM)+" পাতা পর্যন্ত খোলা":""); };
+  const upCnt=()=>{ cnt.textContent="📖 "+B.name+" · শেষ করা "+bnD([...done].filter(x=>x>OFF).length)+"/"+bnD(LIM-OFF)+" পাতা · ট্যাপ করলে ✓ শেষ (ফিরাতে নিজের 🔒 পিন লাগবে)"+(LIM<N?" · আজ "+bnD(LIM-OFF)+" নম্বর পাতা পর্যন্ত খোলা":""); };
   const boxes=[];
   function paint(i){ const x=boxes[i-1], d=done.has(i); x.style.borderColor=d?"#16a34a":""; x.style.borderWidth=d?"3px":"1px"; x.querySelector(".ov").style.display=d?"block":"none"; const t=x.querySelector(".dn"); t.textContent=d?"✓ শেষ":"○ শেষ করিনি"; t.style.background=d?"#16a34a":"#0008"; }
   function save(){ try{ localStorage.setItem(dkey,JSON.stringify([...done])); }catch(_){} }
@@ -517,11 +517,11 @@ function bookPane(prog,sid){
     }
     function rangeStep(){
       card.replaceChildren();
-      const f=el("input",{type:"number",min:"1",max:String(N),value:String(a),inputmode:"numeric",style:inpS}), t=el("input",{type:"number",min:"1",max:String(N),value:String(b),inputmode:"numeric",style:inpS});
-      const clamp=v=>Math.max(1,Math.min(N,Math.round(Number(v))||1));
-      const doRange=()=>{ let x=clamp(f.value), y=clamp(t.value); if(x>y)[x,y]=[y,x]; for(let i=x;i<=y;i++){ if(done.delete(i)) paint(i); } save(); upCnt(); close(); };
+      const f=el("input",{type:"number",min:"1",max:String(N-OFF),value:String(Math.max(1,a-OFF)),inputmode:"numeric",style:inpS}), t=el("input",{type:"number",min:"1",max:String(N-OFF),value:String(Math.max(1,b-OFF)),inputmode:"numeric",style:inpS});
+      const clamp=v=>Math.max(1,Math.min(N-OFF,Math.round(Number(v))||1));
+      const doRange=()=>{ let x=clamp(f.value), y=clamp(t.value); if(x>y)[x,y]=[y,x]; for(let i=x+OFF;i<=y+OFF;i++){ if(done.delete(i)) paint(i); } save(); upCnt(); close(); };
       const doAll=()=>{ if(!confirm("পুরো বই 'পড়া হয়নি' করবেন?")) return; done.clear(); for(let i=1;i<=N;i++) paint(i); save(); upCnt(); close(); };
-      card.append(el("b",{style:"font-size:18px"},"কোন পাতা 'পড়া হয়নি' হবে?"),el("div",{class:"note",style:"margin-top:8px"},"পাতা থেকে"),f,el("div",{class:"note"},"পাতা পর্যন্ত (এক পাতা হলে একই নম্বর)"),t,btn("এই পাতাগুলো পড়া হয়নি করুন",doRange,"gold"),btn("📕 পুরো বই পড়া হয়নি করুন",doAll),btn("বাতিল",close));
+      card.append(el("b",{style:"font-size:18px"},"কোন পাতা 'পড়া হয়নি' হবে?"),el("div",{class:"note",style:"margin-top:8px"},"পাতা থেকে (বইয়ের নিচের ★ নম্বর)"),f,el("div",{class:"note"},"পাতা পর্যন্ত (এক পাতা হলে একই নম্বর)"),t,btn("এই পাতাগুলো পড়া হয়নি করুন",doRange,"gold"),btn("📕 পুরো বই পড়া হয়নি করুন",doAll),btn("বাতিল",close));
     }
     pinStep();
   }
@@ -529,20 +529,20 @@ function bookPane(prog,sid){
     i<=LIM?el("img",{alt:"Page "+i,loading:"lazy",decoding:"async",src:src(i)}):null,
     el("div",{class:"ov",style:"display:none;position:absolute;inset:0;background:rgba(34,197,94,.28);pointer-events:none"}),
     el("span",{class:"dn",style:"left:8px;top:8px;right:auto;bottom:auto;font-size:14px;font-weight:700;padding:3px 10px;pointer-events:none"},"○ শেষ করিনি"),
-    el("span",{style:"pointer-events:none"},bnD(i))));
+    el("span",{style:"pointer-events:none"},i>OFF?"★ "+bnD(i-OFF):"মলাট/সূচি")));
   const list=el("div",{style:"width:100%"},boxes), wrap=el("div",{style:"overflow-x:auto;-webkit-overflow-scrolling:touch"},list);
   const ins=[], mb=[]; let zoom=false, lock=0;
   const lockCard=LIM<N?el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:34px"},"🔒"),el("b",{},"পরের পাতাগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},dayNote(prog,LIM))):null;
   const vis=()=>{ boxes.forEach((x,i)=>{ x.hidden=(i>=LIM||(mode==="one"&&i!==p-1)); }); if(lockCard) lockCard.hidden=!(mode==="all"||p>=LIM); };
-  const setP=i=>{ p=i; ins.forEach(x=>{x.value=String(p)}); try{localStorage.setItem(key,String(p));}catch(_){} };
+  const setP=i=>{ p=i; ins.forEach(x=>{x.value=p>OFF?String(p-OFF):""}); try{localStorage.setItem(key,String(p));}catch(_){} };
   function go(i){ i=Math.max(1,Math.min(LIM,Math.round(i)||1)); setP(i); lock=Date.now()+700; if(mode==="one"){ vis(); window.scrollTo(0,0); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); } else boxes[i-1].scrollIntoView({block:"start"}); }
   const setMode=m=>{ mode=m; try{localStorage.setItem(mkey,m);}catch(_){} mb.forEach(x=>{x.textContent=mode==="all"?"📄 একটা":"📑 সব"}); vis(); setTimeout(()=>go(p),30); };
   const mk=(t,f,l)=>el("button",{type:"button","aria-label":l,style:"flex:none;min-width:42px;min-height:44px;padding:0 10px;border:0;border-radius:12px;font-weight:700;color:#fff;background:linear-gradient(180deg,#2b3f8f,#16254f);box-shadow:0 4px 10px #16254f44",onclick:f},t);
-  const inp=el("input",{type:"number",min:"1",max:String(LIM),value:String(p),inputmode:"numeric","aria-label":"পাতা নম্বর",style:"width:56px;min-height:44px;text-align:center;margin:0;padding:0 4px"});
-  ins.push(inp); inp.addEventListener("change",()=>go(Number(inp.value))); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") go(Number(inp.value)); });
+  const inp=el("input",{type:"number",min:"1",max:String(LIM-OFF),placeholder:"★",value:p>OFF?String(p-OFF):"",inputmode:"numeric","aria-label":"পাতা নম্বর",style:"width:56px;min-height:44px;text-align:center;margin:0;padding:0 4px"});
+  ins.push(inp); const goStar=()=>{ const v=Math.round(Number(inp.value)); go(v>0?v+OFF:1); }; inp.addEventListener("change",goStar); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") goStar(); });
   const m=mk(mode==="all"?"📄 একটা":"📑 সব",()=>setMode(mode==="all"?"one":"all"),"দেখার ধরন"); mb.push(m);
   const bar=el("div",{style:"position:sticky;z-index:4;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:4px;padding:6px 0;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 10px #0001"},
-    mk("◀",()=>go(p-1),"আগের পাতা"),inp,el("span",{class:"note"},"/ "+bnD(LIM)),mk("▶",()=>go(p+1),"পরের পাতা"),mk("🔍",()=>{ zoom=!zoom; list.style.width=zoom?"220%":"100%"; },"বড় করো"),m);
+    mk("◀",()=>go(p-1),"আগের পাতা"),inp,el("span",{class:"note"},"/ "+bnD(LIM-OFF)),mk("▶",()=>go(p+1),"পরের পাতা"),mk("🔍",()=>{ zoom=!zoom; list.style.width=zoom?"220%":"100%"; },"বড় করো"),m);
   const rb=el("button",{class:"btn ghost",type:"button",style:"min-height:40px;margin:0 0 8px",onclick:()=>unmarkDlg(p,p)},"🔒 পড়া হয়নি করুন (এক পাতা / কয়েক পাতা / পুরো বই)");
   const root=el("div",{},cnt,rb,wrap,lockCard,bar,el("div",{style:"height:80px"}));
   boxes.forEach((_,i)=>paint(i+1)); upCnt(); vis();
