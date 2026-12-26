@@ -592,7 +592,7 @@ function bookPane(prog,sid){
     mk("◀",()=>go(p-1),"আগের পাতা"),inp,el("span",{class:"note"},"/ "+bnD(LIM-OFF)),mk("▶",()=>go(p+1),"পরের পাতা"),mk("🔍",()=>{ zoom=!zoom; list.style.width=zoom?"220%":"100%"; },"বড় করো"),m);
   const rb=el("button",{class:"btn ghost",type:"button",style:"min-height:40px;margin:0 0 8px",onclick:()=>unmarkDlg(p,p)},"🔒 পড়া হয়নি করুন (এক পাতা / কয়েক পাতা / পুরো বই)");
   const root=el("div",{},cnt,rb,wrap,lockCard,bar,el("div",{style:"height:80px"}));
-  boxes.forEach((_,i)=>paint(i+1)); upCnt(); vis();
+  boxes.forEach((_,i)=>paint(i+1)); upCnt(); vis(); if(LIM-OFF<=0){ bar.style.display="none"; rb.style.display="none"; }
   const place=()=>{ bar.style.bottom=navH()+"px"; };
   let tick=false; window.addEventListener("scroll",()=>{ if(mode!=="all"||tick||Date.now()<lock||!document.body.contains(list)||root.closest("[hidden]")) return; tick=true; requestAnimationFrame(()=>{ tick=false; let cur=LIM; for(let i=0;i<N;i++){ if(boxes[i].getBoundingClientRect().bottom>28){ cur=i+1; break; } } if(cur!==p) setP(cur); }); },{passive:true});
   root.goLast=()=>{ place(); setTimeout(()=>go(p),60); }; place(); return root;
