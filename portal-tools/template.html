@@ -221,7 +221,10 @@ const SHEET_KEY = "g365-201f7a34066f";
 const $ = id => document.getElementById(id);
 const toEn = s => String(s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
 const sel = $("prog");
-PROGRAMS.forEach((p,i)=>{ const o=document.createElement("option"); o.value=String(i); o.textContent=p[0]; sel.appendChild(o); });
+PROGRAMS.forEach((p,i)=>{ const o=document.createElement("option"); o.value=String(i);
+  const isCls=/^Class (\d+)$/.test(p[0]); const open=i<10; /* Class 1–10 চালু, বাকিগুলো এপ্রিল থেকে */
+  o.textContent=p[0]+(isCls?"  ·  English 1st & 2nd Paper":"")+(open?"":"  ·  এপ্রিলে শুরু");
+  if(!open) o.disabled=true; sel.appendChild(o); });
 $("bk").textContent = BKASH;
 
 function flag(id, bad){ $(id).classList.toggle("bad", bad); const e=$("e_"+id); if(e) e.hidden = !bad; return bad; }
