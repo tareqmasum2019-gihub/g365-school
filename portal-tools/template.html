@@ -421,6 +421,16 @@ const bnD = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[
 const MON = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const fmtD = d => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||""); return m? bnD(+m[3])+" "+MON[+m[2]-1]+" "+bnD(m[1]) : (d||""); };
 let GD=null; try{ GD=JSON.parse($("gdata").textContent); }catch(_){ GD=null; }
+/* পুরনো কপি আটকে থাকলে নিজে নতুন সংস্করণ নিয়ে আসে (নতুন ভর্তির ডেটা পেতে) */
+async function freshCheck(){
+  try{ const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return false; const v=(await r.text()).trim();
+    if(!v||!GD||v===String(GD.bid)) return false;
+    let last=""; try{ last=sessionStorage.getItem("g365:rl")||""; }catch(_){}
+    if(last===v) return false;
+    try{ sessionStorage.setItem("g365:rl",v); }catch(_){}
+    location.replace(location.pathname+"?v="+encodeURIComponent(v)+location.hash); return true; }catch(_){ return false; }
+}
+freshCheck();
 const b64=u8=>btoa(String.fromCharCode(...u8)), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function sha16(str){ const h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str))); return Array.from(h.slice(0,8)).map(x=>x.toString(16).padStart(2,"0")).join(""); }
 async function openRecord(id,phone){
@@ -731,7 +741,7 @@ async function portalLogin(id,ph,remember){
   if(!id){ e.textContent="আগে ক্লাস ও ID-র নম্বর বাছাই করো।"; e.hidden=false; return false; }
   if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
   $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
-  const r=await openRecord(id,ph); if(r){ window.G365PH=ph; await loadCtl(id); }
+  let r=await openRecord(id,ph); if(!r && await freshCheck()) return false; if(r){ window.G365PH=ph; await loadCtl(id); }
   $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখো";
   if(!r){ e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। সমস্যা হলে শিক্ষককে জানাও।"; e.hidden=false; return false; }
   if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ আপনার ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু করে দেওয়া হবে।"; e.hidden=false; const sn=document.getElementById("snav"); if(sn) sn.remove(); document.body.classList.remove("hasnav"); $("pView").hidden=true; $("pLogin").hidden=false; return false; }

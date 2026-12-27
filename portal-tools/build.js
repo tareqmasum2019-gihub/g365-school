@@ -2,6 +2,7 @@
 const fs=require('fs'); const {webcrypto:c}=require('crypto'); const IT=120000;
 const b64=u=>Buffer.from(u).toString('base64');
 const sha16=async s=>Buffer.from(await c.subtle.digest('SHA-256',new TextEncoder().encode(s))).subarray(0,8).toString('hex');
+const BID=String(Date.now());
 const normPh=p=>String(p||'').replace(/[০-৯]/g,d=>'০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[\s-]/g,'').replace(/^\+?88/,'');
 async function enc(id,phone,obj){
   const salt=c.getRandomValues(new Uint8Array(16)), iv=c.getRandomValues(new Uint8Array(12));
@@ -27,6 +28,6 @@ async function enc(id,phone,obj){
     rec[await sha16('g365|'+s.id.toUpperCase())]=await enc(s.id.toUpperCase(),ph,payload); n++;
     { const m=/^G365-([A-Z0-9]+)-(\d+)$/i.exec(s.id); if(m&&m[1].toUpperCase()!=='DEMO'){ const c=m[1].toUpperCase(); cnt[c]=Math.max(cnt[c]||0,+m[2]); nm[c]=s.prog||c; } }
   }
-  const html=fs.readFileSync(__dirname+'/template.html','utf8').replace('__GDATA__',()=>JSON.stringify({it:IT,gen:today,rec,cnt,nm}));
-  fs.writeFileSync(out,html); console.log('records',n,'bytes',html.length);
+  const html=fs.readFileSync(__dirname+'/template.html','utf8').replace('__GDATA__',()=>JSON.stringify({it:IT,gen:today,rec,cnt,nm,bid:BID}));
+  fs.writeFileSync(out,html); fs.writeFileSync(require('path').join(require('path').dirname(require('path').resolve(out)),'version.txt'),BID); console.log('records',n,'bytes',html.length);
 })();
