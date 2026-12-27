@@ -313,7 +313,7 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzE
 
 /* ---- শিক্ষক এখানে যোগ করবেন (বই, নোট, প্রপার্টি, অফলাইন) ---- */
 const SITE="https://tareqmasum2019-gihub.github.io/g365-school/";
-const MYBOOKS={"Class 1":{n:98,off:5,dir:SITE+"book1/p",name:"English for Today, Class One"}}; /* off = সামনের ৫টা পাতা (মলাট/সূচি) আগে থেকেই খোলা; Plan/Control-এর সংখ্যা = বইয়ের নিচের ★ পাতার নম্বর */
+const MYBOOKS={"Class 1":{n:98,off:5,dir:SITE+"book1/p",name:"English for Today, Class One"},"Class 2":{n:106,off:6,def:3,dir:SITE+"book2/p",name:"English for Today, Class Two"}}; /* off = সামনের ৫টা পাতা (মলাট/সূচি) আগে থেকেই খোলা; Plan/Control-এর সংখ্যা = বইয়ের নিচের ★ পাতার নম্বর */
 const MYNOTES=[]; /* {c:"Class 1", t:"নোটের নাম", u:"https://…pdf"} — c না দিলে সবার জন্য */
 const MYPROPS=[]; /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
 const MYPRAC=[];  /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
@@ -468,7 +468,7 @@ function fileList(arr,prog,icon,emptyIc,emptyT,emptyTxt){
   if(!L.length){ box.append(emptyCard(emptyIc,emptyT,emptyTxt)); return box; }
   L.forEach(x=>box.append(el("a",{class:"fl",href:x.u,target:"_blank",rel:"noopener"},el("div",{class:"fi"},icon),el("div",{style:"flex:1;min-width:0"},el("b",{},x.t),x.d?el("small",{},x.d):null),el("div",{style:"font-size:20px"},"⬇")))); return box; }
 let CTL=null;
-function ctlLim(prog,N){ const raw=CTL&&CTL.o?CTL.o[String(prog).toLowerCase().replace(/\s+/g," ").trim()]:undefined; const v=(raw===undefined||raw===null||raw==="")?NaN:Number(raw); if(isNaN(v)||v<0) return N; const B=MYBOOKS[prog], off=(B&&B.off)||0; return Math.max(1,Math.min(N,Math.max(3,Math.floor(v))+off)); }
+function ctlLim(prog,N){ const raw=CTL&&CTL.o?CTL.o[String(prog).toLowerCase().replace(/\s+/g," ").trim()]:undefined; const v=(raw===undefined||raw===null||raw==="")?NaN:Number(raw); const B=MYBOOKS[prog], off=(B&&B.off)||0; if(isNaN(v)||v<0) return (B&&B.def)?Math.min(N,B.def+off):N; return Math.max(1,Math.min(N,Math.max(3,Math.floor(v))+off)); }
 async function loadCtl(id){
   const ck="g365:ctl:"+id; CTL=null;
   if(SHEET_URL){
@@ -627,7 +627,7 @@ function bookPane(prog,sid){
     el("div",{class:"ov",style:"display:none;position:absolute;inset:0;background:rgba(34,197,94,.28);pointer-events:none"}),
     el("span",{class:"dn",style:"left:8px;top:8px;right:auto;bottom:auto;font-size:14px;font-weight:700;padding:3px 10px;pointer-events:none"},"○ শেষ করিনি"),
     el("span",{style:"pointer-events:none"},i>OFF?"★ "+bnD(i-OFF):"মলাট/সূচি")));
-  attachAnim(boxes,src,LIM);
+  if(prog==="Class 1") attachAnim(boxes,src,LIM);
   const list=el("div",{style:"width:100%"},boxes), wrap=el("div",{style:"overflow-x:auto;-webkit-overflow-scrolling:touch"},list);
   const ins=[], mb=[]; let zoom=false, lock=0;
   const lockCard=LIM<N?el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:34px"},"🔒"),el("b",{},"পরের পাতাগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},dayNote(prog,LIM))):null;
