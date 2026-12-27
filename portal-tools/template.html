@@ -313,7 +313,7 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzE
 
 /* ---- শিক্ষক এখানে যোগ করবেন (বই, নোট, প্রপার্টি, অফলাইন) ---- */
 const SITE="https://tareqmasum2019-gihub.github.io/g365-school/";
-const MYBOOKS={"Class 1":{n:98,off:5,dir:SITE+"book1/p",name:"English for Today, Class One"},"Class 2":{n:106,off:6,def:3,dir:SITE+"book2/p",name:"English for Today, Class Two"},"Class 3":{n:130,off:6,def:3,dir:SITE+"book3/p",name:"English for Today, Class Three"},"Class 4":{n:98,off:6,def:3,dir:SITE+"book4/p",name:"English for Today, Class Four"},"Class 5":{n:118,off:6,def:3,dir:SITE+"book5/p",name:"English for Today, Class Five"},"Class 6":{n:115,off:5,def:3,dir:SITE+"book6/p",name:"English for Today, Class Six"}}; /* off = সামনের ৫টা পাতা (মলাট/সূচি) আগে থেকেই খোলা; Plan/Control-এর সংখ্যা = বইয়ের নিচের ★ পাতার নম্বর */
+const MYBOOKS={"Class 1":{n:98,off:5,dir:SITE+"book1/p",name:"English for Today, Class One"},"Class 2":{n:106,off:6,def:3,dir:SITE+"book2/p",name:"English for Today, Class Two"},"Class 3":{n:130,off:6,def:3,dir:SITE+"book3/p",name:"English for Today, Class Three"},"Class 4":{n:98,off:6,def:3,dir:SITE+"book4/p",name:"English for Today, Class Four"},"Class 5":{n:118,off:6,def:3,dir:SITE+"book5/p",name:"English for Today, Class Five"},"Class 6":{n:115,off:5,def:3,dir:SITE+"book6/p",name:"English for Today, Class Six"},"Class 6 Grammar":{n:122,off:5,def:3,sfx:"-g",dir:SITE+"book6g/p",name:"English Grammar and Composition, Class Six"}}; /* off = সামনের ৫টা পাতা (মলাট/সূচি) আগে থেকেই খোলা; Plan/Control-এর সংখ্যা = বইয়ের নিচের ★ পাতার নম্বর */
 const MYNOTES=[]; /* {c:"Class 1", t:"নোটের নাম", u:"https://…pdf"} — c না দিলে সবার জন্য */
 const MYPROPS=[]; /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
 const MYPRAC=[];  /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
@@ -506,8 +506,8 @@ function classPane(prog,sid){
   const m=/^Class (\d+)$/.exec(prog), n=m?+m[1]:0, root=el("div",{});
   const ck=String(prog).toLowerCase().replace(/\s+/g," ").trim();
   const dInfo=CTL&&CTL.d?CTL.d[ck]:null;
-  const bookPaneEl=MYBOOKS[prog]?bookPane(prog,sid):null;
-  const folders=[["Book","📖",bookPaneEl?1:0],["Vocabulary","📁",0],["Sentence","📁",n===1?1:0],["Listening","🎧",0],["Speaking","🗣️",0],["Reading","📚",0],["Revision","🔁",0],["Translation","🌐",0],["Spelling & Dictation","🔡",0],["Phrases","🔗",0],["Sentence Patterns","🧩",0]];
+  const bookPaneEl=MYBOOKS[prog]?bookPane(prog,sid):null, grPaneEl=MYBOOKS[prog+" Grammar"]?bookPane(prog+" Grammar",sid):null;
+  const folders=[["Book","📖",bookPaneEl?1:0],...(grPaneEl?[["Grammar Book","📘",1]]:[]),["Vocabulary","📁",0],["Sentence","📁",n===1?1:0],["Listening","🎧",0],["Speaking","🗣️",0],["Reading","📚",0],["Revision","🔁",0],["Translation","🌐",0],["Spelling & Dictation","🔡",0],["Phrases","🔗",0],["Sentence Patterns","🧩",0]];
   if(n>=1&&n<=3) folders.push(["Phonics","🔊",0],["Handwriting","✏️",0]);
   const hue=i=>"hsl("+Math.round((i*7+3)*360/24)+" 55% 28%)";
   const grid=el("div",{}), view=el("div",{hidden:""});
@@ -515,6 +515,7 @@ function classPane(prog,sid){
   function showGrid(){ view.hidden=true; grid.hidden=false; window.scrollTo(0,0); }
   function open(name){
     grid.hidden=true; view.hidden=false; view.replaceChildren(back(name)); window.scrollTo(0,0);
+    if(name==="Grammar Book"){ view.append(grPaneEl); if(grPaneEl.goLast) setTimeout(()=>grPaneEl.goLast(),30); return; }
     if(name==="Book"){ view.append(bookPaneEl); if(bookPaneEl.goLast) setTimeout(()=>bookPaneEl.goLast(),30); return; }
     if(name==="Sentence"){
       const days=u1Days(), cur=dInfo&&!dInfo.man?dInfo.n:days.length;
@@ -583,7 +584,7 @@ function attachAnim(boxes,src,LIM){
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) anStop(); });
 function bookPane(prog,sid){
   const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
-  const N=B.n, OFF=B.off||0, LIM=ctlLim(prog,N), key="g365:sbk:"+sid, mkey="g365:sbkm", dkey="g365:sbkd:"+sid, pkey="g365:spin:"+sid;
+  const N=B.n, OFF=B.off||0, LIM=ctlLim(prog,N), key="g365:sbk:"+sid+(B.sfx||""), mkey="g365:sbkm", dkey="g365:sbkd:"+sid+(B.sfx||""), pkey="g365:spin:"+sid;
   let p=1, mode="all"; try{ p=Number(localStorage.getItem(key))||1; mode=localStorage.getItem(mkey)||"all"; }catch(_){}
   p=Math.max(1,Math.min(LIM,p)); if(mode!=="one") mode="all";
   let done=new Set(); try{ done=new Set(JSON.parse(localStorage.getItem(dkey)||"[]")); }catch(_){}
