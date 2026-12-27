@@ -148,6 +148,7 @@ header .sub{margin-top:2px;font-size:14px;color:#ffe08a;opacity:1;letter-spacing
 .apkbar a{background:linear-gradient(180deg,#eefaf2,#d5efde);box-shadow:0 6px 14px #1f7d4733,inset 0 1px 0 #fff}
 .step .n{background:linear-gradient(145deg,#ffe07a,#e09a00);box-shadow:0 3px 8px #e0a00066,inset 0 1px 0 #fff8}
 .card{box-shadow:0 6px 18px #16254f14}
+.idrow{display:flex;gap:8px;align-items:center}.idrow select{flex:1;min-width:0}.idg{font-weight:700;font-size:18px;padding:0 4px;color:var(--head)}
 input:focus,textarea:focus{outline:none;border-color:#7048e8;box-shadow:0 0 0 3px #7048e833}
 </style>
 
@@ -254,8 +255,10 @@ input:focus,textarea:focus{outline:none;border-color:#7048e8;box-shadow:0 0 0 3p
     <h1>🎓 My Classroom</h1>
     <p class="lead">এটি শিক্ষার্থীর নিজের ক্লাসরুম। শিক্ষার্থীর বর্তমান অবস্থা, সর্বশেষ রেজাল্ট এবং আগের সব রেজাল্ট এখানে দেখতে পাবে।</p>
     <div class="card" style="margin-top:0">
-      <label for="pId">শিক্ষার্থীর ID *</label>
-      <input id="pId" type="text" placeholder="যেমন: G365-C1-001" autocapitalize="characters" autocomplete="off">
+      <label>শিক্ষার্থীর ID *</label>
+      <div class="idrow" id="idRow"><span class="idg">G365</span><select id="pCls"><option value="">ক্লাস বাছাই করো</option></select><select id="pNo" disabled><option value="">নম্বর</option></select></div>
+      <input id="pId" type="text" hidden placeholder="যেমন: G365-C1-001" autocapitalize="characters" autocomplete="off">
+      <a href="#" id="pIdT" class="note" style="display:inline-block;margin:6px 0 0">✍️ ID নিজে টাইপ করতে চাও?</a>
       <label for="pPh">অভিভাবকের WhatsApp নম্বর *</label>
       <input id="pPh" type="text" inputmode="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="off">
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="pRem" type="checkbox" checked style="width:22px;min-height:22px"> এই ফোনে মনে রাখো</label>
@@ -685,7 +688,8 @@ function renderPortal(r){
 async function portalLogin(id,ph,remember){
   const e=$("pErr"); e.hidden=true;
   id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
-  if(!id||!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
+  if(!id){ e.textContent="আগে ক্লাস ও ID-র নম্বর বাছাই করো।"; e.hidden=false; return false; }
+  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
   $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
   const r=await openRecord(id,ph); if(r){ window.G365PH=ph; await loadCtl(id); }
   $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখো";
@@ -694,6 +698,15 @@ async function portalLogin(id,ph,remember){
   if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id,ph})); }catch(_){} }
   renderPortal(r); return true;
 }
+/* ID: ক্লাস ও নম্বর বাছাই — হাইফেন টাইপ করতে হবে না */
+(function(){ const cnt=(GD&&GD.cnt)||{}, nm=(GD&&GD.nm)||{}, cs=$("pCls"), ns=$("pNo");
+  const key=c=>{ const m=/^([A-Z]+)(\d+)$/.exec(c)||[0,c,0]; return [m[1],+m[2]]; };
+  Object.keys(cnt).sort((a,b)=>{ const x=key(a), y=key(b); return x[0]===y[0]?x[1]-y[1]:x[0].localeCompare(y[0]); }).forEach(c=>cs.append(el("option",{value:c},nm[c]||c)));
+  const sync=()=>{ $("pId").value=(cs.value&&ns.value)?"G365-"+cs.value+"-"+ns.value:""; };
+  cs.addEventListener("change",()=>{ ns.replaceChildren(el("option",{value:""},"নম্বর")); const n=cnt[cs.value]||0; for(let i=1;i<=n;i++){ const s=String(i).padStart(3,"0"); ns.append(el("option",{value:s},s)); } ns.disabled=!n; sync(); });
+  ns.addEventListener("change",sync);
+  let typing=false; $("pIdT").addEventListener("click",ev=>{ ev.preventDefault(); typing=!typing; $("idRow").hidden=typing; $("pId").hidden=!typing; $("pIdT").textContent=typing?"👆 ক্লাস ও নম্বর বাছাই করব":"✍️ ID নিজে টাইপ করতে চাও?"; if(typing){ $("pId").value=""; $("pId").focus(); } else { sync(); } });
+})();
 $("pGo").addEventListener("click",()=>portalLogin($("pId").value,$("pPh").value,$("pRem").checked));
 $("pDemo").addEventListener("click",()=>{ $("pId").value="G365-DEMO-000"; $("pPh").value="01700000000"; portalLogin("G365-DEMO-000","01700000000",false); });
 [ "pId","pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
