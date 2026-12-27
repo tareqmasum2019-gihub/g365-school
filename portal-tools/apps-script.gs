@@ -23,6 +23,23 @@ function doPost(e){
   finally{ lock.releaseLock(); }
 }
 function doGet(e){
+  /* 🔊 অডিও বাজানোর গণনা: ?pc=1 → মোট গণনা; ?play=1&k=..&id=..&pr=.. → ১ বাড়ায়। প্রতি ১০০ বারে আপনার ইমেইলে সারাংশ যায় */
+  if(e && e.parameter && (e.parameter.play==="1" || e.parameter.pc==="1")){
+    const P=PropertiesService.getScriptProperties();
+    if(e.parameter.pc==="1") return jsonOut({c:JSON.parse(P.getProperty("PLAYC")||"{}"),t:Number(P.getProperty("PLAYT")||0)});
+    const k=String(e.parameter.k||"").slice(0,60), pid=String(e.parameter.id||"").trim().toUpperCase().replace(/\s+/g,"").slice(0,30), pr=String(e.parameter.pr||"").slice(0,30);
+    if(!k || !/^G365-/.test(pid)) return jsonOut({n:0,t:0});
+    const lk=LockService.getScriptLock(); lk.waitLock(20000);
+    try{
+      const c=JSON.parse(P.getProperty("PLAYC")||"{}"); c[k]=(c[k]||0)+1; const t=Number(P.getProperty("PLAYT")||0)+1;
+      P.setProperty("PLAYC",JSON.stringify(c)); P.setProperty("PLAYT",String(t));
+      const ss=SpreadsheetApp.getActiveSpreadsheet(); let sh=ss.getSheetByName("Plays");
+      if(!sh){ sh=ss.insertSheet("Plays"); sh.appendRow(["সময়","অডিও (ক্লাস | পাতা | অংশ)","ID","ক্লাস"]); }
+      sh.appendRow([new Date(),k,"'"+pid,pr]);
+      if(t%100===0){ try{ mailPlays(sh,c,t); }catch(_){} }
+      return jsonOut({n:c[k],t:t});
+    } finally{ lk.releaseLock(); }
+  }
   if(e && e.parameter && e.parameter.live==="1"){
     const ss=SpreadsheetApp.getActiveSpreadsheet();
     let sh=ss.getSheetByName("Live");
@@ -112,3 +129,17 @@ function subSave(d){
 }
 function addD(s,k){ const d=new Date(s+"T00:00:00Z"); d.setUTCDate(d.getUTCDate()+k); return d.toISOString().slice(0,10); }
 function out(t){ return ContentService.createTextOutput(t); }
+function jsonOut(o){ return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+/* প্রতি ১০০ বার বাজানোর পর আপনার (স্ক্রিপ্টের মালিকের) ইমেইলে সারাংশ */
+function mailPlays(sh,c,t){
+  const n=sh.getLastRow(), from=Math.max(2,n-99), rows=n>=2?sh.getRange(from,1,n-from+1,4).getValues():[];
+  const byK={}, byS={}; rows.forEach(r=>{ byK[r[1]]=(byK[r[1]]||0)+1; const s=String(r[2]).replace(/'/g,""); byS[s]=(byS[s]||0)+1; });
+  const top=o=>Object.keys(o).sort((a,b)=>o[b]-o[a]).map(k=>"• "+k+" — "+o[k]+" বার").join("\n");
+  const all=Object.keys(c).sort((a,b)=>c[b]-c[a]).map(k=>"• "+k+" — "+c[k]+" বার").join("\n");
+  const body="G365 School ক্লাসরুমে অডিও মোট "+t+" বার বাজানো হয়েছে।\n\n▶ শেষ ১০০ বারে কোন অডিও:\n"+top(byK)+"\n\n▶ শেষ ১০০ বারে কোন শিক্ষার্থী (ID):\n"+top(byS)+"\n\n▶ শুরু থেকে এখন পর্যন্ত মোট (অডিও অনুযায়ী):\n"+all+"\n\nপুরো তালিকা: "+SpreadsheetApp.getActiveSpreadsheet().getUrl()+" (Plays ট্যাব)";
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(),"G365 School: অডিও "+t+" বার বাজানো হলো",body);
+}
+/* একবার চালিয়ে ইমেইল পাঠানোর অনুমতি (Authorize) দিয়ে নিন — Run বাটনে চাপুন */
+function testPlayMail(){
+  MailApp.sendEmail(Session.getEffectiveUser().getEmail(),"G365 School: ইমেইল পরীক্ষা","অডিও গণনার ইমেইল ঠিকমতো কাজ করছে।");
+}
