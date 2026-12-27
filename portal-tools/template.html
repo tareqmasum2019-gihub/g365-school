@@ -560,6 +560,9 @@ const AN_PW=907, AN_PH=1188, AN_HOT={
         sD:{x:440,y:398,w:335,h:274,a:"k",cp:[[0,0],[65,0],[65,49],[130,49],[130,0],[250,0],[250,32],[295,32],[295,0],[335,0],[335,274],[0,274]]},
         gE:{x:205,y:870,w:130,h:235,a:"t",cp:[[0,0],[95,0],[95,27],[130,27],[130,235],[0,235]]},
         bE:{x:600,y:845,w:145,h:260,a:"t",cp:[[55,0],[145,0],[145,260],[0,260],[0,65],[55,65]]}}}};
+const AN_ALL={"Class 1":{hot:AN_HOT,cfg:AN_CFG},"Class 2":{hot:{7:[{x:.135,y:.705,w:.675,h:.216,s:[{a:"c2p1_f0",hl:["F1"],mv:["gG"]},{a:"c2p1_a0",hl:["A1"],mv:["bB"]},{a:"c2p1_f1",hl:["F2"],mv:["gG"]},{a:"c2p1_a1",hl:["A2a","A2b"],mv:["bB"]},{a:"c2p1_f2",hl:["F3"],mv:["gG"]},{a:"c2p1_a2",hl:["A3"],mv:["bB"]}]}]},cfg:{7:{
+    hl:{F1:{k:"line",x:128,y:843,w:605,h:32},A1:{k:"line",x:128,y:879,w:517,h:32},F2:{k:"line",x:128,y:915,w:555,h:32},A2a:{k:"line",x:128,y:952,w:392,h:32},A2b:{k:"line",x:218,y:988,w:212,h:32},F3:{k:"line",x:128,y:1024,w:290,h:32},A3:{k:"line",x:128,y:1060,w:412,h:32}},
+    mv:{gG:{x:688,y:948,w:150,h:152,a:"t"},bB:{x:546,y:942,w:144,h:166,a:"t"}}}}}};
 let AN_CUR=null;
 function anCue(c,on,AN){ if(!c) return; (c.hl||[]).concat(c.mv||[]).forEach(id=>{ (AN[id]||[]).forEach(e=>e.classList.toggle("on",on)); }); }
 function anStop(){ if(AN_CUR){ AN_CUR.stop=true; try{ AN_CUR.a.pause(); }catch(_){} anCue(AN_CUR.cue,false,AN_CUR.AN); AN_CUR.btn.classList.remove("on"); AN_CUR=null; } }
@@ -573,7 +576,8 @@ function anSay(seq,btn,AN){
     anCue(me.cue,true,AN); const pr=a.play(); if(pr&&pr.catch) pr.catch(end); };
   next();
 }
-function attachAnim(boxes,src,LIM){
+function attachAnim(boxes,src,LIM,prog){
+  const AN_CFG=AN_ALL[prog].cfg, AN_HOT=AN_ALL[prog].hot;
   const AN={}, pc=(v,t)=>(v/t*100)+"%";
   Object.keys(AN_CFG).forEach(pg=>{ pg=Number(pg); if(pg>LIM||!boxes[pg-1]) return; const bx=boxes[pg-1], C=AN_CFG[pg]; bx.style.isolation="isolate";
     Object.keys(C.mv).forEach(id=>{ const r=C.mv[id]; const d=el("div",{class:"anMv "+r.a,style:"left:"+pc(r.x,AN_PW)+";top:"+pc(r.y,AN_PH)+";width:"+pc(r.w,AN_PW)+";height:"+pc(r.h,AN_PH)+(r.cp?";clip-path:polygon("+r.cp.map(q=>pc(q[0],r.w)+" "+pc(q[1],r.h)).join(",")+")":"")}); d.append(el("img",{alt:"",src:src(pg),style:"width:"+(AN_PW/r.w*100)+"%;left:-"+(r.x/r.w*100)+"%;top:-"+(r.y/r.h*100)+"%"})); bx.append(d); AN[id]=[d]; });
@@ -638,7 +642,7 @@ function bookPane(prog,sid){
     el("div",{class:"ov",style:"display:none;position:absolute;inset:0;background:rgba(34,197,94,.28);pointer-events:none"}),
     el("span",{class:"dn",style:"left:8px;top:8px;right:auto;bottom:auto;font-size:14px;font-weight:700;padding:3px 10px;pointer-events:none"},"○ শেষ করিনি"),
     el("span",{style:"pointer-events:none"},i>OFF?"★ "+bnD(i-OFF):"মলাট/সূচি")));
-  if(prog==="Class 1") attachAnim(boxes,src,LIM);
+  if(AN_ALL[prog]) attachAnim(boxes,src,LIM,prog);
   const list=el("div",{style:"width:100%"},boxes), wrap=el("div",{style:"overflow-x:auto;-webkit-overflow-scrolling:touch"},list);
   const ins=[], mb=[]; let zoom=false, lock=0;
   const lockCard=LIM<N?el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:34px"},"🔒"),el("b",{},"পরের পাতাগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},dayNote(prog,LIM))):null;
