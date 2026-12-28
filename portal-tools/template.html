@@ -610,17 +610,17 @@ function logPlay(key,badge,sid,prog){
   fetch(SHEET_URL+"?play=1&k="+q(key)+"&id="+q(sid)+"&pr="+q(prog)).catch(()=>{});
 }
 /* 🧩 Grammar Quiz — পাতার ওপরের ছোট বাটন থেকে খোলে */
-const GQ_DATA={"Class 3":{7:{title:"Grammar Quiz · Hello",pos:"right:5%;top:19.3%",qs:[
- {q:"What's your name?",b:"What is the full form of What's?",o:["What is","What was","What has"],a:0,w:"What's = What is. The letter i of 'is' is dropped and ( ' ) takes its place."},
- {q:"What is your name?",b:"Which is the correct short form?",o:["What's your name?","Whats your name?","What'is your name?"],a:0,w:"Drop the i of 'is' and put ( ' ): What + 's = What's. 'Whats' without ( ' ) is wrong."},
- {q:"( ' )",b:"This sign is called an apostrophe. What does it show?",o:["Some letters are missing","A new word is added","A question is asked"],a:0,w:"Right! When the i of 'is' or the a of 'am' is dropped, ( ' ) takes its place."},
- {q:"My name's Sanjoy.",b:"What does name's mean here?",o:["name is","names","name am"],a:0,w:"name's = name is. My name's Sanjoy = My name is Sanjoy."},
- {q:"My name is Sanjoy.",b:"Which is the correct short form?",o:["My name's Sanjoy.","My names Sanjoy.","My name' is Sanjoy."],a:0,w:"name is → name's. Do not forget ( ' ): names and name's are not the same."},
- {q:"I'm good, thanks.",b:"What is the full form of I'm?",o:["I am","I is","I are"],a:0,w:"I'm = I am. The letter a of 'am' is dropped."},
- {q:"I am also good.",b:"Which is the correct short form?",o:["I'm also good.","Im also good.","I'am also good."],a:0,w:"I + am → I'm. Drop a, put ( ' ), keep m."},
- {q:"I am → I'm",b:"Which letter is dropped in I'm?",o:["a","m","I"],a:0,w:"The letter a is dropped from 'am'. ( ' ) takes its place and m stays."},
- {q:"Fatiha: What's your name?\nSanjoy: My ____ Sanjoy.",b:"Choose the correct word for the blank.",o:["name's","names","name'"],a:0,w:"My name's Sanjoy = My name is Sanjoy."},
- {q:"What's your name?",b:"What is the meaning in Bangla?",o:["তোমার নাম কী?","তুমি কেমন আছ?","তুমি কোথায় থাকো?"],a:0,w:"What's your name? = What is your name? = তোমার নাম কী?"}
+const GQ_DATA={"Class 3":{7:{title:"Grammar Quiz · Hello",pos:"right:5%;top:17.2%",qs:[
+ {q:"What's your name?",b:"What is the full form of What's?",o:["What is","What was","What has"],a:0,s:"gq1q_v1",oa:["gq1o0_v1","gq1o1_v1","gq1o2_v1"],w:"What's = What is. The letter i of 'is' is dropped and ( ' ) takes its place."},
+ {q:"What is your name?",b:"Which is the correct short form?",o:["What's your name?","Whats your name?","What'is your name?"],a:0,s:"gq2q_v1",oa:["gq2o0_v1","gq2o1_v1","gq2o2_v1"],w:"Drop the i of 'is' and put ( ' ): What + 's = What's. 'Whats' without ( ' ) is wrong."},
+ {q:"( ' )",b:"This sign is called an apostrophe. What does it show?",o:["Some letters are missing","A new word is added","A question is asked"],a:0,s:"gq3q_v1",oa:["gq3o0_v1","gq3o1_v1","gq3o2_v1"],w:"Right! When the i of 'is' or the a of 'am' is dropped, ( ' ) takes its place."},
+ {q:"My name's Sanjoy.",b:"What does name's mean here?",o:["name is","names","name am"],a:0,s:"gq4q_v1",oa:["gq4o0_v1","gq4o1_v1","gq4o2_v1"],w:"name's = name is. My name's Sanjoy = My name is Sanjoy."},
+ {q:"My name is Sanjoy.",b:"Which is the correct short form?",o:["My name's Sanjoy.","My names Sanjoy.","My name' is Sanjoy."],a:0,s:"gq5q_v1",oa:["gq5o0_v1","gq5o1_v1","gq5o2_v1"],w:"name is → name's. Do not forget ( ' ): names and name's are not the same."},
+ {q:"I'm good, thanks.",b:"What is the full form of I'm?",o:["I am","I is","I are"],a:0,s:"gq6q_v1",oa:["gq6o0_v1","gq6o1_v1","gq6o2_v1"],w:"I'm = I am. The letter a of 'am' is dropped."},
+ {q:"I am also good.",b:"Which is the correct short form?",o:["I'm also good.","Im also good.","I'am also good."],a:0,s:"gq7q_v1",oa:["gq7o0_v1","gq7o1_v1","gq7o2_v1"],w:"I + am → I'm. Drop a, put ( ' ), keep m."},
+ {q:"I am → I'm",b:"Which letter is dropped in I'm?",o:["a","m","I"],a:0,s:"gq8q_v1",oa:["gq8o0_v1","gq8o1_v1","gq8o2_v1"],w:"The letter a is dropped from 'am'. ( ' ) takes its place and m stays."},
+ {q:"Fatiha: What's your name?\nSanjoy: My ____ Sanjoy.",b:"Choose the correct word for the blank.",o:["name's","names","name'"],a:0,s:"gq9q_v1",oa:["gq9o0_v1","gq9o1_v1","gq9o2_v1"],w:"My name's Sanjoy = My name is Sanjoy."},
+ {q:"What's your name?",b:"What is the meaning in Bangla?",o:["তোমার নাম কী?","তুমি কেমন আছ?","তুমি কোথায় থাকো?"],a:0,s:"gq10q_v1",oa:["gq10o0_v1","gq10o1_v1","gq10o2_v1"],w:"What's your name? = What is your name? = তোমার নাম কী?"}
 ]}}};
 function gqOpen(cfg){
   const bn=n=>String(n);
@@ -630,7 +630,12 @@ function gqOpen(cfg){
   const card=E("div","background:#fff;color:#111;border-radius:20px;width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:16px;box-sizing:border-box;box-shadow:0 10px 40px #0008");
   ov.append(card); document.body.append(ov);
   const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
-  const close=()=>ov.remove();
+  const close=()=>{ stopA(); ov.remove(); };
+  const BASE=(typeof SITE!=="undefined"?SITE:"")+"audio/";
+  let gA=null, gB=null;
+  function stopA(){ if(gA){ try{ gA.pause(); }catch(_){} gA=null; } if(gB){ gB.classList.remove("on"); gB.style.background="#ede9fe"; gB=null; } }
+  function snd(name){ const b=E("button","flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#ede9fe;font-size:20px;cursor:pointer;margin-left:8px","🔊"); b.setAttribute("aria-label","Listen");
+    b.onclick=e=>{ e.stopPropagation(); if(gB===b){ stopA(); return; } stopA(); const a=new Audio(BASE+name+".mp3"); gA=a; gB=b; b.style.background="#c4b5fd"; a.onended=()=>{ if(gA===a) stopA(); }; a.onerror=()=>{ if(gA===a) stopA(); }; const p=a.play(); if(p&&p.catch) p.catch(()=>{ if(gA===a) stopA(); }); }; return b; }
   let qi=0, score=0, order=[];
   function start(){ qi=0; score=0; order=cfg.qs.map((_,i)=>i); show(); }
   function head(){ const r=E("div","display:flex;justify-content:space-between;align-items:center;margin-bottom:8px");
@@ -641,16 +646,16 @@ function gqOpen(cfg){
     const Q=cfg.qs[order[qi]];
     const bar=E("div","height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:4px 0 6px"); bar.append(E("div","height:100%;background:#16a34a;width:"+(100*qi/order.length)+"%"));
     card.append(bar,E("div","font-size:13px;color:#666;margin-bottom:8px","Question "+bn(qi+1)+" / "+bn(order.length)+" · Correct: "+bn(score)));
-    card.append(E("div","background:#fff7e0;border:2px dashed #f59e0b;border-radius:14px;padding:12px;font-size:22px;font-weight:700;text-align:center;white-space:pre-line;margin-bottom:8px",Q.q));
+    { const row=E("div","display:flex;align-items:center;margin-bottom:8px"); const qb=E("div","flex:1;background:#fff7e0;border:2px dashed #f59e0b;border-radius:14px;padding:12px;font-size:22px;font-weight:700;text-align:center;white-space:pre-line",Q.q); row.append(qb); if(Q.s) row.append(snd(Q.s)); card.append(row); }
     card.append(E("div","font-size:16px;font-weight:600;margin:6px 0 10px",Q.b));
-    const idx=shuf(Q.o.map((_,i)=>i)), btns=[]; let locked=false;
+    stopA(); const idx=shuf(Q.o.map((_,i)=>i)), btns=[]; let locked=false;
     const fb=E("div","margin-top:10px"); 
     idx.forEach(k=>{ const bt=E("button","display:block;width:100%;text-align:left;min-height:50px;font-size:18px;font-weight:600;padding:10px 14px;margin:8px 0;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer",Q.o[k]); btns.push([bt,k]);
       bt.onclick=()=>{ if(locked) return; locked=true; const ok=k===Q.a; if(ok) score++;
         btns.forEach(([b2,k2])=>{ b2.disabled=true; if(k2===Q.a){ b2.style.background="#dcfce7"; b2.style.borderColor="#16a34a"; } else if(b2===bt&&!ok){ b2.style.background="#fee2e2"; b2.style.borderColor="#dc2626"; } });
         fb.append(E("div","font-size:20px;font-weight:800;color:"+(ok?"#16a34a":"#dc2626"),ok?"✅ Correct! Well done!":"❌ Not quite. The answer is: "+Q.o[Q.a]),E("div","font-size:15px;background:#f1f5f9;border-radius:12px;padding:10px;margin:8px 0;line-height:1.5",Q.w));
         const nx=E("button","width:100%;min-height:50px;font-size:17px;font-weight:700;border:0;border-radius:14px;background:#f2b705;color:#241a00;cursor:pointer",qi+1>=order.length?"🏁 See your score":"Next ›"); nx.onclick=()=>{ qi++; show(); }; fb.append(nx); setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:"smooth"}),50); };
-      card.append(bt); });
+      { const row=E("div","display:flex;align-items:center"); bt.style.flex="1"; bt.style.margin="8px 0"; row.append(bt); if(Q.oa) row.append(snd(Q.oa[k])); card.append(row); } });
     card.append(fb);
   }
   function end(){
