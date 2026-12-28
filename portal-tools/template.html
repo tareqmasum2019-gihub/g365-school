@@ -610,20 +610,20 @@ function logPlay(key,badge,sid,prog){
   fetch(SHEET_URL+"?play=1&k="+q(key)+"&id="+q(sid)+"&pr="+q(prog)).catch(()=>{});
 }
 /* 🧩 Grammar Quiz — পাতার ওপরের ছোট বাটন থেকে খোলে */
-const GQ_DATA={"Class 3":{7:{title:"Grammar Quiz · Hello",qs:[
- {q:"What's your name?",b:"What's এর পূর্ণরূপ (full form) কোনটা?",o:["What is","What was","What has"],a:0,w:"What's = What is। is থেকে i অক্ষরটা বাদ গেছে, তার জায়গায় ( ' ) বসেছে।"},
- {q:"What is your name?",b:"সংক্ষেপে (short করে) লিখলে কোনটা ঠিক?",o:["What's your name?","Whats your name?","What'is your name?"],a:0,w:"is-এর i বাদ দিয়ে ( ' ) বসাতে হয়: What + 's = What's। ( ' ) ছাড়া Whats ভুল।"},
- {q:"( ' )",b:"এই চিহ্নের নাম অ্যাপোস্ট্রফি (apostrophe)। এটা কী বোঝায়?",o:["কিছু অক্ষর বাদ গেছে","নতুন শব্দ যোগ হয়েছে","প্রশ্ন করা হচ্ছে"],a:0,w:"ঠিক! is-এর i, am-এর a বাদ গেলে সেই জায়গায় ( ' ) বসে।"},
- {q:"My name's Sanjoy.",b:"এখানে name's মানে কী?",o:["name is","names","name am"],a:0,w:"name's = name is। তাই My name's Sanjoy = My name is Sanjoy (আমার নাম সঞ্জয়)।"},
- {q:"My name is Sanjoy.",b:"সংক্ষেপে লিখলে কোনটা ঠিক?",o:["My name's Sanjoy.","My names Sanjoy.","My name' is Sanjoy."],a:0,w:"name is → name's। ( ' ) দিতে ভুলো না: names আর name's এক নয়।"},
- {q:"I'm good, thanks.",b:"I'm এর পূর্ণরূপ কোনটা?",o:["I am","I is","I are"],a:0,w:"I'm = I am। am-এর a বাদ গেছে, সেখানে ( ' ) বসেছে।"},
- {q:"I am also good.",b:"সংক্ষেপে লিখলে কোনটা ঠিক?",o:["I'm also good.","Im also good.","I'am also good."],a:0,w:"I + am → I'm। a বাদ, ( ' ) বসে, তারপর m।"},
- {q:"I am → I'm",b:"I'm লিখতে am থেকে কোন অক্ষরটা বাদ যায়?",o:["a","m","I"],a:0,w:"a বাদ যায়, তাই ( ' ) বসে a-এর জায়গায়। m থাকে।"},
- {q:"Fatiha: What's your name?\nSanjoy: My ____ Sanjoy.",b:"ফাঁকা জায়গায় কোনটা বসবে?",o:["name's","names","name'"],a:0,w:"My name's Sanjoy = My name is Sanjoy।"},
- {q:"What's your name?",b:"বাংলায় মানে কী?",o:["তোমার নাম কী?","তুমি কেমন আছ?","তুমি কোথায় থাকো?"],a:0,w:"What's your name? = What is your name? = তোমার নাম কী?"}
+const GQ_DATA={"Class 3":{7:{title:"Grammar Quiz · Hello",pos:"right:5%;top:19.3%",qs:[
+ {q:"What's your name?",b:"What is the full form of What's?",o:["What is","What was","What has"],a:0,w:"What's = What is. The letter i of 'is' is dropped and ( ' ) takes its place."},
+ {q:"What is your name?",b:"Which is the correct short form?",o:["What's your name?","Whats your name?","What'is your name?"],a:0,w:"Drop the i of 'is' and put ( ' ): What + 's = What's. 'Whats' without ( ' ) is wrong."},
+ {q:"( ' )",b:"This sign is called an apostrophe. What does it show?",o:["Some letters are missing","A new word is added","A question is asked"],a:0,w:"Right! When the i of 'is' or the a of 'am' is dropped, ( ' ) takes its place."},
+ {q:"My name's Sanjoy.",b:"What does name's mean here?",o:["name is","names","name am"],a:0,w:"name's = name is. My name's Sanjoy = My name is Sanjoy."},
+ {q:"My name is Sanjoy.",b:"Which is the correct short form?",o:["My name's Sanjoy.","My names Sanjoy.","My name' is Sanjoy."],a:0,w:"name is → name's. Do not forget ( ' ): names and name's are not the same."},
+ {q:"I'm good, thanks.",b:"What is the full form of I'm?",o:["I am","I is","I are"],a:0,w:"I'm = I am. The letter a of 'am' is dropped."},
+ {q:"I am also good.",b:"Which is the correct short form?",o:["I'm also good.","Im also good.","I'am also good."],a:0,w:"I + am → I'm. Drop a, put ( ' ), keep m."},
+ {q:"I am → I'm",b:"Which letter is dropped in I'm?",o:["a","m","I"],a:0,w:"The letter a is dropped from 'am'. ( ' ) takes its place and m stays."},
+ {q:"Fatiha: What's your name?\nSanjoy: My ____ Sanjoy.",b:"Choose the correct word for the blank.",o:["name's","names","name'"],a:0,w:"My name's Sanjoy = My name is Sanjoy."},
+ {q:"What's your name?",b:"What is the meaning in Bangla?",o:["তোমার নাম কী?","তুমি কেমন আছ?","তুমি কোথায় থাকো?"],a:0,w:"What's your name? = What is your name? = তোমার নাম কী?"}
 ]}}};
 function gqOpen(cfg){
-  const bn=n=>String(n).replace(/\d/g,d=>"০১২৩৪৫৬৭৮৯"[d]);
+  const bn=n=>String(n);
   const E=(t,s,x)=>{ const e=document.createElement(t); if(s) e.style.cssText=s; if(x!=null) e.textContent=x; return e; };
   const old=document.getElementById("gqOv"); if(old) old.remove();
   const ov=E("div","position:fixed;inset:0;z-index:300;background:#0b1330ee;display:flex;align-items:center;justify-content:center;padding:12px;font-family:inherit"); ov.id="gqOv";
@@ -640,7 +640,7 @@ function gqOpen(cfg){
     if(qi>=order.length) return end();
     const Q=cfg.qs[order[qi]];
     const bar=E("div","height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:4px 0 6px"); bar.append(E("div","height:100%;background:#16a34a;width:"+(100*qi/order.length)+"%"));
-    card.append(bar,E("div","font-size:13px;color:#666;margin-bottom:8px","প্রশ্ন "+bn(qi+1)+" / "+bn(order.length)+" · ঠিক: "+bn(score)));
+    card.append(bar,E("div","font-size:13px;color:#666;margin-bottom:8px","Question "+bn(qi+1)+" / "+bn(order.length)+" · Correct: "+bn(score)));
     card.append(E("div","background:#fff7e0;border:2px dashed #f59e0b;border-radius:14px;padding:12px;font-size:22px;font-weight:700;text-align:center;white-space:pre-line;margin-bottom:8px",Q.q));
     card.append(E("div","font-size:16px;font-weight:600;margin:6px 0 10px",Q.b));
     const idx=shuf(Q.o.map((_,i)=>i)), btns=[]; let locked=false;
@@ -648,18 +648,18 @@ function gqOpen(cfg){
     idx.forEach(k=>{ const bt=E("button","display:block;width:100%;text-align:left;min-height:50px;font-size:18px;font-weight:600;padding:10px 14px;margin:8px 0;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer",Q.o[k]); btns.push([bt,k]);
       bt.onclick=()=>{ if(locked) return; locked=true; const ok=k===Q.a; if(ok) score++;
         btns.forEach(([b2,k2])=>{ b2.disabled=true; if(k2===Q.a){ b2.style.background="#dcfce7"; b2.style.borderColor="#16a34a"; } else if(b2===bt&&!ok){ b2.style.background="#fee2e2"; b2.style.borderColor="#dc2626"; } });
-        fb.append(E("div","font-size:20px;font-weight:800;color:"+(ok?"#16a34a":"#dc2626"),ok?"✅ ঠিক! সাবাশ!":"❌ আবার ভাবো, উত্তর হবে: "+Q.o[Q.a]),E("div","font-size:15px;background:#f1f5f9;border-radius:12px;padding:10px;margin:8px 0;line-height:1.5",Q.w));
-        const nx=E("button","width:100%;min-height:50px;font-size:17px;font-weight:700;border:0;border-radius:14px;background:#f2b705;color:#241a00;cursor:pointer",qi+1>=order.length?"🏁 ফল দেখো":"পরের প্রশ্ন ›"); nx.onclick=()=>{ qi++; show(); }; fb.append(nx); setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:"smooth"}),50); };
+        fb.append(E("div","font-size:20px;font-weight:800;color:"+(ok?"#16a34a":"#dc2626"),ok?"✅ Correct! Well done!":"❌ Not quite. The answer is: "+Q.o[Q.a]),E("div","font-size:15px;background:#f1f5f9;border-radius:12px;padding:10px;margin:8px 0;line-height:1.5",Q.w));
+        const nx=E("button","width:100%;min-height:50px;font-size:17px;font-weight:700;border:0;border-radius:14px;background:#f2b705;color:#241a00;cursor:pointer",qi+1>=order.length?"🏁 See your score":"Next ›"); nx.onclick=()=>{ qi++; show(); }; fb.append(nx); setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:"smooth"}),50); };
       card.append(bt); });
     card.append(fb);
   }
   function end(){
     card.replaceChildren(head()); const n=order.length, p=score/n;
     const em=p===1?"🏆":p>=.8?"🌟":p>=.5?"👍":"💪";
-    card.append(E("div","font-size:64px;text-align:center;margin-top:8px",em),E("div","font-size:26px;font-weight:800;text-align:center;margin:6px 0",bn(score)+" / "+bn(n)+" ঠিক"),
-      E("div","font-size:17px;text-align:center;margin-bottom:12px",p===1?"দারুণ! তুমি সব ঠিক করেছ! What's, name's আর I'm এখন তোমার জানা।":p>=.8?"খুব ভালো! আর একটু অনুশীলন করলেই সব ঠিক হবে।":p>=.5?"ভালো চেষ্টা! আবার খেললে আরও ভালো হবে।":"কোনো সমস্যা নেই! আবার খেলো, শিখে যাবে।"));
-    const a=E("button","width:100%;min-height:50px;font-size:17px;font-weight:700;border:0;border-radius:14px;background:#f2b705;color:#241a00;cursor:pointer;margin-top:6px","🔁 আবার খেলো"); a.onclick=()=>{ order=shuf(cfg.qs.map((_,i)=>i)); qi=0; score=0; show(); };
-    const c=E("button","width:100%;min-height:50px;font-size:17px;font-weight:600;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer;margin-top:8px","বন্ধ করো"); c.onclick=close;
+    card.append(E("div","font-size:64px;text-align:center;margin-top:8px",em),E("div","font-size:26px;font-weight:800;text-align:center;margin:6px 0",bn(score)+" / "+bn(n)),
+      E("div","font-size:17px;text-align:center;margin-bottom:12px",p===1?"Perfect! You know What's, name's and I'm now.":p>=.8?"Very good! A little more practice and you will get all right.":p>=.5?"Good try! Play again to do even better.":"No problem! Play again and you will learn it."));
+    const a=E("button","width:100%;min-height:50px;font-size:17px;font-weight:700;border:0;border-radius:14px;background:#f2b705;color:#241a00;cursor:pointer;margin-top:6px","🔁 Play again"); a.onclick=()=>{ order=shuf(cfg.qs.map((_,i)=>i)); qi=0; score=0; show(); };
+    const c=E("button","width:100%;min-height:50px;font-size:17px;font-weight:600;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer;margin-top:8px","Close"); c.onclick=close;
     card.append(a,c);
   }
   start();
@@ -668,7 +668,7 @@ function gqAttach(boxes,cls,lim){
   const D=GQ_DATA[cls]; if(!D) return;
   Object.keys(D).forEach(pg=>{ pg=Number(pg); const bx=boxes[pg-1]; if(!bx||(lim&&pg>lim)||bx.querySelector(".gqBtn")) return;
     const b=document.createElement("button"); b.type="button"; b.className="gqBtn"; b.textContent="🧩 Grammar Quiz";
-    b.style.cssText="position:absolute;right:8px;top:8px;z-index:5;border:0;border-radius:99px;background:#7c3aed;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;box-shadow:0 2px 8px #0005;cursor:pointer";
+    b.style.cssText="position:absolute;"+(D[pg].pos||"right:8px;top:8px")+";z-index:5;border:0;border-radius:99px;background:#7c3aed;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;box-shadow:0 2px 8px #0005;cursor:pointer";
     b.addEventListener("click",e=>{ e.stopPropagation(); gqOpen(D[pg]); }); bx.append(b); });
 }
 
