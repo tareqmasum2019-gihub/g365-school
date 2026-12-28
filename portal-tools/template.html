@@ -256,7 +256,7 @@ input:focus,textarea:focus{outline:none;border-color:#7048e8;box-shadow:0 0 0 3p
     <h1>🎓 My Classroom</h1>
     <p class="lead">এটি শিক্ষার্থীর নিজের ক্লাসরুম। শিক্ষার্থীর বর্তমান অবস্থা, সর্বশেষ রেজাল্ট এবং আগের সব রেজাল্ট এখানে দেখতে পাবে।</p>
     <div class="card" style="margin-top:0">
-      <label>শিক্ষার্থীর ID *</label>
+      <label>শিক্ষার্থীর ID <span style="font-weight:400;color:#64748b">(একাধিক সন্তান থাকলে খালি রাখলেও হবে)</span></label>
       <div class="idrow" id="idRow"><span class="idg">G365</span><select id="pCls"><option value="">ক্লাস বাছাই করো</option></select><select id="pNo" disabled><option value="">নম্বর</option></select></div>
       <input id="pId" type="text" hidden placeholder="যেমন: G365-C1-001" autocapitalize="characters" autocomplete="off">
       <a href="#" id="pIdT" class="note" style="display:inline-block;margin:6px 0 0">✍️ ID নিজে টাইপ করতে চাও?</a>
@@ -264,6 +264,7 @@ input:focus,textarea:focus{outline:none;border-color:#7048e8;box-shadow:0 0 0 3p
       <input id="pPh" type="text" inputmode="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="off">
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="pRem" type="checkbox" checked style="width:22px;min-height:22px"> এই ফোনে মনে রাখো</label>
       <div class="err" id="pErr" hidden></div>
+      <div id="kidPick" hidden style="margin-top:10px"></div>
       <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখো</button>
       <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখো (নমুনা শিক্ষার্থী)</button>
     </div>
@@ -433,15 +434,26 @@ async function freshCheck(){
 freshCheck();
 const b64=u8=>btoa(String.fromCharCode(...u8)), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function sha16(str){ const h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str))); return Array.from(h.slice(0,8)).map(x=>x.toString(16).padStart(2,"0")).join(""); }
-async function openRecord(id,phone){
-  if(!GD||!GD.rec) return null;
-  const rec=GD.rec[await sha16("g365|"+id)]; if(!rec) return null;
+async function decRec(rec,idstr,phone){
   try{
-    const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(id+"|"+phone),"PBKDF2",false,["deriveKey"]);
+    const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(idstr+"|"+phone),"PBKDF2",false,["deriveKey"]);
     const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:unb64(rec.s),iterations:GD.it,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
     const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(rec.i)},key,unb64(rec.c));
     return JSON.parse(new TextDecoder().decode(pt));
   }catch(_){ return null; }
+}
+async function openRecord(id,phone){
+  if(!GD||!GD.rec) return null;
+  const rec=GD.rec[await sha16("g365|"+id)]; if(!rec) return null;
+  return decRec(rec,id,phone);
+}
+/* একই নম্বরে একাধিক সন্তান: ওই নম্বরের সব ছাত্রছাত্রীর রেকর্ড */
+let G365KIDS=[];
+async function kidsOf(ph){
+  const rec=GD&&GD.ph&&GD.ph[await sha16("g365ph|"+ph)]; if(!rec) return [];
+  const o=await decRec(rec,"PH",ph); if(!o||!o.ids) return [];
+  const out=[]; for(const id of o.ids){ const r=await openRecord(id,ph); if(r) out.push(r); }
+  return out.sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
 }
 function el(tag,attrs,...kids){ const e=document.createElement(tag); for(const k in (attrs||{})){ if(k==="class") e.className=attrs[k]; else if(k.startsWith("on")) e.addEventListener(k.slice(2),attrs[k]); else e.setAttribute(k,attrs[k]); } kids.flat().forEach(c=>{ if(c==null||c===false) return; e.append(c.nodeType?c:document.createTextNode(String(c))); }); return e; }
 const pct=e=>{ const t=(e.c||0)+(e.i||0); return (e.c!=null&&t>0)?Math.round(100*e.c/t):null; };
@@ -717,7 +729,9 @@ function renderPortal(r){
   const v=$("pView"); v.replaceChildren();
   const taken=(r.ex||[]).filter(e=>!e.a);
   const last=taken[taken.length-1], prev=taken[taken.length-2];
-  v.append(el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:""))));
+  { const hero=el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:"")));
+    if(G365KIDS.length>1){ hero.append(el("button",{type:"button",class:"btn ghost",style:"margin-top:10px;padding:6px 14px;min-height:36px;font-size:14px",onclick:()=>showKidPicker(G365KIDS,window.G365PH,true)},"🔄 অন্য সন্তান ("+bnD(G365KIDS.length)+" জন)")); }
+    v.append(hero); }
   const oex=el("button",{class:"oex",type:"button"},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1"},el("b",{},"Online Exam"),el("small",{},"পরীক্ষার তথ্য দেখা হচ্ছে…")),el("div",{style:"font-size:22px"},"›"));
   const lv=el("div",{id:"liveBox"});
   v.append(oex,lv);
@@ -758,18 +772,36 @@ function renderPortal(r){
   sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
+async function enterKid(r,ph,remember){
+  const e=$("pErr"); window.G365PH=ph; await loadCtl(r.id);
+  if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ "+r.n+" এর ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু হবে।"; e.hidden=false; return false; }
+  if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id:r.id,ph})); }catch(_){} }
+  const kp=$("kidPick"); if(kp) kp.hidden=true;
+  renderPortal(r); return true;
+}
+function showKidPicker(kids,ph,remember){
+  const box=$("kidPick"); box.replaceChildren(); box.hidden=false;
+  box.append(el("b",{style:"display:block;margin:4px 0 8px"},"👨‍👩‍👧 কার জন্য দেখবেন? বাছাই করুন"));
+  kids.forEach(k=>box.append(el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px;text-align:left",onclick:async()=>{ $("pGo").disabled=true; const ok=await enterKid(k,ph,remember); $("pGo").disabled=false; if(!ok) box.hidden=false; }},"🎒 "+k.n+" · "+k.p+" · "+k.id)));
+  $("pLogin").hidden=false; const v=$("pView"); v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); }
+  $("pPh").value=ph; box.scrollIntoView({behavior:"smooth",block:"center"});
+}
 async function portalLogin(id,ph,remember){
   const e=$("pErr"); e.hidden=true;
   id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
-  if(!id){ e.textContent="আগে ক্লাস ও ID-র নম্বর বাছাই করো।"; e.hidden=false; return false; }
-  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
+  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent=id?"সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।":"১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
   $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
-  let r=await openRecord(id,ph); if(!r && await freshCheck()) return false; if(r){ window.G365PH=ph; await loadCtl(id); }
-  $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখো";
-  if(!r){ e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। সমস্যা হলে শিক্ষককে জানাও।"; e.hidden=false; return false; }
-  if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ আপনার ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু করে দেওয়া হবে।"; e.hidden=false; const sn=document.getElementById("snav"); if(sn) sn.remove(); document.body.classList.remove("hasnav"); $("pView").hidden=true; $("pLogin").hidden=false; return false; }
-  if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id,ph})); }catch(_){} }
-  renderPortal(r); return true;
+  const done=()=>{ $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখো"; };
+  if(!id){ /* শুধু নম্বর দিয়ে: সব সন্তান */
+    let kids=await kidsOf(ph); if(!kids.length && await freshCheck()) return false; done();
+    if(!kids.length){ e.textContent="এই নম্বরে কোনো ভর্তি পাওয়া যায়নি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও, অথবা ক্লাস ও ID বাছাই করো। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
+    G365KIDS=kids; if(kids.length===1) return enterKid(kids[0],ph,remember);
+    showKidPicker(kids,ph,remember); return true;
+  }
+  let r=await openRecord(id,ph); if(!r && await freshCheck()) return false;
+  if(!r){ done(); e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
+  G365KIDS=await kidsOf(ph); if(!G365KIDS.some(k=>k.id===r.id)) G365KIDS.push(r); done();
+  return enterKid(r,ph,remember);
 }
 /* ID: ক্লাস ও নম্বর বাছাই — হাইফেন টাইপ করতে হবে না */
 (function(){ const cnt=(GD&&GD.cnt)||{}, nm=(GD&&GD.nm)||{}, cs=$("pCls"), ns=$("pNo");
