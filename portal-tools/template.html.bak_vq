@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>G365 School Admission</title>
+<link rel="icon" href="data:image/webp;base64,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">
+<meta name="claude:search" content="An online admission form for an English coaching program for Bangladeshi students (Class 1 to 12, honours, job exams, spoken English). A parent fills in the student's details, gets a ready message to send on WhatsApp, payment steps and the WhatsApp group link. Nothing is stored on the page. Bengali, mobile-first.">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f4ee;--card:#fff;--ink:#1b1f2a;--muted:#5d6577;--line:#e3e0d6;--gold:#f2b705;--head:#16254f;--ok:#15803d;--bad:#b91c1c}
+@media (prefers-color-scheme:dark){:root{--bg:#10131c;--card:#1a1f2d;--ink:#eef0f6;--muted:#a3abbd;--line:#2c3346;--head:#0b1330}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Hind Siliguri",system-ui,sans-serif;font-size:17px;line-height:1.5}
+button,input,select,textarea{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---- প্রিমিয়াম ক্লাস-পিকার ---- */
+.pickbtn{width:100%;display:flex;align-items:center;gap:10px;text-align:left;min-height:56px;padding:8px 14px;border-radius:14px;border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f2b705,#e8590c 45%,#7048e8) border-box;color:var(--ink);box-shadow:0 6px 16px #16254f26;cursor:pointer}
+.pickbtn.bad{background:var(--card);border-color:var(--bad)}
+.pickbtn .pv{flex:1;font-weight:700}.pickbtn .pv small{display:block;font-weight:500;color:var(--muted);font-size:12px}.pickbtn .pa{font-size:18px;color:#7048e8}
+#pkOv{position:fixed;inset:0;z-index:99;background:#0a1230b8;backdrop-filter:blur(3px);display:flex;align-items:flex-end;justify-content:center}
+#pkSh{width:100%;max-width:520px;max-height:86vh;background:var(--bg);border-radius:22px 22px 0 0;box-shadow:0 -12px 40px #0008;display:flex;flex-direction:column;overflow:hidden;animation:pkUp .22s ease-out}
+@keyframes pkUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+#pkHd{display:flex;align-items:center;gap:10px;padding:16px 16px 14px;background:linear-gradient(135deg,#16254f,#2b3f8f 60%,#7048e8);color:#fff}
+#pkHd b{flex:1;font-size:18px}#pkHd i{font-style:normal;color:#ffd24d}
+#pkX{border:0;background:#ffffff26;color:#fff;width:38px;height:38px;border-radius:50%;font-size:18px;cursor:pointer}
+#pkLs{overflow:auto;padding:12px 12px 20px;-webkit-overflow-scrolling:touch}
+.pkG{margin:10px 4px 8px;font-size:13px;font-weight:700;letter-spacing:.2px;display:flex;align-items:center;gap:8px}
+.pkG span{padding:3px 12px;border-radius:99px;color:#fff}
+.pkG .on{background:linear-gradient(135deg,#16a34a,#0d9488)}.pkG .soon{background:linear-gradient(135deg,#8b93a7,#5d6577)}
+.pkR{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:0 0 10px;padding:10px 12px;border-radius:16px;border:2px solid transparent;background:var(--card);color:var(--ink);box-shadow:0 5px 14px #16254f1f,inset 0 1px 0 #fff8;cursor:pointer;transition:transform .08s}
+.pkR:active:not(:disabled){transform:scale(.985)}
+.pkR .bd{flex:none;width:48px;height:48px;border-radius:14px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px;text-shadow:0 2px 4px #0005;box-shadow:0 6px 12px var(--sh,#0004),inset 0 2px 0 #fff5}
+.pkR .nm{flex:1;min-width:0;font-weight:700;font-size:17px;line-height:1.25}
+.pkR .ch{flex:none;max-width:112px;text-align:center;font-size:11.5px;font-weight:700;line-height:1.25;padding:5px 9px;border-radius:12px;color:#7a4a00;background:linear-gradient(135deg,#fff3c4,#ffd966);box-shadow:0 2px 6px #f2b70555}
+.pkR.sel{border-color:#f2b705;background:linear-gradient(135deg,var(--card),#fff7da)}
+.pkR.sel .nm::after{content:" ✓";color:#16a34a}
+.pkR:disabled{cursor:not-allowed;box-shadow:none;background:var(--bg);border:2px dashed var(--line)}
+.pkR:disabled .bd{background:linear-gradient(135deg,#b8bfcd,#8b93a7)!important;box-shadow:none;text-shadow:none}
+.pkR:disabled .nm{color:var(--muted)}
+.pkR:disabled .ch{color:#475569;background:linear-gradient(135deg,#e2e8f0,#cbd5e1);box-shadow:none}
+</style>
+</head>
+<body>
+<style>
+header{background:var(--head);color:#fff;padding:16px;text-align:center}
+header .logo{font-weight:700;font-size:24px}
+header .logo b{color:var(--gold)}
+header .sub{font-size:15px;opacity:.9}
+main{max-width:620px;margin:0 auto;padding:16px 14px 60px}
+h1{font-size:22px;margin:4px 0 6px}
+.lead{color:var(--muted);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.cd{background:linear-gradient(135deg,var(--head),#26397a);color:#fff;border-radius:16px;padding:12px 10px;margin:10px 0;text-align:center}.cdh{font-weight:700;font-size:16px}.cdg{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:8px 0 6px}.cdg div{background:#ffffff1f;border-radius:12px;padding:8px 2px}.cdg b{display:block;font-size:26px;line-height:1.1;color:var(--gold)}.cdg span{font-size:13px;opacity:.9}.cdf{font-size:13px;opacity:.85}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0}
+.info div{background:var(--bg);border-radius:10px;padding:8px 10px;font-size:15px}
+.info b{display:block;color:var(--head)}
+@media (prefers-color-scheme:dark){.info b{color:var(--gold)}}
+label{display:block;font-weight:600;margin:14px 0 6px}
+label small{font-weight:400;color:var(--muted)}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:50px}
+textarea{min-height:90px}
+input.bad,select.bad,textarea.bad{border-color:var(--bad);border-width:2px}
+.err{color:var(--bad);font-size:14px;margin-top:4px}
+.btn{display:block;text-align:center;text-decoration:none;border:0;border-radius:14px;padding:14px 18px;font-weight:700;min-height:52px;background:var(--head);color:#fff;width:100%;margin-top:12px;cursor:pointer}
+.btn.gold{background:var(--gold);color:#241a00}
+.btn.green{background:#15803d;color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.step{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.step:last-child{border-bottom:0}
+.step .n{flex:none;width:30px;height:30px;border-radius:50%;background:var(--gold);color:#241a00;font-weight:700;display:grid;place-items:center}
+.step .t b{display:block}
+.num{font-weight:700;font-size:20px;letter-spacing:.5px}
+.note{font-size:14px;color:var(--muted)}
+
+.apkbar{max-width:620px;margin:10px auto 0;padding:0 14px}.apkbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;background:#e8f3ec;color:#0e5a2d;border:1.5px solid #1f7d47;font-weight:700;text-decoration:none;font-size:.92rem}.apkbar small{display:block;text-align:center;color:#5b6b60;font-size:.72rem;margin-top:4px}
+.tabs2{display:flex;gap:8px;max-width:620px;margin:0 auto;padding:12px 14px 0}
+.tab2{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:48px;font-weight:700;font-size:15px;cursor:pointer}
+.tab2.on{background:var(--head);color:#fff;border-color:var(--gold);box-shadow:0 3px 0 var(--gold)}
+.hero{background:linear-gradient(135deg,var(--head),#26397a);color:#fff;border-radius:18px;padding:16px;margin:12px 0}
+.hero .nm{font-size:22px;font-weight:700}.hero .sm{opacity:.85;font-size:14px}
+.rank{display:flex;align-items:center;gap:14px}
+.rank .big{font-size:54px;font-weight:800;line-height:1;color:var(--gold)}
+.rank .of{opacity:.85;font-size:14px}
+.badge{display:inline-block;border-radius:99px;padding:2px 12px;font-size:14px;font-weight:700}
+.badge.up{background:#dcfce7;color:#166534}.badge.down{background:#fee2e2;color:#991b1b}.badge.same{background:#e5e7eb;color:#374151}
+.upd{border-left:4px solid var(--gold);padding:6px 10px;margin:8px 0;background:var(--bg);border-radius:0 10px 10px 0}
+.upd .d{font-size:13px;color:var(--muted)}
+table.rt{width:100%;border-collapse:collapse;font-size:15px}
+table.rt th,table.rt td{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+table.rt th{color:var(--muted);font-weight:600;font-size:13px}
+.pill2{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:700;font-size:14px}
+.pill2.ok{background:#dcfce7;color:#166534}.pill2.no{background:#fee2e2;color:#991b1b}
+[hidden]{display:none!important}
+/* ---- শিক্ষার্থীর নিচের নেভিগেশন ---- */
+.cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;margin:10px 0}
+.cgrid button{height:88px;border:0;border-radius:12px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;padding:7px 8px;text-align:left;font-weight:700;font-size:12px;line-height:1.15;cursor:pointer;min-width:0;overflow:hidden;word-break:break-word;font-family:inherit}
+.cgrid button .ic{font-size:20px;display:block;line-height:1.1}
+.cgrid button small{font-size:10px;font-weight:500;opacity:.9}
+.cgrid button.soon{opacity:.6;cursor:default}
+.snav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;gap:4px;background:linear-gradient(135deg,#0d1a40,#16254f 55%,#3b2a8f);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px #0a123077;border-top:2px solid #f2b705}
+.snav button{flex:1;border:0;background:transparent;color:#cfd6ee;font-weight:700;font-size:11px;min-height:56px;border-radius:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;transition:transform .08s}
+.snav button span{font-size:21px;line-height:1.1}
+.snav button:active{transform:scale(.95)}
+.snav button.on{background:linear-gradient(180deg,#ffe07a,#f2b705 60%,#e09a00);color:#2b1d00;box-shadow:0 5px 12px #e0a00077,inset 0 1px 0 #fff9}
+body.hasnav main{padding-bottom:104px}
+.oex{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:0;border-radius:18px;padding:14px 16px;margin:12px 0;color:#fff;background:linear-gradient(135deg,#e8590c,#c2255c 55%,#7048e8);box-shadow:0 10px 22px #c2255c55,inset 0 1px 0 #ffffff40,inset 0 -4px 0 #00000026;cursor:pointer}
+.oex .oi{flex:none;width:48px;height:48px;border-radius:14px;background:#ffffff2e;display:grid;place-items:center;font-size:26px}
+.oex b{display:block;font-size:19px}.oex small{display:block;opacity:.92;font-size:13px}
+.oex.live{background:linear-gradient(135deg,#16a34a,#0d9488 60%,#1971c2);box-shadow:0 10px 22px #16a34a55,inset 0 1px 0 #ffffff40,inset 0 -4px 0 #00000026;animation:oexp 2s ease-in-out infinite}
+@keyframes oexp{50%{transform:scale(1.015)}}
+.emp{text-align:center;padding:26px 14px}.emp .ei{font-size:44px}.emp b{display:block;font-size:19px;margin:6px 0 4px}
+.bkbar{position:sticky;top:0;z-index:5;display:flex;gap:6px;justify-content:center;align-items:center;padding:8px 0;background:var(--bg)}
+.bkbar button{min-width:44px;min-height:44px;border:0;border-radius:12px;font-weight:700;background:linear-gradient(180deg,#2b3f8f,#16254f);color:#fff;box-shadow:0 4px 10px #16254f44}
+.bkbar input{width:64px;min-height:44px;text-align:center;padding:0 4px}
+.pgx{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;aspect-ratio:914/1200}
+.pgx img{display:block;width:100%;height:100%;object-fit:contain}
+.pgx span{position:absolute;right:8px;bottom:6px;background:#0008;color:#fff;font-size:12px;padding:1px 8px;border-radius:99px}.pgx span.dn{color:#fff;border-radius:99px}
+.hsn{position:absolute;right:6px;top:4px;background:#0f172a;color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;pointer-events:none;line-height:1.3}.hsn.pop{animation:hsnPop .45s ease}@keyframes hsnPop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}.rwd{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:9999;width:min(86vw,340px);background:linear-gradient(160deg,#fff7ed,#fde68a);border:3px solid #f59e0b;border-radius:24px;padding:18px 16px 16px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3);animation:rwIn .5s cubic-bezier(.2,1.4,.4,1);overflow:hidden}.rwd.out{opacity:0;transition:opacity .5s}.rwE{font-size:60px;line-height:1.1;animation:rwBounce 1s ease infinite}.rwN{font-size:15px;font-weight:800;color:#b45309;margin-top:2px}.rwT{font-size:21px;font-weight:800;color:#7c2d12;margin-top:6px;line-height:1.25}.rwB{font-size:15px;color:#78350f;margin-top:6px;font-weight:600}.rwC{position:absolute;top:-24px;font-size:22px;animation:rwFall 3.2s linear infinite}@keyframes rwIn{0%{transform:translateX(-50%) scale(.3);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}@keyframes rwBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes rwFall{to{transform:translateY(360px) rotate(240deg)}}.hsn[hidden]{display:none}.hs{position:absolute;border:2px dashed #f59e0b;border-radius:12px;background:rgba(245,158,11,.10);cursor:pointer;padding:0;z-index:2}.hs.on{background:rgba(245,158,11,.38);border-style:solid}.hs.hsa.on{background:transparent;border-style:solid}.anHy,.anHr,.anMv{position:absolute;pointer-events:none;display:none}.anHy.on,.anHr.on,.anMv.on{display:block}.anHr{background:#e11d1d;mix-blend-mode:lighten}.anHy.p{background:#ffd5d5}.anHy{background:#fff2a0;mix-blend-mode:multiply;border-radius:4px}.anMv{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent),linear-gradient(to bottom,transparent,#000 16px,#000 calc(100% - 16px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent),linear-gradient(to bottom,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-composite:intersect}.anMv img{position:absolute;max-width:none;transform-origin:50% 100%}.anMv.on.t img{animation:anT .62s ease-in-out infinite}.anMv.on.k img{animation:anK .42s ease-in-out infinite}@keyframes anT{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-2px) rotate(-.9deg) scale(1.02)}50%{transform:translateY(0) rotate(0) scale(1.008)}75%{transform:translateY(-2px) rotate(.9deg) scale(1.02)}}@keyframes anK{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.008)}}.hs span{position:absolute;right:3px;bottom:3px;background:#f59e0b;color:#fff;border-radius:99px;font-size:14px;line-height:1;padding:4px 6px}
+.fl{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;border-radius:14px;background:var(--card);box-shadow:0 5px 14px #16254f1f;text-decoration:none;color:var(--ink)}
+.fl .fi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#ffe07a,#f2b705)}
+.fl b{display:block}.fl small{color:var(--muted)}
+
+header{flex-wrap:wrap;row-gap:8px}
+header .qt{flex:0 0 100%;overflow:hidden;white-space:nowrap;border-top:1px solid #ffffff2e;padding-top:6px;margin-top:2px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+header .qt span{display:inline-block;padding-left:100%;font-size:13.5px;font-style:italic;color:#fff;animation:qtm 26s linear infinite}
+header .qt b{color:#ffe08a;font-style:normal;font-weight:600}
+@keyframes qtm{from{transform:translateX(0)}to{transform:translateX(-100%)}}
+@media (prefers-reduced-motion:reduce){header .qt{white-space:normal}header .qt span{padding-left:0;animation:none!important;font-size:12.5px}}
+
+/* ---- প্রিমিয়াম হেডার, ট্যাব ও বাটন ---- */
+header{display:flex;align-items:center;gap:12px;text-align:left;padding:12px 14px;background:linear-gradient(135deg,#0d1a40,#16254f 55%,#3b2a8f);box-shadow:0 6px 20px #0a123055;position:relative}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#f2b705,#ffe08a,#f2b705)}
+header .lg{flex:none;width:58px;height:58px;border-radius:50%;background:#fff;padding:2px;box-shadow:0 4px 14px #0007,0 0 0 2px #f2b705}
+header .lg img{display:block;width:100%;height:100%;border-radius:50%}
+header .ht{min-width:0}
+header .logo{line-height:1.15;text-shadow:0 2px 6px #0006}
+header .sub{margin-top:2px;font-size:14px;color:#ffe08a;opacity:1;letter-spacing:.2px}
+.btn{position:relative;border-radius:16px;min-height:54px;letter-spacing:.2px;background:linear-gradient(180deg,#2b3f8f,#16254f);box-shadow:0 8px 18px #16254f55,inset 0 1px 0 #ffffff38,inset 0 -3px 0 #0a1230;transition:transform .08s,box-shadow .08s,filter .15s}
+.btn:active{transform:translateY(2px) scale(.99);box-shadow:0 3px 8px #16254f55,inset 0 1px 0 #ffffff38,inset 0 -1px 0 #0a1230}
+.btn:hover{filter:brightness(1.06)}
+.btn.gold{background:linear-gradient(180deg,#ffe07a,#f2b705 55%,#e09a00);color:#2b1d00;text-shadow:0 1px 0 #fff6;box-shadow:0 8px 18px #e0a00066,inset 0 1px 0 #fff9,inset 0 -3px 0 #b87400}
+.btn.green{background:linear-gradient(180deg,#34d058,#16a34a 55%,#0f7a36);box-shadow:0 8px 18px #16a34a55,inset 0 1px 0 #ffffff55,inset 0 -3px 0 #0b5a28;text-shadow:0 1px 2px #0004}
+.btn.ghost{color:var(--ink);border:2px solid transparent;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,#f2b705,#e8590c 50%,#7048e8) border-box;box-shadow:0 5px 14px #16254f1f}
+.tab2{border:0;min-height:52px;background:var(--card);box-shadow:0 5px 14px #16254f22,inset 0 1px 0 #fff9;transition:transform .08s}
+.tab2:active{transform:scale(.98)}
+.tab2.on{color:#fff;background:linear-gradient(135deg,#16254f,#3b2a8f);box-shadow:0 8px 18px #3b2a8f55,inset 0 1px 0 #ffffff30,0 4px 0 #f2b705}
+.apkbar a{background:linear-gradient(180deg,#eefaf2,#d5efde);box-shadow:0 6px 14px #1f7d4733,inset 0 1px 0 #fff}
+.step .n{background:linear-gradient(145deg,#ffe07a,#e09a00);box-shadow:0 3px 8px #e0a00066,inset 0 1px 0 #fff8}
+.card{box-shadow:0 6px 18px #16254f14}
+.idrow{display:flex;gap:8px;align-items:center}.idrow select{flex:1;min-width:0}.idg{font-weight:700;font-size:18px;padding:0 4px;color:var(--head)}
+input:focus,textarea:focus{outline:none;border-color:#7048e8;box-shadow:0 0 0 3px #7048e833}
+</style>
+
+<header>
+  <div class="lg"><img src="data:image/webp;base64,UklGRqY0AABXRUJQVlA4IJo0AABwggCdASqwALAAPi0ShkKhoQ2ua0AMAWJbADRfct+q/ir2PFG+j/kh+WnyMUz+l/1380/2j/zf5z5CdG3SPk2+V/oH+r/uv+K/8f+O+Zn91/5v9b9zP5k/1/uBfp5/nv7//nP/L/j/nv/pP1y9yH7Q/9b2Bf0T/C/8/+9fvt8vH+D/7P+l9yf92/zH/U/xn+z+QH+q/3v/pfn/8bHsEfuD7Af9P/yn/g9nf/g//T/efBd/Vf9N/8f9n++f0Mf0n/A/9f9vP///5PoA/9HqAf9n1AOxJ/onoc7+/vf5Eeaf458q/Zv7l+zP9//8X+6+LL/A8J3QP++9BP479mPwf9z/bP++/uX8k/6nwt+If9B/d/yJ+QL8Y/lP+A/tP7T/4n91fq7+Z7Zbav8z/0v8P7BHtt9O/yn98/xf/K/wXpd/0nor9ev9h7gP9I/qf+W/vX7nf2n///Xf/A8JLzL/p+4F/PP6//u/8X/gv+5/jvpk/mP+3/kv9N+3vti/Q/79/zf8X/nP22+wn+Wf07/Y/3b/Kf+f/Mf///xfd/6/f2o/83uo/rR/z/z/drfUA4RzKy/4Pn/+z+/rzYEWrBbyImKYKw/5z/mE+52jIp+FDgPVd41BHaSTTEH9V1owZn/N1vjbih9H9Z6rnDJn6TJSl9B9ryoiOPGUKtIPk1esDw+fkQn9nz1YK9/Vj3/p7hzjeijkr1kj0ptZVYkTXaEE1erifx89T4alsDWkQ4GavfePISt2qPMRbKFC2WpFWWBNy7N9p6DfLRDUjgeE3EOKeRqD6XrO50DGMHyfbyO/O+gwviym5xha7Raw74lqfFl/J1ACBFLf14ZOL0HCQTpEYFy0BLwyYff2yaZOgIcTo8xoSi+XtXChbZwetZVcbswKAEgtEir3lxi1c0QpUca6Bi2qlaLh/IeKMjGDDIsY7aFdvntwVt316u/rxwRWhANyBg4fHxte4FFOyIm7FBd2jwoiYPsO1I1z6AxqdemtbdIFMrjftFppq5Ce6NI6lB0f1c16v+ol9ViK37MdmztRpG63EE44XKp01lGzoK3+UhIKWWcY3f36biv/DUB5dm90OsCxygogC56Usu+MdAnVBv0Y/34t4i08lNtFAz6SAuE7qlnERJ0yt7QNli0tpDOcBEoKVVoJGuUHiiEmoW/+f/i+ASrsGMGBHnyT8IphDE7oYyTDyM780AAWKz8xwv/8Y6Ps6x10p9kbNgMnyCmGO47pBCSZr+/SyVx20gRShFFpJXyQYZq7g6o/D8Rd/Xktl9fXy99uyYWBIEv7ZagUGv04Y8XOZkKTApolYdRbnffZiTphZsSVvpB9h2S4CNn/P4zsOOt4ow0upwFhpYTRxcaC23F60y/68SeK8P0nqNCDscn++62pkQD4f2NAAAD+/9kjSnwAAtkKrycyoiFRE641fwLSMk78T+GvCiTLV7I3MFT5/VpfSJMMgpkfFjJxlWZ2CtSjKY4j9gM4/yWamgCnull3TVQ4OxLcO8KSezlI4PWq9tD3uFYvs1BzdsAZ6F1lLGk2TFo6O4UOoeunkrsbLqnYURYAR7CoxgtwkMlisSM5Ey1FJ7yjDPgVfon/yGJQGyW+duwbHZUXtD9s49YMe5Jx3Vol+DXhUCG+f+5YZM3jNt0MFdqoWpCw20+Q3/Ot+T+/dUDFL9Lq977HgNqKhhnwuw++ysVER4bvkeMJCJd6IAdVOQEyVL1+8Av551Q4nIEzgW8zivvNp2fULIG84CeKrFG+D/jY6xfkGJBsKqTLGcUivJLOO2uOuiD4jfx7fd4tgUTXqjjFYOZjnXcjappQX3IPI/QisXWPdV9dcPB9m0AVrIeXa/KK89xNteKQuQxG3AvM9d8xZSu6qFW3bZ+WBPqTuiEhqdONfLNxH0bQJs80IhsdNBcaYSmuMso0Kynut0Obu+ivi0O5SEm486SgidF3F6IBhGnvm7uM7MuN8aLGLdYXN+Zfbb5iHOA1wCWf0RRaAKaMKHtALVLt2tNrJWRxWdScNKdt5t2lT5PBbxrH3jon/AlsV9nyx8xy3oUPKNu4tlDOi10F7zotBPyVZltnZRiwzH0PzRqrAorsdwuUjuDLJ0IvUS86LLGRzgulb0mhNf+XDXfn1Hy0ASc9v/GHnweJig19BbzM8Wcu6HhPER9LHYdP/TvrF0/D+NNbOvU0kXmr9Fse5R6z3sIwo+VuAaONl3/PuHrH7napzNkVy7NYlXVvwDpsekYqXsvCwHo1QgdLaZhvb+iCUCgkQGau2mCmPAzluR5X5P2+DuGbWe0HEkHbi85xcWPTmBsnHSxuYcLozoqBsM+j85730NFk6UgvDNvEZuoeMt+CyCT1Qt1bU4JAcxA75qAjyhtpGMeDd3a3hLNwC6lVCAMEyAUprjey8u5konhGihGanmsGGiDALdmLt/Bho5+54SRHnHptSIXepIkpSpnr29knJ1Td2mOHZP4PNH51R2DCSVSxjj84MY2+onNxlqueQc4x84ZyIlkpmoXuc+zIC/7x6smZgbJeapYeQNZ7jfiL1bc+QeSvnTkPIZknQEdUQSnD0/EuLPL+/DAohP+HmlqPZfoEmprRAfMUhh8CpnMLXBaoRBlBaZKFFHCN+SA+ybMePcd8JItBrkpDpfHJ+ojgtu8Wzm3nqkfit+BLxhD+Y5gS+h+JwlOa+Fy2yHJz+KY7CJEt92hZBovg04Zlqu4HQR6A6YPIBQwOo1wzExtzKn6kHfQx5k6156DNEZlbRBy09PeMiH9v/Y1ST/dTBBK2l8QXjR0V4WK6beSysMlm6FcgYA5IRyHUqZg0ASNk+XGy5JUjy59QvSZTjfeYnT6Zv+Cuj+gRATCEAv9vMH0LPmnkp6+1sHBruhv52IsIURcN57jyq0hMOCWjuRTfIiTBTtXM7p15+4h2FU9UdInqRojANYk8wZhpkJIrJi+tQ5eNnq6JcSAMFSgz06js08An48uUin5dcAcyMDKQc0hVpyDKScicZtd4YAK4yl/bA8TPc07IqAiV1c1hP16vkdkLxvrrexPXrXE73/+0ZliRbyJKLzElRiqufvaMFH2/DY3d+uEskS1HTqt6/EnBAC3w9RAxd0KzE3Rqj3YM+wBJ+2VFq/8M7wbX8+UWgLoTH9qW6FIfP2afcI8SELOEJADd00rDQJNTwQb8ZDqHwu2czKUW593afoG7vsv4ICt805EW2ae6jYQtsvbNJeyIYgpbVcKLXkc0aMKhM7D1XTkeNte5Ycuvv55RYCQSUYk5jTn651UJC+C//zrbiK/0qIwpazQAoCR6FLFrTXBm2/eGQsnuely32vVC8a5T5TcQqLlxicxT20acZGUv+svC3cbyGmfsYQgCgRYC4aOwLTUeKmdera0o++xTLWB+9CSEEG/+dGZeJY8MBQ1UHrY4qvD+OAa34ENlOeMblM7cNs34VeEIv7xvt1oFdFwUWnnGmDlWl3IqvL0Xjo/B1ZgJAMV1V6jW6CDlngJmFXvQN50i4GJMhGj0GYC5rAJLwO0qOu2KQwiGCAuHeYPl/b3l2vDTQdgnmKToo8Xgs1K7ZINfR3IZLVNhwXjm5dkM4UsdTvaK+zDZetDRAv6FmkAv2wyxo0CPupQT5LK7sQ+hnebbTu4NgwmBp8ymjU32020MZ2d3rlYbG4nF6o8/Eu0e7qTT0Do5i0JG5m8xyxX8LAMzs8LJMyhRJm9aOcatG64N15d7NnvK/2I1FFa80OlBoL+YREa1znNqSK4TUiRBtpu/++n8ZosFlQbmM0GPLqIfeDOQbBsuw+KrEB1T8igHaOQ/WEJasck6gfe0VYHYkBE/sl3vdkoBaqSvTROUkIzcusPkXS2TP5GRuWxKHqHtSx46ZE8YWgor0viLwXNGXrk5z99FBEY7V0RUX5Za7n9vT4/CUeiR7uImBQguhg7QaSk77ZXhsDq1GyJqFqUssxgicDxZkYPB+b1+TA9/nc5LzAX53PHrIZzhAV9osx1ZE7K4hZpCE5u9sXkhqN464V7E4UklWjg8zjiVCkHyYU6cly94OjauedUm1vsz219Mqfjj5uURJuRjpwF2s+FFzADyP4ISMBp4OXkzJoEfNdLmEIRKzKwJ3dxcjDjs+D9kAndo5n8zygGza1dew07p+aLHhWjRtqyUfqTZu9w9CqHagYhfvz/5iTucJP3FCSKepT41cp3t7YehP/10HZj1JcHVTkUEHfs1/0gIR0yCQ162RQwXXod85bW66Jxckx3KtkcQnbslzusKVRYptVARRJQvzLCiBDSt0Kf3T5ZSL9GAGWM3aLk8TvWO8YvQP8kWNrgRm810fnkEOEQ30Q3LzKeIIpE9U04UY8zQsWVpdeR5/GKD23j4HjMgIrD4BnZMmF7EPXFQ2DYDY1EaYco+eMx5ePxTKm1Uf8v/FsRd+QZCdDtqCgqxz7DW1gR5r/pkY+o/bNi6OlojUKfSGe14FN+FOvy+t3Z0WhpzsCaxaxNzZBiig7A4n2vReMehO/77lbqA0V/7XHr/3ziYlWxJVki2VQRY72AGInhrDqn+ebNlMdgNeFoLiP0eyU2aB77Emx2rHMA9Jr+lURLNF05naSkSe3eY3UsjqkX/lvupslQabiqXtiVQQgoddplFjs4X92MCVc65wSTQ5mo90qk75rO4AeivjQ/3Q5Tk9NCu87ZFV+rMmxnyKXqfVw59WuhrBUvHiqpV9n8wFtOwGKJCNsV5dtubL/flFaCHSRStB9T0WZG5T/dZADuJa2IIlqYAl/JQ3mzVjMUR4DrQ+3Y9NsQC0xFmBwP86+IwFH8bfJPV0ciShd77Pp11xYBc/wUIJiY+NFfB+MN4mOldo/PvllNbil8NBaQu5VX74pD24LpfTh8DeNnPbmATz356iwR+tdDeIyJOBKrqMeXBow9ckwrmntxXkB20ZhJDR7Mt0/rmn0M6w7wPsg3HanE+PVLmuAepwMsFgXNj+QttnzrILmjzFZRiuF+smTgDoGFN3LlONqksy9YgxdnwasiBnDta+AuN2wysgwoi4A5RpMsxd6bnWdylHPgo/u6AzEIIvXZnDn3ZulcqCrMWa31eTcPUeLZokhBnqOKRanu70tmLpweefOC52ldeUfc2JtCNge4iLJlPC4tRzlU8k252I0bbfz7S8s8eM+rlcbjderLq8o4YUupuuP4DMQJdiszc0Qv+qFYgKIOQOMv4OSzxPTZMXHhv8+R3Y1CM/I/5mBdeaKPMUag1PA1U4qn82Ut8DseE9V7xUkU1jv2j1EfqU2GMQnq4MtGj2slR/aT1tMvaEPWayo2uMSz3gT38ge6GQ4dEGrCYP/4arEQXm1BiC/tkymTL1Fxxyf6lx8KXeXo3MjGttNddzQIoeWrpr1V0W5oi1S1z5TvlOwbOYdRW1mM9lwIF6zQ7tHXPxHNvnKoZfhSdzYOWtDBzDkzA1zN7HXlH0pnGGZPClnn4UkKarFZ4GcvChqOG5JEidF6y+SNWrtFrkdgF7KDy29vRd7q5WetuhimNgkh2iwQpawLUhvVtcIoSeTUTzRy/hQ0OQjZ+SSLCkYgx5yKAOWn5MV8dcx0wnRuSq3/JXj3nGgaEVIew1hRgkNQOfI+Q6EN1yc+t97a2BAStHKJ6ESRKTsX9KdETpKvjBfJZB9d9a0S/fDDyG8CgqMYJqTKQLC+lFa7NyAKUB9ln61dfuXqHo1+rxphcM4TklpSicv8SFD7JIKAxutt4R++oxed8JmpFdU+0skWQqE4xnwFaWw48TDCkf5t1d7KFK/GRP1WVHIsxwfN0dH+7Hq6jMPpErfKpLYXEYSdxvPSmNBFPjdGQ71KXOf12PXMWSuz4Q4lcgI7xDtY/6ND6GS/MpROjVHKV10+YUJMH55iql9uJBF7198knUvn+IU2zmcAfNhTZng9cJYJ5pTuvm2OfcQ3Axoz03kRJL8oEvvNGgTqCWdMQY5W6q787HCu35+vra1oNYxiD0poq2xO+SKB8O1//7EA6fJbqEUwbIBLZLLg6yy8cSeGvh4jF4PM3ciMcWWLYFN0SPMtDFMod0Ctq1+xmjYB7/BpfdckU8rtVh657vwnzkAlpWcqPZAUlipuOqbMr3J/u1DasATmPvlFQaz4iUYnPzWb38I/+B+RFJ5U9X8Z61VCmn8nvWvZVlGeHZZwrqm7y4KcdSYuAyM4CzzltwK3daswrUdlXwC8AMAJtjnbAo35Y7efJKiiJNa+e/+fNIZLedlXUtX0Q26f8v/CwyUudexeJ1ezKnN3iqIrGDhCXmwIxflXJeK10pWe2KK+9hmkz47H+zD9AWTqaLq1qR9BXdJrkOFY/U6T1RYjpAYeDXPjpLXe2+OVN593RpHe0t+/YIY9iFxxt757BfyodPrPn+/a5UOr3bms33/hMSp0MwFcSerZHTZp7fI0JoYIPS2zWRHDuvgw9l+E+S+5YaBaK3jjoWLGtbuKafSOJrrYI9c7/AimnZdPFJEddFbvKNbTuRJgAQQJ9Q9fCK8+Km/PjOBTWkDi+aaTid4hgvSmliDOFMark5F3X45z9Hvdeon7OjgHsEOpyJ3Puviwgxmczyi/940ofVtN9eN+g0UMMZMOqbwTsTQqKZojLp1HRpDtqGUfMAdZ9nHEN5tL1kdP3jgvUxDngPwB8bfW/siv+NE4XxdJ/8oN+B2gmrWqzgSFnZzrXqpT8FyxF+0+qg3L5wH/+wAH+anraa/k5G/mGESle+VOrIEhe/9IEE6uPzXQhpF+t/jofbd4HO3d92BX/TvYBjsmvJqTfxloTjVERb5giK00+d7ueF7uBMMzYS0lurusKsXa1jO9HoQ5EjXA6MvbBxPJNKiHulvxYC9ETt68Vk4pc88dDc68UA1RQ6Xjx0eCywKJZa+jGodilbP/hmeDFnvGbmP0NK8vIHlZWvEDeerr+jpcKlee5jPxWehR0Bq+SYrT8zr9F4Vkw9MSoK81ihaSuD67KRvG1zjzmjT/6UMbid9xZjM1lOmnqx3d2bUkU+dpGrghEFU5jHdfg1jB8JH2MOPgfCk8uHpySFOJNImU9ZZWSe4vhrdqAyRb8NhaCppXueCERxhxqB0aoKknAVdGvK4WFkUUU3Yg8gMXVQIdEI2kiQt1IqBV+fS4PGCjgJMg1GREcSYHwjIXL2we/kkAyewR9fBthL/F28i8bo9AZWCPMFTlGr6ugHcjE488bmHhsks9V5ct9Ul2NGb2Q2m/hlLKVEykR3Ef+cDkaIXo8Zpxm9SB78lbjn4sPEiskfoiBreAhcONObvGE3DiePEHS0MY9LvLHhftZIVQNMQhMETxRisaX2iU8PFKv/d/C943KpRETqE+P3oS+NL/5L+dnx70xDzxMsVMyIyoqkzUd+dj/RDZnNmpc9t+lCMmu25U9PqzaiWFdIGQ1y+6hjdnoRSa4EiUKTZQatxKR3Se1c4VlV3QKISBoYC1e3DhRWnaVyL47QT5BRaLOVJ0DMzAEWKxJzE/vbNz2kN0arRUGmgbufr27SH6g2g4+wIUuZPdJCz9T+7JQWmJiMBNcyb+vBvhiwKxXXvhGHvPsnfExNZ+aA4w/kzOGE2egCJ1JBhyRzwODjEoDf6suYmHqVl979ip8PWF/yZ2eN6tFNqM2ERA3f6FaGo/wXP9hJy+o+QR5+0MoW+YXfMUjnuypnjZATWZzmCUM9/m4Y4mzhkhVhE9w4sMiSK+mcb+J715maH3OXWKVnGq3Ups1HiNEBk4v8tHWvP1+9D4ORZEGKNe5iqIZ0NX90HurjLQe4ukEsiVSVtfdwxUT9WT7gqAjUFRKFFpUM76EydYYlm2YEiAs4KZlWh0BDD2jD1VW4txFJGUheyO7QvOtp+liZ7abb1dvQopGMEmtfg3u9c+ew8GYj3eVJYYTzU/B7MCf7JxHUVC2xQYD3nCWbynkCdHWWyuzZEapzOoAGUczAO20CJ7rdWj8e3ZUcL6zjTcsGyEoLx6dO3oXCUEMcbn73aCPp+/PYrOVQIAVHQcntPyDj+sjWB7FOvXW9L7juCC866eRWUA83FRzCS77uVHtFnVP/eRqhtVhXMdP77r4fqvBl+ok2LqmtT2J1lZoVdRmXMW6hLKvZ5IUcJp6TV1npJJbvLofkNrEsOZ4ZKXkjimD4f29i7e9ScX3E89oz7Rbsh1FrrH8WfzBUloDk6/B8z+V61Q5vp98WpVh/WTHvRXFB/wdWq7Y6ib4ryxG30OX43rpn3uvUlhEMESRy2hIjbPo2O09ti2c0fgP+P0/LIyDKbv464oMDA3fSA8ovy+TzNWtMNRugL1MSnm75AY/QmYbQhINrz+6n+oJF8qrXTgwLJDwngT06Zs/Otea3SzV/u5tKgGN+2nxNUxD2K8w7VeBPK6+wHGpvGSh/Tvc6egu4bZnn0Vk1DacxYA26KjITQ/GiEfPaX1uRi9TD1un8OhdS20mJPvccu4dLuU3MWKuRjYveluiXIx5nXQ8AdEnhBPRRuG7ayGm9WFRvYhJJcB1og8AAo2NHXrKHXX2uv8s6j36d759R5TkolbyfB0uqFzudDOB3JHVSm4/f6ONk2h84H8q/PvT4Qh3w4fWz+zEkRrA4se/BkJo+sVjYZ5BCrgV8Tt5co3DBNO1bAnqZ0aHf4ti/fcKKITatpqw6GSWBr6cjsxWQVCRMqX5dpl3WnuS2fZgMTfpWleLchtUuULHH+M+HGAQ4nUEvcE0h7bfHNRK/XXs/9FgHViW4w7CRLMspnLCKdMhnEkp4Q1ClBLRWCIbnZ78nRDRtd2UJ7f4hewQ55w5w3uVyE/I7YaeivuUz0E6zhnh91a2py83ndSHSzGqvAthZCUU6FXsCHEoPEkmdij03MTMHptjH9KGbhn2jXua14Vcr0CPR65RQlhxvP590UoIVzQL/uo9yfP8H9afgKW8ANbfDsW4ua/yDURROws2Pasow2jqbgQSrQ97U0KEMv0hYHGJMXZDohnBGb+pAC7f5kirUeMm5soM0fqilO7DEo9yCWqufG8fLnLKm7O2mjoqWW5UKgUTFxCLN2zzsJ8KBp64u8YTkEENZXGzzKtsLE/56kqFm3EKf3IbyfIejbtb8ccGXjt2hHnRWEiMElKad+2IR4+4u1YPVKoYY+tAyTDNgVTuBX5+/psvwc1KHT8Vv1RxcAggYLoVsyHdvxidlLanp8juIIKt+o2OoN3oPqvt8siLRoD4+yoMy1W4+xWb0UnDDtGQP/2oACbortPtrSqmqEcsdcSE3bpxBaL4WBBToJFtiBxPzIHVtHxYt/2HDWOhMGRcrU90EhtYidqflDb0DIFj3MXtAc/aawBM0ePJSwrel8ubXBJs7yRBfMGgmfOBzn0mnyVJ94PnlNU+eCRmvuVfgbqc1dNyS5YvdieILtlGEMXT2ROqCo1YRD7cGJyHIDzloVHKh4GI2nRf/DeIkBlb836id/GJ7mw2FDjUXJbbtpYgtxtLwZHuNUvuEbk7fmY8uElPachO+jNV6N1mo2tXEfqW9JXs7N/UxfOUYbfMRyk6HWFIRfC5JaLwx58FVe/NDA3pS0I0/ZI3uj8ZpP7oVUH/OwBBp+woajKu+vnPmnPl1+/Onk2F4h/2bv3kwG04ndo5LifjqaVnDXJeE8hPGyZL4lHJ8/lr2dWMgB+r2jW2ukUpuIZH0qyTMh2K06+gB14xy790gRKk5C9W7xzeiczbLPD5PogliZCAWr/rxkT7rKYcSuOBIQQa9D3qiLNCAqJB4zlqOy2xXecv92+6sKHPCs9X8XuN+FKF1qXB9FOmzQKIyMd0+nIdPtYbeZT4ak2/o2l096MniLtmUiXc3r5JjPCChljfJeQDxuP8XzhxWRHjVynL4Ur+f4MfBd9nO7bfccw7sJlBqXvxxOn62FkEK6YpJG7GoLY+hkYQm15VQXpyU/HgZLrucGGn78gWwIv00Ei+oPGUT6yxqbruyKhxHA3sc7IDwB8rOpJW+aFdSMvroUhNJN2ofoDBDKK3+J8ogyX9EoWjA2O5uFhTh6kMFRtYphP4gDDHAWc6v1RN6bPgezyRm039zfFUseRPLE1tkfzaK8tDstXng9Fzob5tdIUesYyxxc21MCHJf4md77aI5/FqbZpby+qiXWTx5N8t0QO/+9qnTU9+3wJ3iHqtoPLwfhiJnBY1hEwphPeJTSl3XfiNjNApAfeJ1P2TUASmfiACzRAXBLxhxdGUNF09JKGFx8+D7f3fFg1RBsFOFJSD+M2aufBIKlaU8LgLFeDU5ru9wY2Li7ERlNpkYJNKayf3zIfJoty78K4b260j3H158YtKySAlqkj86XqdaS5WGYlBRrOXjlDZrksbOm9NcpFXs/i556bplEiDmiJUOGGB29hb2hJh4Athiec21Ojv0LQt9Q5wyfQnu80d6LopszOahdNsrKMM99HgF4AWIKbBfypx992ej1oIjhVWgspqNYsglRHgh1x9+hAlNCRqd8qgq/RvAGx7awCaFX4sp0NKrKhXpEBqU56i/Z2efcxjFfHH8YfdjiP+74ODLdLTMTJW1iL6dadME6GMVc61iMkKV4BgXjQ2CLLstj5TjUDND8ooVcZqoI+CHmwY+JXks9hkzhmz4z6ga7JK7yXJ2QC2XZMuFJwff8dbu41erm9axk6dmLRSlkgt7Y6rK9C5pisy8BLXedeGOY5CV7Ae3k+fi7a2ts82/lAbax+lLswZA/QCqvBhAV39JKTjPMY0G/CxKt9KYnD3Swo6WZytp2LYmT1hjoBOc4/sStnlH0iYdxKvcMhJBITklZZGsYhiVSe+VbrCe7eST/FtEPME7jOsmh7xarK9SIlyPlD1KpU5rD+5fgFlLRLuxwrpBdiFJYG30l6iumiNIeOwvLF3dML7Hzq1AbOzusitpuPYg9V2rXVzgJZROZ9LaDK106RkvinpWCOPaWWJqsREjzQ/OveYsq7i/6HEUScVrj2h4XQyOX44fcPXJrICXMODfK/55jadi9IU1Z10qfF2/sNDtJoylXFgmCWg+yUB3KShfMh4oTUq3sJi/6rPk+ITOYIPY32HlM1d/c2Tzb/WrkDhutSxUx+L+r/m1xzYyrPoSdl+QfoUuMdwEVq4/Kn3AxwTdhF4+RPpgh7p6cDhumeqn7qtbolFw/KwBjWo+oCApKVT73Voa51zMcVp09WOS2k7sV9UAmDWmYBzYZ54i5Uo3kMe7yj4+Am7vd/rok1bQxF8SEm6jOspLk5RIjB+G7vi0Sg7VEC116bx93ndM0CRIzZuhcpLqYTvsUz2geyW7K6frf5C9RFTNQuaaaa5Xw74ctPahzxyCmRDd3MMV+5JRYvggM9CzOQn8Gqln8C6TanBa46onb6sVn+z3NbEen4I65XtDums5HlIyXNQXvrkUSuDy7D481jjbMaczW1FgZl3gf9y8mcs97vS0MWItW6d3/QNB5X+2cVz/4W7PhyJJmNXGXW3e2wi/dOGng/LegdnZeL1HBYu7H398iElnt+tCTqh0oHgx+HjTpHpUL8r58tkuC8v/DbN+Udhy2y2e9THPQjeJE1W6AGyZgIdC/zR0KtH9aJkbTcdJhkD7zzFLaOxUKHZFz9czgRojlHysg+pdpHB1rkZRVmWIjcZfQ1SYJHOxzpRavzcZrtbD4Jrdvnw/AiSp00L0ys1uAR3/rkMqXteuJHFrLkqqA8pwM5zUoa4p4sMUePp6zUX4QpsAcaMFXUlqzqmHOenQaraNAfCz3I6eNJAUt9EPr+b+be3S28AMltozXsr/wVpstsl+PBdYXQokmy41FuH84wMftY6vyNouZqS8cAFj0pTDgLsqHvYwnL9icV7Gkekpf2L+dyjKaJbPL1xpCKM97VYl5/hzTRvswLY+ea1kXH+WMKRr3PD2ymFd6FZVYzeS5rtTCYrIuplpGZwGsR46JGimE3BHbJKCHJ9w1Big3QUC9ZJyBNfVNSYrjqP8jrSE4tvl5wi4LvQtZgvo7RDq7nUnzzc5hoPRAqvJQH/6ylIqQpiPITCxFZdvCRaHhsuYrcyNCbiaMpfrrLrRmKUR4ndXYAf+5Ah3DXqVB8eD8ICaBmEFCrASWDcD5+/ykmjk8YBzUZunYqvN9TKt/mayDCzeb6B63DrzK6CKQg0OtAnLlayObqUR82vyV4Vf6ClI1SJVQUoGC2MBYhB+RrRD+Yq31k2cP9JuYLExj3meEeCWGwyvj1TQYsrETOzgZMr02CZSTcZ/eAw+ebvGcb7FG8aS1djLps+dHNBWaFktvX9ac8Llk5v69XscdM9kTcgzg81LPyV2rFea3bHO1DTrLuQfVCZy5HRcoXOI/UWG6sgmWj2GXk3HaDhjXft65QI5i36jsysLrraX+ycRk2GCWFkAQqXL6+h6XUIXy5jiT5s9ddtOMwev4M5mlYfTwsoXpZIGLIin9NylkMAlXj1IUUQTBuXP3NgPk1Ed72YkG6C83CMo6le7m8lsy7D6I+zvSN2cQVQEnigTTDH80xwYxmJ6UQVCM9Ip5c9T/7SPMZT8lcJR5rjRiZ2j8Om1SUsTBwHRDkKtiiYvaaoMssEcRSaZuWtCdw/aGSdbpjEOkCKaFIF0HCfacP+9zX5s7uNniGW8iAtAjU9MjNf4CcgwuxTktAstRAEKgNQPVcAUh5bxLPkZ+CUOIlyvkMGpCh9mOcKVm66J5doCgF75JSvybv2FpD+14cATYPCR4lSRJ6DkeHsO2fR1HFh1Rj6BTDOLUl1Nu9a3HpO5uf72VQStjlW2i8zTtSp4efMqA0ZKuMy71TiEyr0Q3Uyp0AkAtQVNyaCa11nmHdCu3OdiLUkDqob1Pbxg4PEuqv2wsNY1g+CUTwQsnHIH8jW1r3SvsRIq5ES7voewaIp7jNrTLqIDJoiI+iivMjEMNKA3LPUtP2F+uXb2vbzLlBbROPtEXNS/EWdimHt/EzFBczPMuF1BPU7L15n35RGxl6NGm1bXXDWUbPmlwoaqkD3guAMfcEteDilLsTYoUimmv88PqWnaKspkf6sSuZhWvRGBIB6xx3j7UWSCQlG02Qx6RULczyJYZNZWd6Tps9a7dY7bTDt/QaD9Oqb3kAAA6ZazopUj1CqkHx3bWkR+2g/Gi/0nazPY88XVWeUW+O4X8WD2rtpyll7C64SUpakLEHCbXWRR93Je9St3uNbtDUyOi0W1DMhfN06fRnIS1PorNSm/m838/DtrE67MjKtH39wSBP0Xb0rb5JcKi6WkXd94VMXQHMSJqXTI8atPa34GAep/RBFYMX9mkFhvD82GzCqW0gpAQA5klIYLWQAx26obPC/j0LFX94SDAaShJ1zSNTOCWyWq43RHljSptJourYpxlmhxDF9+CNDqCbK55uKBXBzonFRaU0R4zw5PVsYbSgtcsf4xgGXEMOj9DTyvowu0+kHPIMPXHU77Mai5m3lsNdVdJWNnA6IjHmNvmslYb+3FZFyRweljALn9B4o0LiY5DNO/NGCLgoBhBR+wTWQDLj6sYElNJdTcrcUS1Zi2BX1mPNV4ItlIBQPuoBdhmeBBBFqNiXayKPSYAsewISCzz4T6Ex5J4ejfIQrLyKiHDySxb2UE94LbWRL/yu/F6A9FhXHqCGyLKrtEf+Nm3DJ3+/vX30t0oG31bB/aJXuX7HqFzQyrgtlJTtxIlla393EZzGgylyekVyPUvBj2ikqgpxEVF+AAcxbbqGIuF2S4CEeFYQEzOy0tV61XflyrKGnZ+6NlGF4kuzl+/wk22LWv9uuuvRFGrY38tu41RC/1D2FUJwrWmmFj6HLhVxLRLQITwXSnMHVJ6zsXOLOP4tST5jwVcDgzyrBakQy88XLDMN1z7nfmBMlAm8KKrt8XOdZn0I+yOQKP1zz9ye0TV5j6IYV/YRP+nFArMwEEPTb/3ISezetJkDouR20tOZ8CEheG/FzK+h0hAaJK52IYtfc52AtI+iO1Hts5/yOleLqHoo/hqifaAb2Hr17nL/tXW4bY0X6LFQ5OwvJCe2QbtfuH88Uei+78Hr+t8UsvIV8qrJU8Jom+2e8qtSA4xdd/Q95g5PJD2SIpaIvbQPKJoexWxIUozBn0reUC6/XAG00qrZM3WKdncuA1lXHxPkHAnYB121KzvBHCmnq77V23ESou0Sa4d+8pu/xdRXn6pzITbkzHX+nDPm3/13W63+tubCKp6MKadQMEAgqEowe1zpI5PPrmLN4xPArdBDJpkWPXr+XaXkuEbF1K6EEBiujviX0ZMT96nXU441cDVitE46uzAJWwcQzizvJNdW8v3mqWVRLPL0kuN/61D3cbxOoUWOtEu4Um/aK+YbO0eyqUji6Hufl52rhkI1HVzbpFmFr/yl2dLvw0AlkEerhBbUbN9J8/baDUYivmDJIQKLcAPdKq2+dmuqo/NUVzhCBnM+g7wOhbJpuDpXA4gha88SpeNKRNQZOqhLwpHExKirOJyej5fm147RoX01r3tM95FEQkvwFqNPY2rQiosX0twCydQ9/K0MQJX3g4w2c15SIJnRIlP5vX+XLlpiMgbvyvYO9n5IpkDuErOmp7YkqE/FxBtPIG0BWk+/P0taeha8AM2md4QAZbG2/70W1ku8p1HVoCajfyKqWpY44ybA3+5XQoBXyBk7ekD3kuHebegt1+oVmaw4yzqGkWVyUILpRPXQefM55qWk232eUY/qfClmHSZ51wgNiSDkm8At9Qw0RZtqVKX5RjZfYsOeiF2ejj+UgnPBh4QV5BXfhlJNE2Wmp27Oa/ICombBnh4HP1nD0CciW19LUmWICTrFQQwCMP7MfG9YCkU6z9XbuMKqwe3llb/1Ku7rILszy9gudAP7hV3/g8ypb9JtYcV5/mh4Q1j0HnkLMBu26ZHHp7VpxT5Fy+pMbC9Tm+wSYA8r5A3eImG5jC13fRSUO6scKHowE1pGJH/rxDUtDNGNHP+YSJvqJbY64ExJHCPszbyf7nX/JfWM9tJsHFloliwovVPaJnIJuU4lRFO3+lO1v9ad1CAEWjY3mN7L7s8nTPZbpPOUUkTV9T9Zf/+3Y3YDYL6I5Vl6itxVCOeNgOaeYaT71vUjd8qixnMg2mhYGOz9h/kAy3AKDOYqKdHArtd15307aX7KWHIV6FZw5s+Jd5PiNtWMl6Lb1nPPS+1LSGPDIfcbN93z5Q5Nqef8JqWqTS8ZM64A6+Zs2rGHxpqCScUc65T0nl7sVA1fRr0MnUVuk1+H8D19pnRLf6zF11UY0HiLRUW5oeAOzGkJi8UYbV/Hh6PXUDzDjIKcy+qRX8MfvpCX0NHeMrVa7OynswydGrpFSOp7MWC7XL+DvpwtrYrOhxQvAY4p23e+o6UgGPS5ExCvPSY5FEqnq3f4RUwkRC+BUhFXDDU4+CqN9Vx5/RhXl/RajpFj2LwMpnnWFjZjGZvwXvD2SMivQiFLzchwcIT6iWVuyADkjJDrCbgErOzr8eTlTath0TOxQxzIErs0AEfRth3bxGS5VdttiCgcUxFge/NDqT5bodHc44IdIqsAXGTsVRlqHZsK9RcVbFoz8/GSy1cTNthHe7cXbEqJCs0YUUnn9zj7cYY9OL1tHoLb8qvH75weV9eOv8/iw2QbtoU9QPEgrWFQjQmZ+h6uegaxDr33D5dEtlTKpdcL+bG1BunE5cktLhmJpgHkXpjq2NOF7j3AgQ/OqObtwU2KXxkF+llCY3FRHlPyF7Dd6+iu7Z/mVebsij1R3FZsXJMUjW1SpkWzUfQ60lG2LCuJ2Pd215I5o5i9NvT+ssWLmbhKu1xo50+fd/uaFwsANi/MaDuCuKl14ZxLYi/UuVYm8hZzGpWxfYQC26vU98eklKE9k8Hv+UeCnsyD7mXcpPH3aoJ4FaHGyiEy2FOslKpqmft4I0SVrkLbwGrZ9pKobDWFeFeZ+Pq+5Ne9T8bWqFATltYAmrqhjW8xMytrXvz0O3gf6d8fOdVL5XTyno2rePJijjE+Uv6+XpH3ZpcJGleCxgTnYM26/4ZlNlyHJxQWeE82tOBCJ+VK8zd85BSCGev4Ty3KZOdUZW2akTKSAnaDJHtHF/bEWkHuK8aafjqO2jZWCfWMNgGTaEFXiUspvqA6tT1uTK7Ux0dCA0yxwpP8CSbp5M9Sks0lV08DqUYqjyS9cFCh6TJg4395gCsh5qoRQq1tbTblL5CAMOg0lb/ChIGfft+VCBDrWdxr8bIoKD3W0K4Pd3WLmVzr0XceyiCHIe6wFmtH+r4hoOGtWN6AeI1yi03CsKL1cuz4WfjsykWoxn8XQp4rjDxBWVJ+cgN6zTZmcjqDcmA6ILetEc9Q4WNTWTSyOT5Kxz4WVhjmCAKJtHo5GyA0YgjAm1Z6kBbPSayFhUBY0I36qLblKGMEaTMVwQecnsqWbJPtVmIfVjqZtN/uY39pfFXDxdxjJf/MmY6dgTcuFjZVA+tk5R7b7YZS10jb4TSon/Qh9VeQCCTCX1EtT1ktptl9aTa48+jh66GS3YFFJxcFd3EiIGg5F9sf9qFsL0CAwVFlqaDDLfumZcN3VJ6PsJiHuhWi1NSi6NMyLB5pXUvBRUMvWK7u/xvdd581R0LouTnS02/eHHLsl4LL2YGgol7/yHX6RRUQ+JJbeTImjK/yd3aLPZphqIFCw5A4+/OeT5FGEBR/kM/bX3U8VBKxjZ264avTQsAA2sVI5Kaq7lRssEfAjteHvuifNuARqCMBw1kDvkGRJqrti1gzzajfanJhEo1CdSfoRSrHbvFIwj8lKDhJqpXh9rB3o1sxuDcqVlW8E9ENjAzZvntIicWjP50DzWnem+ZyxB8vWra8L55kldP3ecn0aXdJMXUJKWOiT2Nr/YopakEvisimh/5VwIBIpYT8aVMI2HZui6hUCcjAC+bWHkAkKzy9osoullfRRWT9/OqiAT8sIWsr0HQwPZ9Z70pWAD9WOxz9XErK8PJJJ4Cep49KhYfwzh2Ahi3qAvWPRWn6HS0bXRhDeqKBSUpHqdhKVUo5u+XHQsUYRcIbSwaAdtjw7smLAWJQRVAoa7F9Bspm/X/8TxZ4eABxS6Did8wAAAAh0swuoKNxVZdfJDcPmgWKQ+erpugDbCmm6bel97S5GaGTft/LP+Cvw8Ubc25M66DeUI4AzT8hB+tgfogZWvqxk/aaF2AH5btedXqzOYBV3DpIe1DmNaToHV/pxC/JNphGIfV1V8F31/QJ6Qi/SSMqnXmzfdLmD6U22m6HCHy9tCBL7EPhnye7WOzilARrI2XYztDJ1mKYV4CkuMxInFdX6u9R3Ybo7rX8r7uvogdPnP99SqwAM3ewFFKpmVtgD+2/JBw3GcmWmbFug8KEXVLDYnmWjqcknhp99WaM5mF9BpDsGAljnHKLu8DLQWxf3k32tcdVxqFqkVwlkV6McOpEuup4aLY47JS2H9yibimRx2X25aF9TtpstFsHkxp40cRcP/w8QOjE8M5Vm1AsGmVL7KYVluJqk8L5qXaejpuNm5XQY4uwtDcTlXuLfkN+AHTK+9FYWvcg8fpSkuu5IKUYwXUPPqeMR881OhMrliy3TzzUSMCY/BGWHY+B+Q4/lJUYqYLOH56ZPlrAd39AuRqEihWgdmjOFAX80B9KwWpXps+FL9B14ZP5Q8QcScOPcBjt+7Ll3pSKst6k9f/v7Ym4F2lAvxr/EIhOOgMTZwQB2go3fkfPBdbfu0MEAJ7SfzqqRwwL0IM6tuvZ1YQjvvEmvWLrZcTd9o9QJ2kTAMKsWA47VpwUfe712hvQUK+otFu/DwHmOjHt9hlQWpp+J29xw1fxPwc67m9YDzS7cb0DMwDpsj6o+INyxOmSIIh5/258+p41/gTCOHKj0kLpPP1BmvXdRlXK6boIt5fpkvu8omTTDAW+EoOy08CO98wXJtcepw17Q5+Jf6JJGkOdpV+wdq6AOf9Wd3Zs3D/MRykRIK7v3GQnzkYuMtKVcZVtbwJNVDBLgAARrJtFQkz8ebEDIMMJhqIi1+XgAA0IAAA==" alt="G365 School" width="58" height="58"></div>
+  <div class="ht"><div class="logo"><b>G365</b> School</div>
+  <div class="sub">My Classroom</div></div>
+  <div class="qt"><span>“Whoever follows a path in pursuit of knowledge, Allah will make easy for him the path to Paradise.” <b>— Prophet Muhammad (PBUH)</b></span></div>
+</header>
+
+<div class="apkbar" id="apkbar" hidden><a href="https://github.com/tareqmasum2019-gihub/g365-school/raw/main/android/G365-School.apk">📱 Android অ্যাপ ডাউনলোড করুন</a><small>ইনস্টলের সময় "অজানা উৎস" জিজ্ঞেস করলে Allow দিন</small></div>
+<script>(function(){try{var u=navigator.userAgent||"";if(/Android/i.test(u)&&!/; wv\)/.test(u)&&!/Version\/[\d.]+ Chrome/.test(u))document.getElementById("apkbar").hidden=false}catch(e){}})()</script>
+<div class="tabs2"><button class="tab2 on" id="tAdm" type="button">📝 Admission</button><button class="tab2" id="tPor" type="button">🎓 My Classroom</button></div>
+
+<main>
+<div id="admWrap">
+  <section id="formView">
+    <h1>ভর্তি ফর্ম</h1>
+    <p class="lead">অনলাইনে ইংরেজি শেখার কোর্স। অভিভাবক ফর্মটি পূরণ করুন।</p>
+    <div class="cd" id="cdCard" hidden><div class="cdh">⏳ ক্লাস শুরু হতে বাকি</div><div class="cdg"><div><b id="cdD">০</b><span>দিন</span></div><div><b id="cdH">০</b><span>ঘণ্টা</span></div><div><b id="cdM">০</b><span>মিনিট</span></div><div><b id="cdS">০</b><span>সেকেন্ড</span></div></div><div class="cdf">ক্লাস শুরু: ১ জানুয়ারি ২০২৭, সকাল ৯টা</div></div>
+    <div class="card" style="margin-top:0">
+      <div class="info">
+        <div><b>কোর্স শুরু</b>১ জানুয়ারি ২০২৭</div>
+        <div><b>মাসিক ফি</b>১০০ টাকা</div>
+        <div><b>ক্লাস</b>অনলাইন</div>
+        <div><b>গ্যারান্টি</b>ভালো না লাগলে ১০০ টাকা ফেরত</div>
+      </div>
+    </div>
+
+    <form id="f" novalidate autocomplete="off">
+      <div class="card">
+        <label for="sname">শিক্ষার্থীর নাম (ইংরেজিতে) *</label>
+        <input id="sname" type="text" lang="en" autocapitalize="words" autocomplete="off" placeholder="English full name, e.g. Rahim Uddin">
+        <div class="err" id="e_sname" hidden>শিক্ষার্থীর নাম ইংরেজি অক্ষরে লিখুন (যেমন: Rahim Uddin)।</div>
+
+        <label for="prog">ক্লাস / প্রোগ্রাম *</label>
+        <select id="prog"><option value="">বেছে নিন</option></select>
+        <div class="err" id="e_prog" hidden>ক্লাস বা প্রোগ্রাম বেছে নিন।</div>
+
+        <label for="age">বয়স <small>(ঐচ্ছিক)</small></label>
+        <input id="age" type="text" inputmode="numeric" placeholder="যেমন: ৭">
+
+        <label for="school">স্কুল বা কলেজের নাম <small>(ঐচ্ছিক)</small></label>
+        <input id="school" type="text" placeholder="স্কুল/কলেজের নাম">
+      </div>
+
+      <div class="card">
+        <label for="gname">পিতা/অভিভাবকের নাম (ইংরেজিতে) *</label>
+        <input id="gname" type="text" lang="en" autocapitalize="words" autocomplete="off" placeholder="English name, e.g. Abdul Karim">
+        <div class="err" id="e_gname" hidden>অভিভাবকের নাম ইংরেজি অক্ষরে লিখুন (যেমন: Abdul Karim)।</div>
+
+        <label for="phone">অভিভাবকের WhatsApp নম্বর *</label>
+        <input id="phone" type="text" inputmode="tel" placeholder="01XXXXXXXXX">
+        <div class="err" id="e_phone" hidden>১১ অঙ্কের সঠিক WhatsApp নম্বর লিখুন (যেমন 01712345678)।</div>
+
+        <label for="fb">অভিভাবকের Facebook নাম <small>(ঐচ্ছিক)</small></label>
+        <input id="fb" type="text" placeholder="Facebook-এ যে নামে আছেন">
+
+        <label for="addr">ঠিকানা *</label>
+        <textarea id="addr" placeholder="গ্রাম/মহল্লা, উপজেলা, জেলা"></textarea>
+        <div class="err" id="e_addr" hidden>ঠিকানা লিখুন।</div>
+      </div>
+
+      <div class="card">
+        <label for="trx">বিকাশ TrxID <small>(টাকা পাঠানোর পর পেলে লিখুন, আগে পূরণ না করলেও চলবে)</small></label>
+        <input id="trx" type="text" placeholder="যেমন: 8N7A6D5E4C">
+        <label for="paynum">যে নম্বর থেকে বিকাশ করেছেন <small>(ঐচ্ছিক)</small></label>
+        <input id="paynum" type="text" inputmode="tel" placeholder="01XXXXXXXXX">
+      </div>
+
+      <button class="btn gold" type="submit">আমার বার্তা তৈরি করো</button>
+      <p class="note" style="text-align:center">আপনার দেওয়া তথ্য শুধু ভর্তির উদ্দেশ্যে শিক্ষকের কাছে যাবে এবং বার্তা তৈরিতে ব্যবহার হবে।</p>
+    </form>
+  </section>
+
+  <section id="doneView" hidden>
+    <h1>প্রায় শেষ! ৩টি ধাপ বাকি</h1>
+    <div class="info" id="sendState" hidden style="margin-bottom:10px"></div>
+    <p class="lead" id="doneLead"></p>
+
+    <div class="card">
+      <div class="step"><div class="n">১</div><div class="t"><b>বিকাশে ১০০ টাকা পাঠান</b>
+        <span class="num" id="bk"></span><div class="note">Send Money করুন। কোর্স ভালো না লাগলে সাথে সাথে ১০০ টাকা ফেরত।</div></div></div>
+      <div class="step"><div class="n">২</div><div class="t"><b>নিচের বার্তাটি WhatsApp-এ পাঠান</b>
+        <div class="note">বার্তাটি ব্যক্তিগতভাবে পাঠান, গ্রুপে নয়, কারণ এতে আপনার মোবাইল নম্বর ও ঠিকানা আছে।</div></div></div>
+      <div class="step"><div class="n">৩</div><div class="t"><b>ক্লাসের WhatsApp গ্রুপে যোগ দিন</b>
+        <div class="note">ভর্তি নিশ্চিত হলে শিক্ষার্থীকে ID ও ক্লাসরুমের পাসওয়ার্ড দেওয়া হবে।</div></div></div>
+    </div>
+
+    <div class="card">
+      <b>আপনার বার্তা</b>
+      <textarea id="msg" readonly style="min-height:220px;margin-top:8px"></textarea>
+      <button class="btn green" id="waBtn" type="button">WhatsApp-এ পাঠান</button>
+      <button class="btn gold" id="copyBtn" type="button">বার্তা কপি করুন</button>
+    </div>
+
+    <a class="btn" id="grpBtn" href="#" target="_blank" rel="noopener">ক্লাসের WhatsApp গ্রুপে যোগ দিন</a>
+    <button class="btn ghost" id="again" type="button">নতুন ফর্ম পূরণ করুন</button>
+  </section>
+</div>
+
+<section id="portalView" hidden>
+  <div id="pLogin">
+    <h1>🎓 My Classroom</h1>
+    <p class="lead">এটি শিক্ষার্থীর নিজের ক্লাসরুম। শিক্ষার্থীর বর্তমান অবস্থা, সর্বশেষ রেজাল্ট এবং আগের সব রেজাল্ট এখানে দেখতে পাবে।</p>
+    <div class="card" style="margin-top:0">
+      <label>শিক্ষার্থীর ID <span style="font-weight:400;color:#64748b">(একাধিক সন্তান থাকলে খালি রাখলেও হবে)</span></label>
+      <div class="idrow" id="idRow"><span class="idg">G365</span><select id="pCls"><option value="">ক্লাস বাছাই করো</option></select><select id="pNo" disabled><option value="">নম্বর</option></select></div>
+      <input id="pId" type="text" hidden placeholder="যেমন: G365-C1-001" autocapitalize="characters" autocomplete="off">
+      <a href="#" id="pIdT" class="note" style="display:inline-block;margin:6px 0 0">✍️ ID নিজে টাইপ করতে চাও?</a>
+      <label for="pPh">অভিভাবকের WhatsApp নম্বর *</label>
+      <input id="pPh" type="text" inputmode="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="off">
+      <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="pRem" type="checkbox" checked style="width:22px;min-height:22px"> এই ফোনে মনে রাখো</label>
+      <div class="err" id="pErr" hidden></div>
+      <div id="kidPick" hidden style="margin-top:10px"></div>
+      <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখো</button>
+      <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখো (নমুনা শিক্ষার্থী)</button>
+    </div>
+    <p class="note">ID না জানলে বা নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
+  </div>
+  <div id="pView" hidden></div>
+</section>
+</main>
+
+
+
+<script>
+/* ---- সেটিংস (শিক্ষক বদলাতে চাইলে শুধু এখানে) ---- */
+const BKASH = "01752958832";       /* বিকাশ নম্বর */
+const TEACHER_WA = "8801752958832"; /* বার্তা পাঠানোর WhatsApp নম্বর (দেশের কোডসহ) */
+const FEE = "১০০ টাকা";
+const START_TEXT = "১ জানুয়ারি ২০২৭";
+const Q = "?s=cl&p=a&mlu=4&ilr=4";
+const G = "https://chat.whatsapp.com/";
+const PROGRAMS = [
+ ["Class 1", G+"Kw3P4yOt6BPE6vOhCl4DiL"+Q+"&iam=2"],
+ ["Class 2", G+"IVbb9KFsnYQ6zuRNt7WsvZ"+Q+"&iam=2"],
+ ["Class 3", G+"I2mahFoUcCC3AQyfxMPAHz"+Q+"&iam=2"],
+ ["Class 4", G+"Cpv2q5z1qQ4JuTnHX917cK"+Q+"&iam=2"],
+ ["Class 5", G+"JtNJ9GlSK6EFyrEY24qer5"+Q+"&iam=2"],
+ ["Class 6", G+"Ioko4kHYWquCpX7ted4qtO"+Q],
+ ["Class 7", G+"H1UYdFTDYOdBUpEJPglAlK"+Q],
+ ["Class 8", G+"H9BPsOZfd0H6R6EM1UVWQ8"+Q],
+ ["Class 9", G+"HXSVFIUuGkYBehibxYDkJE"+Q+"&iam=2"],
+ ["Class 10", G+"DsIN1vO2YZf91IDXHJeFUq"+Q+"&iam=2"],
+ ["Class 11", G+"HfL3Gow7NkZA2fjChY9vjw"+Q+"&iam=2"],
+ ["Class 12", G+"FcafiZXR6aPAaxj9D7ZQqD"+Q+"&iam=2"],
+ ["BA 1st Year", G+"EJi1pyxWBUD4i2xUbenSNW"+Q+"&iam=2"],
+ ["BA 2nd Year", G+"GgyGVBTFoRd8v9yFp7DZXB"+Q+"&iam=2"],
+ ["BA 3rd Year", G+"LmGUNfwdprv2eNIQkM5MCh"+Q+"&iam=2"],
+ ["BA 4th Year", G+"BWc7vbSkVs31kuNLSbpwJK"+Q+"&iam=2"],
+ ["MA", G+"G3f2frYWSAdKQ5GdYuzjv1"+Q+"&iam=2"],
+ ["Job: NTRCA", G+"BDAOm7BUUQ3Ff9zXFVhPHF"+Q+"&iam=2"],
+ ["Job: Primary", G+"F2ytw7NMwBh03xBsY53t7r"+Q+"&iam=2"],
+ ["Spoken English", G+"GEEyU7CCYrM6mHHfHhCH3l"+Q+"&iam=2"],
+ ["Written English", G+"CDjsqXWpRSI0F4cF9g4a9V"+Q+"&iam=2"],
+ ["Listening", ""],
+ ["Reading", ""]
+];
+
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzEzdD2ZnybQtxfv6iI5O_MqL_wzuU-G-Mlk9QaxN98rGRbsX/exec"; // Google Apps Script web app URL (ডিপ্লয়ের পর বসবে)
+
+/* ---- শিক্ষক এখানে যোগ করবেন (বই, নোট, প্রপার্টি, অফলাইন) ---- */
+const SITE="https://tareqmasum2019-gihub.github.io/g365-school/";
+const MYBOOKS={"Class 1":{n:98,off:5,dir:SITE+"book1/p",name:"English for Today, Class One"},"Class 2":{n:106,off:6,def:3,dir:SITE+"book2/p",name:"English for Today, Class Two"},"Class 3":{n:130,off:6,def:3,dir:SITE+"book3/p",name:"English for Today, Class Three"},"Class 4":{n:98,off:6,def:3,dir:SITE+"book4/p",name:"English for Today, Class Four"},"Class 5":{n:118,off:6,def:3,dir:SITE+"book5/p",name:"English for Today, Class Five"},"Class 6":{n:115,off:5,def:3,dir:SITE+"book6/p",name:"English for Today, Class Six"},"Class 7":{n:122,off:5,def:3,dir:SITE+"book7/p",name:"English for Today, Class Seven"},"Class 8":{n:162,off:5,def:3,dir:SITE+"book8/p",name:"English for Today, Class Eight"},"Class 9":{n:214,off:5,def:3,dir:SITE+"book9/p",name:"English for Today, Classes Nine and Ten"},"Class 10":{n:214,off:5,def:3,dir:SITE+"book9/p",name:"English for Today, Classes Nine and Ten"},"Class 9 Grammar":{n:322,off:5,def:3,sfx:"-g",dir:SITE+"book9g/p",name:"English Grammar and Composition, Classes Nine and Ten"},"Class 10 Grammar":{n:322,off:5,def:3,sfx:"-g",dir:SITE+"book9g/p",name:"English Grammar and Composition, Classes Nine and Ten"},"Class 8 Grammar":{n:250,off:5,def:3,sfx:"-g",dir:SITE+"book8g/p",name:"English Grammar and Composition, Class Eight"},"Class 7 Grammar":{n:210,off:5,def:3,sfx:"-g",dir:SITE+"book7g/p",name:"English Grammar and Composition, Class Seven"},"Class 6 Grammar":{n:122,off:5,def:3,sfx:"-g",dir:SITE+"book6g/p",name:"English Grammar and Composition, Class Six"}}; /* off = সামনের ৫টা পাতা (মলাট/সূচি) আগে থেকেই খোলা; Plan/Control-এর সংখ্যা = বইয়ের নিচের ★ পাতার নম্বর */
+const MYNOTES=[]; /* {c:"Class 1", t:"নোটের নাম", u:"https://…pdf"} — c না দিলে সবার জন্য */
+const MYPROPS=[]; /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
+const MYPRAC=[];  /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
+const SHEET_KEY = "g365-201f7a34066f";
+const $ = id => document.getElementById(id);
+const toEn = s => String(s).replace(/[০-৯]/g, d => "০১২৩৪৫৬৭৮৯".indexOf(d));
+const sel = $("prog");
+const OPEN_N=10; /* Class 1–10 চালু */
+PROGRAMS.forEach((p,i)=>{ const o=document.createElement("option"); o.value=String(i);
+  const isCls=/^Class (\d+)$/.test(p[0]); const open=i<OPEN_N; /* Class 1–10 চালু, বাকিগুলো এপ্রিল থেকে */
+  o.textContent=p[0]+(isCls?"  ·  English 1st & 2nd Paper":"")+(open?"":"  ·  এপ্রিলে শুরু");
+  if(!open) o.disabled=true; sel.appendChild(o); });
+/* ---- প্রিমিয়াম ক্লাস-পিকার (লুকানো select-এর মান সেট করে) ---- */
+(function(){
+  const COL=[["#ff6b6b","#e03131"],["#ffa94d","#e8590c"],["#ffd43b","#f08c00"],["#69db7c","#2f9e44"],["#38d9a9","#0c8599"],["#4dabf7","#1971c2"],["#748ffc","#4263eb"],["#9775fa","#6741d9"],["#e599f7","#ae3ec9"],["#f783ac","#c2255c"]];
+  const OTH=["#8b93a7","#5d6577"];
+  const btn=document.createElement("button"); btn.type="button"; btn.id="progBtn"; btn.className="pickbtn"; btn.setAttribute("aria-haspopup","dialog");
+  const paint=()=>{ const v=sel.value; const p=v===""?null:PROGRAMS[Number(v)];
+    btn.innerHTML='<span class="pv">'+(p?esc(p[0])+(/^Class \d+$/.test(p[0])?'<small>English 1st &amp; 2nd Paper</small>':''):'বেছে নিন<small>ক্লাস বা প্রোগ্রাম ট্যাপ করুন</small>')+'</span><span class="pa">▾</span>'; };
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  sel.style.display="none"; sel.parentNode.insertBefore(btn,sel); sel.addEventListener("change",paint); paint();
+  function close(){ const o=document.getElementById("pkOv"); if(o) o.remove(); document.body.style.overflow=""; }
+  function row(i,open){ const p=PROGRAMS[i], isC=/^Class (\d+)$/.test(p[0]), n=isC?Number(p[0].slice(6)):0;
+    const c=isC?COL[(n-1)%10]:OTH; const b=document.createElement("button"); b.type="button"; b.className="pkR"+(sel.value===String(i)?" sel":""); b.disabled=!open;
+    const short=isC?String(n):(p[0].replace(/[^A-Za-z]/g,"").slice(0,2)||"•");
+    b.innerHTML='<span class="bd" style="background:linear-gradient(145deg,'+c[0]+','+c[1]+');--sh:'+c[1]+'88">'+esc(short)+'</span><span class="nm">'+esc(p[0])+'</span>'+(isC&&open?'<span class="ch">English 1st &amp; 2nd Paper</span>':'')+(!open?'<span class="ch">🔒 এপ্রিলে শুরু</span>':'');
+    if(open) b.addEventListener("click",()=>{ sel.value=String(i); sel.dispatchEvent(new Event("change",{bubbles:true})); btn.classList.remove("bad"); sel.classList.remove("bad"); const e=$("e_prog"); if(e) e.hidden=true; close(); }); return b; }
+  btn.addEventListener("click",()=>{ close(); const ov=document.createElement("div"); ov.id="pkOv"; document.body.style.overflow="hidden";
+    ov.innerHTML='<div id="pkSh" role="dialog" aria-label="ক্লাস বা প্রোগ্রাম"><div id="pkHd"><b>ক্লাস / প্রোগ্রাম বেছে নিন<br><i style="font-size:13px;font-weight:500">ভর্তি চলছে: Class 1–10</i></b><button id="pkX" type="button" aria-label="বন্ধ">✕</button></div><div id="pkLs"></div></div>';
+    document.body.appendChild(ov); const ls=ov.querySelector("#pkLs");
+    ov.addEventListener("click",e=>{ if(e.target===ov) close(); }); ov.querySelector("#pkX").addEventListener("click",close);
+    const g1=document.createElement("div"); g1.className="pkG"; g1.innerHTML='<span class="on">✅ ভর্তি চলমান</span>'; ls.appendChild(g1);
+    for(let i=0;i<PROGRAMS.length;i++){ if(i===OPEN_N){ const g2=document.createElement("div"); g2.className="pkG"; g2.innerHTML='<span class="soon">🔒 এপ্রিল থেকে শুরু</span>'; ls.appendChild(g2); } ls.appendChild(row(i,i<OPEN_N)); }
+    const s=ls.querySelector(".sel"); if(s) setTimeout(()=>s.scrollIntoView({block:"center"}),30); });
+  document.addEventListener("keydown",e=>{ if(e.key==="Escape") close(); });
+})();
+
+$("bk").textContent = BKASH;
+
+function flag(id, bad){ $(id).classList.toggle("bad", bad); if(id==="prog"){ const pb=$("progBtn"); if(pb) pb.classList.toggle("bad",bad); } const e=$("e_"+id); if(e) e.hidden = !bad; return bad; }
+
+const ENNAME=v=>/^[A-Za-z][A-Za-z .,'’\-]*$/.test(v)&&(v.match(/[A-Za-z]/g)||[]).length>=2;
+$("f").addEventListener("submit", ev=>{
+  ev.preventDefault();
+  const name=$("sname").value.trim(), g=$("gname").value.trim(), addr=$("addr").value.trim();
+  const phone = toEn($("phone").value).replace(/[\s-]/g,"");
+  const bads = [
+    flag("sname", !ENNAME(name)), flag("prog", $("prog").value===""), flag("gname", !ENNAME(g)),
+    flag("phone", !/^(\+?88)?01[3-9]\d{8}$/.test(phone)), flag("addr", !addr)
+  ];
+  if(bads.some(Boolean)){ const first=document.querySelector(".bad:not([style*=\"display: none\"])"); if(first){ first.focus(); try{ first.scrollIntoView({block:"center"}); }catch(_){} } return; }
+  const prog = PROGRAMS[Number($("prog").value)];
+  const lines = [
+    "G365 School ভর্তি আবেদন",
+    "শিক্ষার্থীর নাম: "+name,
+    "ক্লাস/প্রোগ্রাম: "+prog[0],
+    $("age").value.trim() ? "বয়স: "+$("age").value.trim() : null,
+    $("school").value.trim() ? "স্কুল/কলেজ: "+$("school").value.trim() : null,
+    "অভিভাবকের নাম: "+g,
+    "WhatsApp নম্বর: "+phone,
+    $("fb").value.trim() ? "Facebook নাম: "+$("fb").value.trim() : null,
+    "ঠিকানা: "+addr,
+    $("trx").value.trim() ? "বিকাশ TrxID: "+$("trx").value.trim() : "বিকাশ TrxID: (পরে দেব)",
+    $("paynum").value.trim() ? "যে নম্বর থেকে বিকাশ: "+$("paynum").value.trim() : null
+  ].filter(Boolean);
+  const text = lines.join("\n");
+  $("msg").value = text;
+  $("doneLead").textContent = name+" এর ("+prog[0]+") ভর্তির জন্য নিচের ধাপগুলো সম্পন্ন করুন।";
+  $("waBtn").onclick = ()=>{ window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(text), "_blank"); };
+  $("grpBtn").hidden = !prog[1];
+  if(prog[1]){ $("grpBtn").href = prog[1]; $("grpBtn").textContent = prog[0]+" এর WhatsApp গ্রুপে যোগ দিন"; }
+  $("formView").hidden = true; $("doneView").hidden = false; window.scrollTo(0,0);
+  const st=$("sendState"); st.hidden=true;
+  if(SHEET_URL){
+    st.hidden=false; st.textContent="আবেদন জমা হচ্ছে…";
+    const body=JSON.stringify({key:SHEET_KEY,name,prog:prog[0],age:$("age").value.trim(),school:$("school").value.trim(),guardian:g,phone,fb:$("fb").value.trim(),addr,trx:$("trx").value.trim(),paynum:$("paynum").value.trim()});
+    fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body})
+      .then(()=>{ st.textContent="✓ আপনার আবেদন শিক্ষকের কাছে জমা হয়েছে। এখন নিচের ধাপগুলো সম্পন্ন করুন।"; })
+      .catch(()=>{ st.textContent="আবেদন সরাসরি জমা হয়নি (ইন্টারনেট সমস্যা)। অনুগ্রহ করে নিচের বার্তাটি WhatsApp-এ পাঠান।"; });
+  }
+});
+
+$("copyBtn").addEventListener("click", async ()=>{
+  const b=$("copyBtn"), t=$("msg");
+  try{ await navigator.clipboard.writeText(t.value); b.textContent="কপি হয়েছে ✓"; }
+  catch(_){ t.focus(); t.select(); b.textContent="উপরের লেখা চেপে ধরে কপি করুন"; }
+});
+$("again").addEventListener("click", ()=>{
+  $("f").reset(); document.querySelectorAll(".bad").forEach(e=>e.classList.remove("bad"));
+  $("copyBtn").textContent="বার্তা কপি করুন";
+  $("doneView").hidden = true; $("formView").hidden = false; window.scrollTo(0,0);
+});
+</script>
+<script type="application/json" id="gdata">__GDATA__</script>
+
+<script>
+/* ===== অভিভাবক পোর্টাল ===== */
+const bnD = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
+/* ⏳ ক্লাস শুরুর কাউন্টডাউন: ১ জানুয়ারি ২০২৭, সকাল ৯টা (ঢাকা) = 03:00 UTC */
+(function(){ const T=Date.UTC(2027,0,1,3,0,0), card=document.getElementById("cdCard"); if(!card) return;
+  function tick(){ let ms=T-Date.now(); if(ms<=0){ card.innerHTML='<div class="cdh">🎉 ক্লাস শুরু হয়েছে!</div>'; card.hidden=false; clearInterval(iv); return; }
+    const s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
+    document.getElementById("cdD").textContent=bnD(d); document.getElementById("cdH").textContent=bnD(h); document.getElementById("cdM").textContent=bnD(m); document.getElementById("cdS").textContent=bnD(x); card.hidden=false; }
+  const iv=setInterval(tick,1000); tick(); })();
+const MON = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+const fmtD = d => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||""); return m? bnD(+m[3])+" "+MON[+m[2]-1]+" "+bnD(m[1]) : (d||""); };
+let GD=null; try{ GD=JSON.parse($("gdata").textContent); }catch(_){ GD=null; }
+/* পুরনো কপি আটকে থাকলে নিজে নতুন সংস্করণ নিয়ে আসে (নতুন ভর্তির ডেটা পেতে) */
+async function freshCheck(){
+  try{ const r=await fetch("version.txt?t="+Date.now(),{cache:"no-store"}); if(!r.ok) return false; const v=(await r.text()).trim();
+    if(!v||!GD||v===String(GD.bid)) return false;
+    let last=""; try{ last=sessionStorage.getItem("g365:rl")||""; }catch(_){}
+    if(last===v) return false;
+    try{ sessionStorage.setItem("g365:rl",v); }catch(_){}
+    location.replace(location.pathname+"?v="+encodeURIComponent(v)+location.hash); return true; }catch(_){ return false; }
+}
+freshCheck();
+const b64=u8=>btoa(String.fromCharCode(...u8)), unb64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function sha16(str){ const h=new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(str))); return Array.from(h.slice(0,8)).map(x=>x.toString(16).padStart(2,"0")).join(""); }
+async function decRec(rec,idstr,phone){
+  try{
+    const km=await crypto.subtle.importKey("raw",new TextEncoder().encode(idstr+"|"+phone),"PBKDF2",false,["deriveKey"]);
+    const key=await crypto.subtle.deriveKey({name:"PBKDF2",salt:unb64(rec.s),iterations:GD.it,hash:"SHA-256"},km,{name:"AES-GCM",length:256},false,["decrypt"]);
+    const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:unb64(rec.i)},key,unb64(rec.c));
+    return JSON.parse(new TextDecoder().decode(pt));
+  }catch(_){ return null; }
+}
+async function openRecord(id,phone){
+  if(!GD||!GD.rec) return null;
+  const rec=GD.rec[await sha16("g365|"+id)]; if(!rec) return null;
+  return decRec(rec,id,phone);
+}
+/* একই নম্বরে একাধিক সন্তান: ওই নম্বরের সব ছাত্রছাত্রীর রেকর্ড */
+let G365KIDS=[];
+async function kidsOf(ph){
+  const rec=GD&&GD.ph&&GD.ph[await sha16("g365ph|"+ph)]; if(!rec) return [];
+  const o=await decRec(rec,"PH",ph); if(!o||!o.ids) return [];
+  const out=[]; for(const id of o.ids){ const r=await openRecord(id,ph); if(r) out.push(r); }
+  return out.sort((a,b)=>String(a.id).localeCompare(String(b.id),undefined,{numeric:true}));
+}
+function el(tag,attrs,...kids){ const e=document.createElement(tag); for(const k in (attrs||{})){ if(k==="class") e.className=attrs[k]; else if(k.startsWith("on")) e.addEventListener(k.slice(2),attrs[k]); else e.setAttribute(k,attrs[k]); } kids.flat().forEach(c=>{ if(c==null||c===false) return; e.append(c.nodeType?c:document.createTextNode(String(c))); }); return e; }
+const pct=e=>{ const t=(e.c||0)+(e.i||0); return (e.c!=null&&t>0)?Math.round(100*e.c/t):null; };
+function chart(points){
+  const W=300,H=120,pad=32; const n=points.length; const ns="http://www.w3.org/2000/svg";
+  const svg=document.createElementNS(ns,"svg"); svg.setAttribute("viewBox","0 0 "+W+" "+H); svg.setAttribute("width","100%"); svg.setAttribute("role","img"); svg.setAttribute("aria-label","সঠিক উত্তরের শতাংশের ধারা");
+  const X=i=>n===1?W/2:pad+i*(W-2*pad)/(n-1), Y=v=>H-pad-(v/100)*(H-2*pad);
+  [0,50,100].forEach(g=>{ const l=document.createElementNS(ns,"line"); l.setAttribute("x1",pad); l.setAttribute("x2",W-pad); l.setAttribute("y1",Y(g)); l.setAttribute("y2",Y(g)); l.setAttribute("stroke","#9993"); svg.append(l); });
+  const pl=document.createElementNS(ns,"polyline"); pl.setAttribute("fill","none"); pl.setAttribute("stroke","#f2b705"); pl.setAttribute("stroke-width","3"); pl.setAttribute("points",points.map((p,i)=>X(i)+","+Y(p.v)).join(" ")); svg.append(pl);
+  points.forEach((p,i)=>{ const c=document.createElementNS(ns,"circle"); c.setAttribute("cx",X(i)); c.setAttribute("cy",Y(p.v)); c.setAttribute("r","5"); c.setAttribute("fill","#16254f"); c.setAttribute("stroke","#f2b705"); c.setAttribute("stroke-width","2"); svg.append(c);
+    const t=document.createElementNS(ns,"text"); t.setAttribute("x",X(i)); t.setAttribute("y",Y(p.v)-9); t.setAttribute("text-anchor","middle"); t.setAttribute("font-size","11"); t.setAttribute("fill","currentColor"); t.textContent=bnD(p.v)+"%"; svg.append(t); });
+  return svg;
+}
+
+function loadLive(prog,box,cb){
+  if(!SHEET_URL){ if(cb) cb(0); return; }
+  fetch(SHEET_URL+"?live=1&t="+Date.now()).then(x=>x.json()).then(list=>{
+    if(!Array.isArray(list)) return;
+    const mine=list.filter(x=>/^https:\/\//.test(x.u||"") && (!x.c || /^(সব|all)/i.test(x.c) || x.c.toLowerCase()===String(prog).toLowerCase())).slice(-3).reverse();
+    mine.forEach(x=>{
+      box.append(el("div",{class:"card",style:"border:2px solid #15803d"},el("b",{},"🎯 লাইভ ক্লাস (Kahoot)"),
+        x.w?el("div",{class:"note",style:"margin-top:4px"},"🕒 "+x.w):"",
+        x.n?el("div",{style:"margin-top:4px;white-space:pre-wrap"},x.n):"",
+        el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ Kahoot ক্লাসে যোগ দাও")));
+    });
+    if(cb) cb(mine.length);
+  }).catch(()=>{ if(cb) cb(0); });
+}
+
+function stuClsOk(it,prog){ return !it.c || String(it.c).toLowerCase()===String(prog).toLowerCase() || /^(সব|all)/i.test(it.c); }
+function emptyCard(icon,title,txt){ return el("div",{class:"card emp"},el("div",{class:"ei"},icon),el("b",{},title),el("div",{class:"note"},txt)); }
+function fileList(arr,prog,icon,emptyIc,emptyT,emptyTxt){
+  const L=arr.filter(x=>stuClsOk(x,prog)&&/^https:\/\//.test(x.u||"")); const box=el("div",{});
+  if(!L.length){ box.append(emptyCard(emptyIc,emptyT,emptyTxt)); return box; }
+  L.forEach(x=>box.append(el("a",{class:"fl",href:x.u,target:"_blank",rel:"noopener"},el("div",{class:"fi"},icon),el("div",{style:"flex:1;min-width:0"},el("b",{},x.t),x.d?el("small",{},x.d):null),el("div",{style:"font-size:20px"},"⬇")))); return box; }
+let CTL=null;
+function ctlLim(prog,N){ const raw=CTL&&CTL.o?CTL.o[String(prog).toLowerCase().replace(/\s+/g," ").trim()]:undefined; const v=(raw===undefined||raw===null||raw==="")?NaN:Number(raw); const B=MYBOOKS[prog], off=(B&&B.off)||0; if(isNaN(v)||v<0) return (B&&B.def)?Math.min(N,B.def+off):N; return Math.max(1,Math.min(N,Math.max(3,Math.floor(v))+off)); }
+async function loadCtl(id){
+  const ck="g365:ctl:"+id; CTL=null;
+  if(SHEET_URL){
+    try{
+      const ac=new AbortController(), tm=setTimeout(()=>ac.abort(),5000);
+      const j=await fetch(SHEET_URL+"?ctl=1&id="+encodeURIComponent(id)+"&t="+Date.now(),{signal:ac.signal}).then(x=>x.json()); clearTimeout(tm);
+      if(j&&typeof j==="object"&&j.o&&typeof j.o==="object"){ CTL={o:j.o,d:(j.d&&typeof j.d==="object")?j.d:{},s:j.s==="blocked"?"blocked":"ok"}; try{ localStorage.setItem(ck,JSON.stringify(CTL)); }catch(_){} return CTL; }
+    }catch(_){}
+  }
+  try{ const c=JSON.parse(localStorage.getItem(ck)||"null"); if(c&&c.o) CTL=c; }catch(_){}
+  return CTL;
+}
+
+/* ===== My Class: শিক্ষকের ড্যাশবোর্ডের মতো ফোল্ডার ===== */
+const U1SETS=[
+ ["Lesson 1: Good Morning (1)",["Good morning.","How are you?","I am fine.","Thank you."]],
+ ["Lesson 2: Good Morning (2)",["Good morning, students.","Good morning, teacher.","Good morning, Tuly."]],
+ ["Lesson 3: How Are You? (1)",["Hello, Raju.","How are you?","I am fine. Thank you. And you?","Fine, thanks."]],
+ ["Lesson 4: How Are You? (2)",["Hello, Rita. How are you?","I am fine too. Thanks.","Thank you. And you?"]],
+ ["Lesson 5: Goodbye",["Goodbye, students. It's time to go.","Goodbye, teacher.","Bye, Ranu.","Bye bye, Robi."]],
+ ["Lesson 6: Two Little Blackbirds",["Two little blackbirds","Sitting on a wall.","One called Peter, One called Paul.","Fly away, Peter. Fly away, Paul.","Goodbye, Peter, Goodbye, Paul."]]
+];
+function u1Days(){ const days=[]; U1SETS.forEach(([t,items])=>{ for(let i=0;i<items.length;){ const k=(items.length-i===3)?3:2; days.push({t,items:items.slice(i,i+k)}); i+=k; } }); return days; }
+function classPane(prog,sid){
+  const m=/^Class (\d+)$/.exec(prog), n=m?+m[1]:0, root=el("div",{});
+  const ck=String(prog).toLowerCase().replace(/\s+/g," ").trim();
+  const dInfo=CTL&&CTL.d?CTL.d[ck]:null;
+  const bookPaneEl=MYBOOKS[prog]?bookPane(prog,sid):null, grPaneEl=MYBOOKS[prog+" Grammar"]?bookPane(prog+" Grammar",sid):null;
+  const folders=[["Book","📖",bookPaneEl?1:0],...(grPaneEl?[["Grammar Book","📘",1]]:[]),["Vocabulary","📁",0],["Sentence","📁",n===1?1:0],["Listening","🎧",0],["Speaking","🗣️",0],["Reading","📚",0],["Revision","🔁",0],["Translation","🌐",0],["Spelling & Dictation","🔡",0],["Phrases","🔗",0],["Sentence Patterns","🧩",0]];
+  if(n>=1&&n<=3) folders.push(["Phonics","🔊",0],["Handwriting","✏️",0]);
+  const hue=i=>"hsl("+Math.round((i*7+3)*360/24)+" 55% 28%)";
+  const grid=el("div",{}), view=el("div",{hidden:""});
+  const back=(t)=>el("div",{style:"display:flex;align-items:center;gap:10px;margin:4px 0 10px"},el("button",{type:"button",class:"btn ghost",style:"flex:none;min-height:40px;margin:0;padding:0 12px",onclick:showGrid},"← Back"),el("b",{style:"font-size:19px"},"📂 "+t));
+  function showGrid(){ view.hidden=true; grid.hidden=false; window.scrollTo(0,0); }
+  function open(name){
+    grid.hidden=true; view.hidden=false; view.replaceChildren(back(name)); window.scrollTo(0,0);
+    if(name==="Grammar Book"){ view.append(grPaneEl); if(grPaneEl.goLast) setTimeout(()=>grPaneEl.goLast(),30); return; }
+    if(name==="Book"){ view.append(bookPaneEl); if(bookPaneEl.goLast) setTimeout(()=>bookPaneEl.goLast(),30); return; }
+    if(name==="Sentence"){
+      const days=u1Days(), cur=dInfo&&!dInfo.man?dInfo.n:days.length;
+      const dt=dInfo&&dInfo.t?String(dInfo.t).split("-"):null, nxt=dt&&dt.length===3?bnD(Number(dt[2]))+" "+MON[Number(dt[1])-1]:"";
+      view.append(el("p",{class:"note",style:"margin:0 0 8px"},cur<1?"ক্লাস শুরু হলে প্রতিদিন একটা করে সেট খুলবে।":"আজ পর্যন্ত খোলা সেট: Day "+bnD(Math.min(cur,days.length))+"। আগের সব সেট আবার পড়তে পারবে।"));
+      days.forEach((d,i)=>{ if(i<cur) view.append(el("div",{class:"card",style:"margin:8px 0"},el("div",{class:"note"},"Day "+bnD(i+1)+" · "+d.t),el("div",{style:"font-size:18px;line-height:1.6;margin-top:4px"},d.items.map(x=>el("div",{},"• "+x))))); });
+      if(cur<days.length) view.append(el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:30px"},"🔒"),el("b",{},"পরের সেটগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},nxt?"পরের সেট খুলবে "+nxt+" সকাল ৬টায়।":"প্রতিদিন নতুন সেট খুলবে।")));
+      return;
+    }
+    view.append(emptyCard("🔒",name+" — শিগগিরই আসছে","এই ফোল্ডারের কাজ সাজানো হচ্ছে। শিক্ষক চালু করলে এখানে দেখা যাবে।"));
+  }
+  const g=el("div",{class:"cgrid"});
+  folders.forEach(([nm,ic,on],i)=>g.append(el("button",{type:"button",class:on?"":"soon",style:"background:"+hue(i),onclick:()=>{ if(on) open(nm); }},el("span",{},el("span",{class:"ic"},ic),nm),el("small",{},on?"Open":"Soon"))));
+  grid.append(el("h2",{style:"margin:6px 0"},"📂 "+prog),g);
+  root.append(grid,view);
+  root.goLast=()=>{ if(!view.hidden&&bookPaneEl&&view.contains(bookPaneEl)&&bookPaneEl.goLast) bookPaneEl.goLast(); };
+  return root;
+}
+function dayNote(prog,LIM0){ const B0=MYBOOKS[prog], LIM=LIM0-((B0&&B0.off)||0);
+  const k=String(prog).toLowerCase().replace(/\s+/g," ").trim(), d=CTL&&CTL.d?CTL.d[k]:null;
+  const MB=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
+  let t=d&&d.t?String(d.t).split("-"):null; const dt=t&&t.length===3?bnD(Number(t[2]))+" "+MB[Number(t[1])-1]:"";
+  if(d&&!d.man){
+    if(!d.n) return "নমুনা: বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। ২ ও ৩ নম্বর পাতায় 🔊 বাটন চাপলে শুনতে পাবে আর ছবি নড়বে। ক্লাস শুরু হলে"+(dt?" ("+dt+")":"")+" প্রতিদিন একটু একটু করে নতুন পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করো।";
+    return "আজ Day "+bnD(d.n)+" · বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। "+(dt?"পরের পাতা খুলবে "+dt+" সকাল ৬টায়। ":"")+"আগের সব পাতা আবার পড়তে পারবে।";
+  }
+  return "আজ বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবে।";
+}
+/* 🎬 নমুনা অ্যানিমেশন (Unit 1, পাতা ★২ ও ★৩): বলার সময় লাইন লাল, শিক্ষক/ছাত্র নড়ে */
+const AN_PW=907, AN_PH=1188, AN_HOT={
+    7:[{x:.12,y:.43,w:.44,h:.13,s:[{a:"c_t0_v2",hl:["L1a"],mv:["tA"]},{a:"c_k0_v2",hl:["L1b"],mv:["sA"]},{a:"c_t1_v2",hl:["L2a"],mv:["tA"]},{a:"c_k1_v2",hl:["L2b"],mv:["sA"]},{a:"c_t2_v2",hl:["L3"],mv:["tA"]},{a:"c_k2_v2",hl:["L4"],mv:["sA"]}]},
+       {x:.105,y:.62,w:.815,h:.31,s:[{a:"t_gm_v2",hl:["bT"],mv:["tC"]},{a:"k_gm_v2",hl:["bK"],mv:["sC"]}]}],
+    8:[{x:.10,y:.20,w:.79,h:.365,s:[{a:"t_gm_v2",hl:["d1"],mv:["tD"]},{a:"g_gm_v2",hl:["d3"],mv:["sD"]},{a:"t_gm_v2",hl:["d2"],mv:["tD"]},{a:"b_gm_v2",hl:["d4"],mv:["sD"]}]},
+       {x:.08,y:.655,w:.74,h:.245,s:[{a:"g_gm_v2",hl:["eg"],mv:["gE"]},{a:"b_gm_v2",hl:["eb"],mv:["bE"]}]}]
+  }, AN_CFG={7:{
+    hl:{L1a:{k:"line",x:127,y:520,w:144,h:28},L1b:{k:"line",x:271,y:520,w:143,h:28},L2a:{k:"line",x:128,y:555,w:132,h:28},L2b:{k:"line",x:260,y:555,w:132,h:28},L3:{k:"line",x:128,y:589,w:192,h:29},L4:{k:"line",x:128,y:624,w:192,h:29},
+        bT:{k:"bub",x:268,y:745,w:164,h:67},bK:{k:"bub",x:498,y:745,w:161,h:67}},
+    mv:{tA:{x:420,y:232,w:105,h:204,a:"t"},sA:{x:524,y:232,w:286,h:204,a:"k"},tC:{x:95,y:772,w:240,h:333,a:"t",cp:[[0,0],[163,0],[163,80],[240,80],[240,333],[0,333]]},sC:{x:435,y:852,w:340,h:253,a:"k"}}},
+  8:{hl:{d1:{k:"bub",x:277,y:249,w:157,h:63},d2:{k:"bub",x:289,y:426,w:154,h:63},d3:{k:"bub",x:428,y:326,w:157,h:61},d4:{k:"bub",x:598,y:259,w:152,h:59},
+         eg:{k:"bub",x:301,y:791,w:150,h:59},eb:{k:"bub",x:487,y:810,w:156,h:54}},
+    mv:{tD:{x:100,y:312,w:170,h:360,a:"t"},
+        sD:{x:440,y:398,w:335,h:274,a:"k",cp:[[0,0],[65,0],[65,49],[130,49],[130,0],[250,0],[250,32],[295,32],[295,0],[335,0],[335,274],[0,274]]},
+        gE:{x:205,y:870,w:130,h:235,a:"t",cp:[[0,0],[95,0],[95,27],[130,27],[130,235],[0,235]]},
+        bE:{x:600,y:845,w:145,h:260,a:"t",cp:[[55,0],[145,0],[145,260],[0,260],[0,65],[55,65]]}}}};
+const AN_ALL={"Class 1":{hot:AN_HOT,cfg:AN_CFG},"Class 2":{hot:{7:[{x:.135,y:.705,w:.675,h:.216,s:[{a:"c2p1_f0_v2",hl:["F1"],mv:["gG"]},{a:"c2p1_a0_v2",hl:["A1"],mv:["bB"]},{a:"c2p1_f1_v2",hl:["F2"],mv:["gG"]},{a:"c2p1_a1_v2",hl:["A2a","A2b"],mv:["bB"]},{a:"c2p1_f2_v2",hl:["F3"],mv:["gG"]},{a:"c2p1_a2_v2",hl:["A3"],mv:["bB"]}]}]},cfg:{7:{
+    hl:{F1:{k:"line",x:128,y:843,w:605,h:32},A1:{k:"line",x:128,y:879,w:517,h:32},F2:{k:"line",x:128,y:915,w:555,h:32},A2a:{k:"line",x:128,y:952,w:392,h:32},A2b:{k:"line",x:218,y:988,w:212,h:32},F3:{k:"line",x:128,y:1024,w:290,h:32},A3:{k:"line",x:128,y:1060,w:412,h:32}},
+    mv:{gG:{x:688,y:948,w:150,h:152,a:"t"},bB:{x:546,y:942,w:144,h:166,a:"t"}}}}},"Class 3":{hot:{7:[{x:.07,y:.695,w:.63,h:.2,s:[{a:"c3p1_f0_v2",hl:["F1"],mv:["gS"]},{a:"c3p1_a0_v2",hl:["A1"],mv:["bS"]},{a:"c3p1_f1_v2",hl:["F2"],mv:["gS"]},{a:"c3p1_a1_v2",hl:["A2"],mv:["bS"]},{a:"c3p1_f2_v2",hl:["F3"],mv:["gS"]}]}]},cfg:{7:{
+    hl:{F1:{k:"line",x:74,y:829,w:550,h:36},A1:{k:"line",x:74,y:877,w:547,h:36},F2:{k:"line",x:74,y:925,w:275,h:36},A2:{k:"line",x:74,y:973,w:472,h:36},F3:{k:"line",x:74,y:1024,w:287,h:36}},
+    mv:{gS:{x:310,y:388,w:127,h:392,a:"t",cp:[[43,2],[83,0],[98,25],[102,59],[109,85],[110,125],[113,152],[117,219],[125,285],[127,325],[127,392],[25,392],[29,352],[33,325],[9,302],[0,172],[2,132],[15,105],[22,59],[17,25]]},
+        bS:{x:505,y:370,w:182,h:423,a:"t",cp:[[68,10],[102,0],[145,7],[148,50],[128,77],[155,93],[165,150],[182,190],[182,277],[162,290],[155,317],[148,370],[145,423],[55,423],[65,390],[92,377],[88,290],[74,283],[74,200],[68,170],[42,160],[18,133],[5,113],[0,85],[28,93],[48,113],[74,127],[68,70],[70,43]]}}}}}};
+let AN_CUR=null;
+function anCue(c,on,AN){ if(!c) return; (c.hl||[]).concat(c.mv||[]).forEach(id=>{ (AN[id]||[]).forEach(e=>e.classList.toggle("on",on)); }); }
+function anStop(){ if(AN_CUR){ AN_CUR.stop=true; try{ AN_CUR.a.pause(); }catch(_){} anCue(AN_CUR.cue,false,AN_CUR.AN); AN_CUR.btn.classList.remove("on"); AN_CUR=null; } }
+function anSay(seq,btn,AN){
+  if(AN_CUR&&AN_CUR.btn===btn){ anStop(); return; }
+  anStop(); const me={stop:false,btn:btn,a:null,AN:AN,cue:null}; AN_CUR=me; btn.classList.add("on"); let k=0;
+  const end=()=>{ anCue(me.cue,false,AN); me.cue=null; btn.classList.remove("on"); if(AN_CUR===me) AN_CUR=null; };
+  const next=()=>{ anCue(me.cue,false,AN); me.cue=null; if(me.stop) return; if(k>=seq.length){ end(); return; }
+    const it=seq[k++]; me.cue=it; const a=new Audio(SITE+"audio/"+it.a+".mp3"); me.a=a;
+    a.onended=()=>{ anCue(me.cue,false,AN); me.cue=null; setTimeout(next,250); }; a.onerror=end;
+    anCue(me.cue,true,AN); const pr=a.play(); if(pr&&pr.catch) pr.catch(end); };
+  next();
+}
+const REWARDS={5:["🌹","A rose for you! Congratulations!","তোমার জন্য একটা গোলাপ! অভিনন্দন!"],10:["🌟","Wow! You are the best!","বাহ! তুমিই সেরা!"],15:["🌼","Beautiful! Your English is blooming!","সুন্দর! তোমার ইংরেজি ফুলের মতো ফুটছে!"],20:["🎉","Hooray! Twenty times!","হুররে! বিশ বার!"],25:["🦜","You speak like a parrot! Keep going!","তুমি টিয়ার মতো বলছ! চালিয়ে যাও!"],30:["🌻","You make the class sunny!","তোমার জন্য ক্লাস আলোয় ভরে গেল!"],35:["🚲","Zoom! You are learning fast!","ঝড়ের গতিতে শিখছ!"],40:["🍀","Lucky me! I have a smart friend!","আমি ভাগ্যবান! আমার এমন বুদ্ধিমান বন্ধু আছে!"],45:["🎶","Listen and repeat! You sing English!","শোনো আর বলো! তুমি ইংরেজিতে গান গাইছ!"],50:["🏆","Fifty! You are a champion!","পঞ্চাশ! তুমি চ্যাম্পিয়ন!"],55:["🪁","Fly high! Nothing can stop you!","উঁচুতে ওড়ো! তোমাকে কেউ থামাতে পারবে না!"],60:["🌈","Magic! Your voice is like a rainbow!","জাদু! তোমার কণ্ঠ রংধনুর মতো!"],65:["🐯","Brave and strong! Say it again!","সাহসী আর শক্ত! আবার বলো!"],70:["🍰","Sweet! Seventy times sweet!","মিষ্টি! সত্তর বার মিষ্টি!"],75:["👑","Three quarters done! You are a king/queen!","তিন ভাগের তিন ভাগ শেষ! তুমি রাজা/রানি!"],80:["🚀","Rocket! Your English is going up!","রকেট! তোমার ইংরেজি আকাশে উঠছে!"],85:["💐","A bouquet of flowers for you!","তোমার জন্য এক গুচ্ছ ফুল!"],90:["🔥","Ten more! You can do it!","আর মাত্র দশ! তুমি পারবে!"],95:["🏅","Five more! Be proud of yourself!","আর পাঁচ! নিজের ওপর গর্ব করো!"],100:["🎓","One hundred! I am proud of you! You are a super learner!","একশো! আমি তোমার জন্য গর্বিত! তুমি সেরা শিক্ষার্থী!"]};
+let RW_T=null;
+function pcGet(sid){ try{ return JSON.parse(localStorage.getItem("g365:pcnt:"+sid)||"{}"); }catch(_){ return {}; } }
+function pcAdd(sid,key){ const o=pcGet(sid); o[key]=(o[key]||0)+1; try{ localStorage.setItem("g365:pcnt:"+sid,JSON.stringify(o)); }catch(_){} return o[key]; }
+function showReward(n){
+  const r=REWARDS[n]; if(!r) return;
+  let w=document.getElementById("rwd"); if(w) w.remove();
+  w=el("div",{id:"rwd",class:"rwd"},el("div",{class:"rwE"},r[0]),el("div",{class:"rwN"},bnD(n)+" বার!"),el("div",{class:"rwT"},r[1]),el("div",{class:"rwB"},r[2]));
+  if(n===100||n===50){ for(let i=0;i<14;i++){ const c=el("span",{class:"rwC",style:"left:"+(4+i*7)+"%;animation-delay:"+(i*0.12)+"s"},["🌸","⭐","🎈","🌼","✨"][i%5]); w.append(c); } }
+  document.body.append(w); w.addEventListener("click",()=>w.remove());
+  clearTimeout(RW_T); RW_T=setTimeout(()=>{ w.classList.add("out"); setTimeout(()=>w.remove(),500); },n>=50?5200:3600);
+}
+let PC_CACHE=null;
+function playCounts(){ if(!PC_CACHE) PC_CACHE=fetch(SHEET_URL+"?pc=1").then(r=>r.json()).then(j=>(j&&j.c)||{}).catch(()=>({})); return PC_CACHE; }
+function logPlay(key,badge,sid,prog){
+  const q=u=>encodeURIComponent(u);
+  fetch(SHEET_URL+"?play=1&k="+q(key)+"&id="+q(sid)+"&pr="+q(prog)).catch(()=>{});
+}
+/* 🧩 Grammar Quiz — পাতার ওপরের ছোট বাটন থেকে খোলে */
+const GQ_DATA={"Class 3":{7:{title:"Grammar Quiz · Hello",pos:"right:5%;top:17.2%",qs:[
+ {q:"What's your name?",b:"What is the full form of What's?",o:["What is","What was","What has"],a:0,s:"gq1q_v1",oa:["gq1o0_v1","gq1o1_v1","gq1o2_v1"],w:"What's = What is. The letter i of 'is' is dropped and ( ' ) takes its place."},
+ {q:"What is your name?",b:"Which is the correct short form?",o:["What's your name?","Whats your name?","What'is your name?"],a:0,s:"gq2q_v1",oa:["gq2o0_v1","gq2o1_v1","gq2o2_v1"],w:"Drop the i of 'is' and put ( ' ): What + 's = What's. 'Whats' without ( ' ) is wrong."},
+ {q:"( ' )",b:"This sign is called an apostrophe. What does it show?",o:["Some letters are missing","A new word is added","A question is asked"],a:0,s:"gq3q_v1",oa:["gq3o0_v1","gq3o1_v1","gq3o2_v1"],w:"Right! When the i of 'is' or the a of 'am' is dropped, ( ' ) takes its place."},
+ {q:"My name's Sanjoy.",b:"What does name's mean here?",o:["name is","names","name am"],a:0,s:"gq4q_v1",oa:["gq4o0_v1","gq4o1_v1","gq4o2_v1"],w:"name's = name is. My name's Sanjoy = My name is Sanjoy."},
+ {q:"My name is Sanjoy.",b:"Which is the correct short form?",o:["My name's Sanjoy.","My names Sanjoy.","My name' is Sanjoy."],a:0,s:"gq5q_v1",oa:["gq5o0_v1","gq5o1_v1","gq5o2_v1"],w:"name is → name's. Do not forget ( ' ): names and name's are not the same."},
+ {q:"I'm good, thanks.",b:"What is the full form of I'm?",o:["I am","I is","I are"],a:0,s:"gq6q_v1",oa:["gq6o0_v1","gq6o1_v1","gq6o2_v1"],w:"I'm = I am. The letter a of 'am' is dropped."},
+ {q:"I am also good.",b:"Which is the correct short form?",o:["I'm also good.","Im also good.","I'am also good."],a:0,s:"gq7q_v1",oa:["gq7o0_v1","gq7o1_v1","gq7o2_v1"],w:"I + am → I'm. Drop a, put ( ' ), keep m."},
+ {q:"I am → I'm",b:"Which letter is dropped in I'm?",o:["a","m","I"],a:0,s:"gq8q_v1",oa:["gq8o0_v1","gq8o1_v1","gq8o2_v1"],w:"The letter a is dropped from 'am'. ( ' ) takes its place and m stays."},
+ {q:"Fatiha: What's your name?\nSanjoy: My ____ Sanjoy.",b:"Choose the correct word for the blank.",o:["name's","names","name'"],a:0,s:"gq9q_v1",oa:["gq9o0_v1","gq9o1_v1","gq9o2_v1"],w:"My name's Sanjoy = My name is Sanjoy."},
+ {q:"What's your name?",b:"What is the meaning in Bangla?",o:["তোমার নাম কী?","তুমি কেমন আছ?","তুমি কোথায় থাকো?"],a:0,s:"gq10q_v1",oa:["gq10o0_v1","gq10o1_v1","gq10o2_v1"],w:"What's your name? = What is your name? = তোমার নাম কী?"}
+]}}};
+function gqOpen(cfg){
+  const bn=n=>String(n);
+  const E=(t,s,x)=>{ const e=document.createElement(t); if(s) e.style.cssText=s; if(x!=null) e.textContent=x; return e; };
+  const old=document.getElementById("gqOv"); if(old) old.remove();
+  const ov=E("div","position:fixed;inset:0;z-index:300;background:#0b1330ee;display:flex;align-items:center;justify-content:center;padding:12px;font-family:inherit"); ov.id="gqOv";
+  const card=E("div","background:#fff;color:#111;border-radius:20px;width:100%;max-width:440px;max-height:92vh;overflow:auto;padding:16px;box-sizing:border-box;box-shadow:0 10px 40px #0008");
+  ov.append(card); document.body.append(ov);
+  const shuf=a=>{ a=a.slice(); for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; } return a; };
+  const close=()=>{ stopA(); ov.remove(); };
+  const BASE=(typeof SITE!=="undefined"?SITE:"")+"audio/";
+  let gA=null, gB=null;
+  function stopA(){ if(gA){ try{ gA.pause(); }catch(_){} gA=null; } if(gB){ gB.classList.remove("on"); gB.style.background="#ede9fe"; gB=null; } }
+  function snd(name){ const b=E("button","flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#ede9fe;font-size:20px;cursor:pointer;margin-left:8px","🔊"); b.setAttribute("aria-label","Listen");
+    b.onclick=e=>{ e.stopPropagation(); if(gB===b){ stopA(); return; } stopA(); const a=new Audio(BASE+name+".mp3"); gA=a; gB=b; b.style.background="#c4b5fd"; a.onended=()=>{ if(gA===a) stopA(); }; a.onerror=()=>{ if(gA===a) stopA(); }; const p=a.play(); if(p&&p.catch) p.catch(()=>{ if(gA===a) stopA(); }); }; return b; }
+  let qi=0, score=0, order=[];
+  function start(){ qi=0; score=0; order=cfg.qs.map((_,i)=>i); show(); }
+  function head(){ const r=E("div","display:flex;justify-content:space-between;align-items:center;margin-bottom:8px");
+    r.append(E("b","font-size:16px","🧩 "+cfg.title)); const x=E("button","border:0;background:#eee;border-radius:99px;width:36px;height:36px;font-size:18px;cursor:pointer","✕"); x.onclick=close; r.append(x); return r; }
+  function show(){
+    card.replaceChildren(head());
+    if(qi>=order.length) return end();
+    const Q=cfg.qs[order[qi]];
+    const bar=E("div","height:10px;background:#eee;border-radius:99px;overflow:hidden;margin:4px 0 6px"); bar.append(E("div","height:100%;background:#16a34a;width:"+(100*qi/order.length)+"%"));
+    card.append(bar,E("div","font-size:13px;color:#666;margin-bottom:8px","Question "+bn(qi+1)+" / "+bn(order.length)+" · Correct: "+bn(score)));
+    { const row=E("div","display:flex;align-items:center;margin-bottom:8px"); const qb=E("div","flex:1;background:#fff7e0;border:2px dashed #f59e0b;border-radius:14px;padding:12px;font-size:22px;font-weight:700;text-align:center;white-space:pre-line",Q.q); row.append(qb); if(Q.s) row.append(snd(Q.s)); card.append(row); }
+    card.append(E("div","font-size:16px;font-weight:600;margin:6px 0 10px",Q.b));
+    stopA(); const idx=shuf(Q.o.map((_,i)=>i)), btns=[]; let locked=false;
+    const fb=E("div","margin-top:10px"); 
+    idx.forEach(k=>{ const bt=E("button","display:block;width:100%;text-align:left;min-height:50px;font-size:18px;font-weight:600;padding:10px 14px;margin:8px 0;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer",Q.o[k]); btns.push([bt,k]);
+      bt.onclick=()=>{ if(locked) return; locked=true; const ok=k===Q.a; if(ok) score++;
+        btns.forEach(([b2,k2])=>{ b2.disabled=true; if(k2===Q.a){ b2.style.background="#dcfce7"; b2.style.borderColor="#16a34a"; } else if(b2===bt&&!ok){ b2.style.background="#fee2e2"; b2.style.borderColor="#dc2626"; } });
+        fb.append(E("div","font-size:20px;font-weight:800;color:"+(ok?"#16a34a":"#dc2626"),ok?"✅ Correct! Well done!":"❌ Not quite. The answer is: "+Q.o[Q.a]),E("div","font-size:15px;background:#f1f5f9;border-radius:12px;padding:10px;margin:8px 0;line-height:1.5",Q.w));
+        const nx=E("button","width:100%;min-height:50px;font-size:17px;font-weight:700;border:0;border-radius:14px;background:#f2b705;color:#241a00;cursor:pointer",qi+1>=order.length?"🏁 See your score":"Next ›"); nx.onclick=()=>{ qi++; show(); }; fb.append(nx); setTimeout(()=>nx.scrollIntoView({block:"nearest",behavior:"smooth"}),50); };
+      { const row=E("div","display:flex;align-items:center"); bt.style.flex="1"; bt.style.margin="8px 0"; row.append(bt); if(Q.oa) row.append(snd(Q.oa[k])); card.append(row); } });
+    card.append(fb);
+  }
+  function end(){
+    card.replaceChildren(head()); const n=order.length, p=score/n;
+    const em=p===1?"🏆":p>=.8?"🌟":p>=.5?"👍":"💪";
+    card.append(E("div","font-size:64px;text-align:center;margin-top:8px",em),E("div","font-size:26px;font-weight:800;text-align:center;margin:6px 0",bn(score)+" / "+bn(n)),
+      E("div","font-size:17px;text-align:center;margin-bottom:12px",p===1?"Perfect! You know What's, name's and I'm now.":p>=.8?"Very good! A little more practice and you will get all right.":p>=.5?"Good try! Play again to do even better.":"No problem! Play again and you will learn it."));
+    const a=E("button","width:100%;min-height:50px;font-size:17px;font-weight:700;border:0;border-radius:14px;background:#f2b705;color:#241a00;cursor:pointer;margin-top:6px","🔁 Play again"); a.onclick=()=>{ order=shuf(cfg.qs.map((_,i)=>i)); qi=0; score=0; show(); };
+    const c=E("button","width:100%;min-height:50px;font-size:17px;font-weight:600;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer;margin-top:8px","Close"); c.onclick=close;
+    card.append(a,c);
+  }
+  start();
+}
+function gqAttach(boxes,cls,lim){
+  const D=GQ_DATA[cls]; if(!D) return;
+  Object.keys(D).forEach(pg=>{ pg=Number(pg); const bx=boxes[pg-1]; if(!bx||(lim&&pg>lim)||bx.querySelector(".gqBtn")) return;
+    const b=document.createElement("button"); b.type="button"; b.className="gqBtn"; b.textContent="🧩 Grammar Quiz";
+    b.style.cssText="position:absolute;"+(D[pg].pos||"right:8px;top:8px")+";z-index:5;border:0;border-radius:99px;background:#7c3aed;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;box-shadow:0 2px 8px #0005;cursor:pointer";
+    b.addEventListener("click",e=>{ e.stopPropagation(); gqOpen(D[pg]); }); bx.append(b); });
+}
+
+function attachAnim(boxes,src,LIM,prog,sid){
+  const AN_CFG=AN_ALL[prog].cfg, AN_HOT=AN_ALL[prog].hot;
+  const AN={}, pc=(v,t)=>(v/t*100)+"%";
+  Object.keys(AN_CFG).forEach(pg=>{ pg=Number(pg); if(pg>LIM||!boxes[pg-1]) return; const bx=boxes[pg-1], C=AN_CFG[pg]; bx.style.isolation="isolate";
+    Object.keys(C.mv).forEach(id=>{ const r=C.mv[id]; const d=el("div",{class:"anMv "+r.a,style:"left:"+pc(r.x,AN_PW)+";top:"+pc(r.y,AN_PH)+";width:"+pc(r.w,AN_PW)+";height:"+pc(r.h,AN_PH)+(r.cp?";clip-path:polygon("+r.cp.map(q=>pc(q[0],r.w)+" "+pc(q[1],r.h)).join(",")+")":"")}); d.append(el("img",{alt:"",src:src(pg),style:"width:"+(AN_PW/r.w*100)+"%;left:-"+(r.x/r.w*100)+"%;top:-"+(r.y/r.h*100)+"%"})); bx.append(d); AN[id]=[d]; });
+    Object.keys(C.hl).forEach(id=>{ const r=C.hl[id], st="left:"+pc(r.x,AN_PW)+";top:"+pc(r.y,AN_PH)+";width:"+pc(r.w,AN_PW)+";height:"+pc(r.h,AN_PH); const a=el("div",{class:"anHr",style:st+(r.k==="bub"?";border-radius:16%/40%":"")}), b=el("div",{class:"anHy"+(r.k==="bub"?" p":""),style:st}); bx.append(a,b); AN[id]=[a,b]; });
+    (AN_HOT[pg]||[]).forEach((r,hi)=>{ const key=prog+" | পাতা "+pg+" | অংশ "+(hi+1), badge=el("span",{class:"hsn",hidden:true}), bt=el("button",{type:"button",class:"hs hsa","aria-label":"শোনো",style:"left:"+r.x*100+"%;top:"+r.y*100+"%;width:"+r.w*100+"%;height:"+r.h*100+"%"},el("span",{},"🔊"),badge); const n0=(pcGet(sid)[key]||0); if(n0>0){ badge.textContent="🎧 "+bnD(n0); badge.hidden=false; } bt.addEventListener("click",e=>{ e.stopPropagation(); const was=AN_CUR&&AN_CUR.btn===bt; anSay(r.s,bt,AN); if(!was){ const n=pcAdd(sid,key); badge.textContent="🎧 "+bnD(n); badge.hidden=false; badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop"); showReward(n); logPlay(key,badge,sid,prog); } }); bx.append(bt); });
+  });
+}
+document.addEventListener("visibilitychange",()=>{ if(document.hidden) anStop(); });
+function bookPane(prog,sid){
+  const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
+  const N=B.n, OFF=B.off||0, LIM=ctlLim(prog,N), key="g365:sbk:"+sid+(B.sfx||""), mkey="g365:sbkm", dkey="g365:sbkd:"+sid+(B.sfx||""), pkey="g365:spin:"+sid;
+  let p=1, mode="all"; try{ p=Number(localStorage.getItem(key))||1; mode=localStorage.getItem(mkey)||"all"; }catch(_){}
+  p=Math.max(1,Math.min(LIM,p)); if(mode!=="one") mode="all";
+  let done=new Set(); try{ done=new Set(JSON.parse(localStorage.getItem(dkey)||"[]")); }catch(_){}
+  const src=i=>B.dir+String(i).padStart(3,"0")+".webp";
+  const navH=()=>(document.getElementById("snav")||{}).offsetHeight||68;
+  const cnt=el("div",{class:"note",style:"margin:4px 0 6px"});
+  const upCnt=()=>{ cnt.textContent="📖 "+B.name+" · শেষ করা "+bnD([...done].filter(x=>x>OFF).length)+"/"+bnD(LIM-OFF)+" পাতা · ট্যাপ করলে ✓ শেষ (ফিরাতে নিজের 🔒 পিন লাগবে)"+(LIM<N?" · আজ "+bnD(LIM-OFF)+" নম্বর পাতা পর্যন্ত খোলা":""); };
+  const boxes=[];
+  function paint(i){ const x=boxes[i-1], d=done.has(i); x.style.borderColor=d?"#16a34a":""; x.style.borderWidth=d?"3px":"1px"; x.querySelector(".ov").style.display=d?"block":"none"; const t=x.querySelector(".dn"); t.textContent=d?"✓ শেষ":"○ শেষ করিনি"; t.style.background=d?"#16a34a":"#0008"; }
+  function save(){ try{ localStorage.setItem(dkey,JSON.stringify([...done])); }catch(_){} }
+  function tog(i){ if(done.has(i)){ unmarkDlg(i,i); return; } done.add(i); save(); paint(i); upCnt(); }
+  function unmarkDlg(a,b){
+    const MASTER="2339"; /* শিক্ষকের মাস্টার পিন: শুধু ভুলে যাওয়া পিন নতুন করতে */
+    const ov=el("div",{style:"position:fixed;inset:0;background:#000a;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px"});
+    const card=el("div",{style:"background:#fff;color:#111;border-radius:16px;padding:16px;width:100%;max-width:340px;box-sizing:border-box"});
+    ov.append(card); document.body.append(ov);
+    const close=()=>ov.remove(), inpS="width:100%;min-height:46px;font-size:18px;text-align:center;margin:6px 0;padding:0 8px";
+    const btn=(t,f,c)=>el("button",{type:"button",class:"btn "+(c||"ghost"),style:"margin:5px 0",onclick:f},t);
+    const enc=v=>{ try{ return btoa(unescape(encodeURIComponent("g365|"+sid+"|"+v))); }catch(_){ return "g365|"+sid+"|"+v; } };
+    const myPin=()=>{ try{ return localStorage.getItem(pkey); }catch(_){ return null; } };
+    function setStep(){
+      card.replaceChildren(); const p1=el("input",{type:"password",inputmode:"numeric",maxlength:"6",placeholder:"নতুন পিন (৪-৬ অঙ্ক)",style:inpS}), p2=el("input",{type:"password",inputmode:"numeric",maxlength:"6",placeholder:"আবার লেখো",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
+      const ok=()=>{ const a=toEn(p1.value).trim(), b=toEn(p2.value).trim(); if(!/^\d{4,6}$/.test(a)){ msg.textContent="৪ থেকে ৬ অঙ্কের পিন দাও"; return; } if(a!==b){ msg.textContent="দুই ঘরে পিন মেলেনি"; return; } try{ localStorage.setItem(pkey,enc(a)); }catch(_){} rangeStep(); };
+      card.append(el("b",{style:"font-size:18px"},"🔒 নিজের পিন বানাও"),el("div",{class:"note",style:"margin:4px 0"},"পড়া মার্ক ফেরাতে এই পিন লাগবে। পিনটা মনে রাখো।"),p1,p2,msg,btn("পিন সেট করো",ok,"gold"),btn("বাতিল",close)); setTimeout(()=>p1.focus(),50);
+    }
+    function forgotStep(){
+      card.replaceChildren(); const pi=el("input",{type:"password",inputmode:"numeric",placeholder:"শিক্ষকের কোড",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
+      const ok=()=>{ if(toEn(pi.value).trim()===MASTER) setStep(); else { msg.textContent="কোড ভুল"; pi.value=""; } };
+      pi.addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
+      card.append(el("b",{style:"font-size:18px"},"পিন ভুলে গেছ?"),el("div",{class:"note",style:"margin:4px 0"},"নতুন পিন বানাতে শিক্ষকের কাছ থেকে কোড নাও।"),pi,msg,btn("ঠিক আছে",ok,"gold"),btn("পিছনে",pinStep));
+    }
+    function pinStep(){
+      if(!myPin()){ setStep(); return; }
+      card.replaceChildren(); const pi=el("input",{type:"password",inputmode:"numeric",placeholder:"তোমার পিন",style:inpS}), msg=el("div",{style:"color:#c00;min-height:20px;font-size:14px"});
+      const ok=()=>{ if(enc(toEn(pi.value).trim())===myPin()) rangeStep(); else { msg.textContent="পিন ভুল"; pi.value=""; } };
+      pi.addEventListener("keydown",e=>{ if(e.key==="Enter") ok(); });
+      card.append(el("b",{style:"font-size:18px"},"🔒 পড়া হয়নি করতে পিন দাও"),pi,msg,btn("ঠিক আছে",ok,"gold"),el("button",{type:"button",class:"btn ghost",style:"margin:5px 0;min-height:40px;font-size:14px",onclick:forgotStep},"পিন ভুলে গেছি"),btn("বাতিল",close)); setTimeout(()=>pi.focus(),50);
+    }
+    function rangeStep(){
+      card.replaceChildren();
+      const f=el("input",{type:"number",min:"1",max:String(N-OFF),value:String(Math.max(1,a-OFF)),inputmode:"numeric",style:inpS}), t=el("input",{type:"number",min:"1",max:String(N-OFF),value:String(Math.max(1,b-OFF)),inputmode:"numeric",style:inpS});
+      const clamp=v=>Math.max(1,Math.min(N-OFF,Math.round(Number(v))||1));
+      const doRange=()=>{ let x=clamp(f.value), y=clamp(t.value); if(x>y)[x,y]=[y,x]; for(let i=x+OFF;i<=y+OFF;i++){ if(done.delete(i)) paint(i); } save(); upCnt(); close(); };
+      const doAll=()=>{ if(!confirm("পুরো বই 'পড়া হয়নি' করবে?")) return; done.clear(); for(let i=1;i<=N;i++) paint(i); save(); upCnt(); close(); };
+      card.append(el("b",{style:"font-size:18px"},"কোন পাতা 'পড়া হয়নি' হবে?"),el("div",{class:"note",style:"margin-top:8px"},"পাতা থেকে (বইয়ের নিচের ★ নম্বর)"),f,el("div",{class:"note"},"পাতা পর্যন্ত (এক পাতা হলে একই নম্বর)"),t,btn("এই পাতাগুলো পড়া হয়নি করো",doRange,"gold"),btn("📕 পুরো বই পড়া হয়নি করো",doAll),btn("বাতিল",close));
+    }
+    pinStep();
+  }
+  for(let i=1;i<=N;i++) boxes.push(el("div",{class:"pgx","data-p":String(i),onclick:()=>tog(i),style:"cursor:pointer;scroll-margin-top:8px"},
+    i<=LIM?el("img",{alt:"Page "+i,loading:"lazy",decoding:"async",src:src(i)}):null,
+    el("div",{class:"ov",style:"display:none;position:absolute;inset:0;background:rgba(34,197,94,.28);pointer-events:none"}),
+    el("span",{class:"dn",style:"left:8px;top:8px;right:auto;bottom:auto;font-size:14px;font-weight:700;padding:3px 10px;pointer-events:none"},"○ শেষ করিনি"),
+    el("span",{style:"pointer-events:none"},i>OFF?"★ "+bnD(i-OFF):"মলাট/সূচি")));
+  if(AN_ALL[prog]) attachAnim(boxes,src,LIM,prog,sid);
+  gqAttach(boxes,prog,LIM);
+  const list=el("div",{style:"width:100%"},boxes), wrap=el("div",{style:"overflow-x:auto;-webkit-overflow-scrolling:touch"},list);
+  const ins=[], mb=[]; let zoom=false, lock=0;
+  const lockCard=LIM<N?el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:34px"},"🔒"),el("b",{},"পরের পাতাগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},dayNote(prog,LIM))):null;
+  const vis=()=>{ boxes.forEach((x,i)=>{ x.hidden=(i>=LIM||(mode==="one"&&i!==p-1)); }); if(lockCard) lockCard.hidden=!(mode==="all"||p>=LIM); };
+  const setP=i=>{ p=i; ins.forEach(x=>{x.value=p>OFF?String(p-OFF):""}); try{localStorage.setItem(key,String(p));}catch(_){} };
+  function go(i){ i=Math.max(1,Math.min(LIM,Math.round(i)||1)); setP(i); lock=Date.now()+700; if(mode==="one"){ vis(); window.scrollTo(0,0); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); } else boxes[i-1].scrollIntoView({block:"start"}); }
+  const setMode=m=>{ mode=m; try{localStorage.setItem(mkey,m);}catch(_){} mb.forEach(x=>{x.textContent=mode==="all"?"📄 একটা":"📑 সব"}); vis(); setTimeout(()=>go(p),30); };
+  const mk=(t,f,l)=>el("button",{type:"button","aria-label":l,style:"flex:none;min-width:42px;min-height:44px;padding:0 10px;border:0;border-radius:12px;font-weight:700;color:#fff;background:linear-gradient(180deg,#2b3f8f,#16254f);box-shadow:0 4px 10px #16254f44",onclick:f},t);
+  const inp=el("input",{type:"number",min:"1",max:String(LIM-OFF),placeholder:"★",value:p>OFF?String(p-OFF):"",inputmode:"numeric","aria-label":"পাতা নম্বর",style:"width:56px;min-height:44px;text-align:center;margin:0;padding:0 4px"});
+  ins.push(inp); const goStar=()=>{ const v=Math.round(Number(inp.value)); go(v>0?v+OFF:1); }; inp.addEventListener("change",goStar); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") goStar(); });
+  const m=mk(mode==="all"?"📄 একটা":"📑 সব",()=>setMode(mode==="all"?"one":"all"),"দেখার ধরন"); mb.push(m);
+  const bar=el("div",{style:"position:sticky;z-index:4;display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:4px;padding:6px 0;background:var(--bg);border-top:1px solid var(--line);box-shadow:0 -4px 10px #0001"},
+    mk("◀",()=>go(p-1),"আগের পাতা"),inp,el("span",{class:"note"},"/ "+bnD(LIM-OFF)),mk("▶",()=>go(p+1),"পরের পাতা"),mk("🔍",()=>{ zoom=!zoom; list.style.width=zoom?"220%":"100%"; },"বড় করো"),m);
+  const rb=el("button",{class:"btn ghost",type:"button",style:"min-height:40px;margin:0 0 8px",onclick:()=>unmarkDlg(p,p)},"🔒 পড়া হয়নি করো (এক পাতা / কয়েক পাতা / পুরো বই)");
+  const root=el("div",{},cnt,rb,wrap,lockCard,bar,el("div",{style:"height:80px"}));
+  boxes.forEach((_,i)=>paint(i+1)); upCnt(); vis(); if(LIM-OFF<=0){ bar.style.display="none"; rb.style.display="none"; }
+  const place=()=>{ bar.style.bottom=navH()+"px"; };
+  let tick=false; window.addEventListener("scroll",()=>{ if(mode!=="all"||tick||Date.now()<lock||!document.body.contains(list)||root.closest("[hidden]")) return; tick=true; requestAnimationFrame(()=>{ tick=false; let cur=LIM; for(let i=0;i<N;i++){ if(boxes[i].getBoundingClientRect().bottom>28){ cur=i+1; break; } } if(cur!==p) setP(cur); }); },{passive:true});
+  root.goLast=()=>{ place(); setTimeout(()=>go(p),60); }; place(); return root;
+}
+let SUBLOAD=null;
+function subPane(r){
+  const box=el("div",{class:"card",style:"margin-top:14px"});
+  const TYPES=["✏️ হাতের লেখা","📝 Sentence লেখা","🔡 Spelling / Dictation","🌐 অনুবাদ","📄 অন্যান্য"];
+  const sel=el("select",{style:"width:100%;min-height:46px;margin:6px 0"},...TYPES.map(t=>el("option",{value:t},t)));
+  const note=el("input",{type:"text",placeholder:"নোট (ঐচ্ছিক)",maxlength:"80",style:"width:100%;min-height:44px;margin:6px 0;box-sizing:border-box"});
+  const fi=el("input",{type:"file",accept:"image/*",hidden:""}), fc=el("input",{type:"file",accept:"image/*",capture:"environment",hidden:""});
+  const prev=el("img",{alt:"",style:"max-width:100%;border-radius:10px;display:none;margin:6px 0;border:1px solid var(--line)"});
+  const msg=el("div",{class:"note",style:"min-height:20px;margin:4px 0"}), list=el("div",{style:"margin-top:10px"});
+  let data=null;
+  const send=el("button",{class:"btn green",type:"button",style:"width:100%"},"📤 জমা দাও"); send.disabled=true;
+  const load=f=>{ if(!f) return; const u=URL.createObjectURL(f), im=new Image();
+    im.onload=()=>{ const M=1280, s=Math.min(1,M/Math.max(im.width,im.height)), cv=document.createElement("canvas"); cv.width=Math.round(im.width*s); cv.height=Math.round(im.height*s); cv.getContext("2d").drawImage(im,0,0,cv.width,cv.height); data=cv.toDataURL("image/jpeg",.72); prev.src=data; prev.style.display="block"; send.disabled=false; msg.textContent="ছবি ঠিক আছে? নিচে 'জমা দাও' চাপো।"; URL.revokeObjectURL(u); };
+    im.onerror=()=>{ msg.textContent="ছবিটি খোলা যায়নি। আবার চেষ্টা করো।"; }; im.src=u; };
+  fi.addEventListener("change",()=>load(fi.files[0])); fc.addEventListener("change",()=>load(fc.files[0]));
+  const showList=a=>{ list.replaceChildren(); if(!a.length){ list.append(el("div",{class:"note"},"এখনো কিছু জমা দেননি।")); return; }
+    a.forEach(x=>list.append(el("div",{style:"display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-top:1px solid var(--line)"},el("div",{},el("b",{},x.ty||"জমা"),el("div",{class:"note"},x.t+(x.n?" · "+x.n:""))),el("div",{style:"text-align:right"},String(x.m||"").trim()?el("b",{style:"color:#15803d"},"নম্বর: "+x.m):el("span",{class:"note"},"⏳ দেখা হয়নি"),String(x.c||"").trim()?el("div",{class:"note"},x.c):null)))); };
+  const fetchList=()=>{ if(!SHEET_URL) return Promise.resolve([]); return fetch(SHEET_URL+"?sub=1&id="+encodeURIComponent(r.id)+"&ph="+encodeURIComponent(window.G365PH||"")+"&t="+Date.now()).then(x=>x.json()).then(a=>Array.isArray(a)?a:[]).catch(()=>null); };
+  const refresh=()=>fetchList().then(a=>{ if(a) showList(a); else list.replaceChildren(el("div",{class:"note"},"তালিকা এখন আনা যাচ্ছে না।")); return a; });
+  send.addEventListener("click",async()=>{
+    if(!data||!SHEET_URL) return; send.disabled=true; msg.textContent="পাঠানো হচ্ছে…";
+    const cid="c"+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+    const body=JSON.stringify({key:SHEET_KEY,act:"sub",cid,id:r.id,ph:window.G365PH||"",name:r.n,prog:r.p,type:sel.value,note:note.value.trim(),img:data});
+    try{ await fetch(SHEET_URL,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body}); }catch(_){ msg.textContent="পাঠানো যায়নি (ইন্টারনেট সমস্যা)। আবার চেষ্টা করো।"; send.disabled=false; return; }
+    let ok=false; for(let i=0;i<5&&!ok;i++){ await new Promise(z=>setTimeout(z,2500)); const a=await fetchList(); if(a&&a.some(x=>x.k===cid)){ ok=true; showList(a); } }
+    if(ok){ msg.textContent="✓ জমা হয়েছে। শিক্ষক দেখে নম্বর দেবেন।"; msg.style.color="#15803d"; data=null; prev.style.display="none"; note.value=""; fi.value=""; fc.value=""; }
+    else{ msg.textContent="পাঠানো হয়েছে, তবে নিশ্চিত হওয়া যায়নি। কিছুক্ষণ পর তালিকায় দেখো; না থাকলে আবার জমা দাও."; send.disabled=false; refresh(); } });
+  box.append(el("b",{style:"font-size:17px"},"📸 হাতের লেখা জমা দাও"),el("div",{class:"note",style:"margin:4px 0 6px"},"খাতায় লিখে ছবি তোলো (বা গ্যালারি থেকে ছবি দাও)। শিক্ষক দেখে নম্বর দেবেন।"),sel,note,
+    el("div",{style:"display:flex;gap:8px;margin:6px 0"},el("button",{class:"btn",type:"button",style:"flex:1;margin:0",onclick:()=>fc.click()},"📷 ছবি তোলো"),el("button",{class:"btn ghost",type:"button",style:"flex:1;margin:0",onclick:()=>fi.click()},"🖼️ গ্যালারি")),
+    fi,fc,prev,msg,send,el("b",{style:"display:block;margin-top:14px"},"📋 আমার জমা ও নম্বর"),list);
+  refresh(); return box;
+}
+function renderPortal(r){
+  const v=$("pView"); v.replaceChildren();
+  const taken=(r.ex||[]).filter(e=>!e.a);
+  const last=taken[taken.length-1], prev=taken[taken.length-2];
+  { const hero=el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:"")));
+    if(G365KIDS.length>1){ hero.append(el("button",{type:"button",class:"btn ghost",style:"margin-top:10px;padding:6px 14px;min-height:36px;font-size:14px",onclick:()=>showKidPicker(G365KIDS,window.G365PH,true)},"🔄 অন্য সন্তান ("+bnD(G365KIDS.length)+" জন)")); }
+    v.append(hero); }
+  const oex=el("button",{class:"oex",type:"button"},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1"},el("b",{},"Online Exam"),el("small",{},"পরীক্ষার তথ্য দেখা হচ্ছে…")),el("div",{style:"font-size:22px"},"›"));
+  const lv=el("div",{id:"liveBox"});
+  v.append(oex,lv);
+  loadLive(r.p,lv,n=>{ const sm=oex.querySelector("small"); if(n>0){ oex.classList.add("live"); sm.textContent="🟢 এখন চালু আছে, নিচে যোগ দাও"; oex.onclick=()=>lv.scrollIntoView({behavior:"smooth",block:"center"}); } else { sm.textContent="এখন কোনো অনলাইন পরীক্ষা চালু নেই"; oex.onclick=()=>{ sm.textContent="পরীক্ষা শুরু হলে এখানেই লিংক আসবে। আপডেটের জন্য আসতে থাকো।"; }; } });
+  const home=el("div",{id:"stHome"});
+  if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); home.append(c); }
+  if(last){
+    let imp=null;
+    if(prev){ const dr=prev.r-last.r, pn=pct(last), pp=pct(prev), dp=(pn!=null&&pp!=null)?pn-pp:0;
+      imp = dr>0||(dr===0&&dp>0)? ["up", dr>0?"▲ "+bnD(dr)+" ধাপ উপরে উঠেছে":"▲ আগের চেয়ে ভালো"] : (dr<0||(dr===0&&dp<0)? ["down", dr<0?"▼ "+bnD(-dr)+" ধাপ নিচে নেমেছে":"▼ আগের চেয়ে একটু কম"] : ["same","আগের মতোই"]); }
+    const pn=pct(last);
+    home.append(el("div",{class:"card"},el("b",{},"🏅 সর্বশেষ পরীক্ষা"),
+      el("div",{class:"note"},last.t+" · "+fmtD(last.d)),
+      el("div",{class:"rank",style:"margin-top:8px"},el("div",{class:"big",style:"color:#b8860b"},bnD(last.r)),el("div",{},el("div",{style:"font-weight:700"},"অবস্থান"),el("div",{class:"of"},"মোট "+bnD(last.of)+" জনের মধ্যে"))),
+      el("div",{class:"info"},el("div",{},el("b",{},"স্কোর"),bnD(Math.round(last.s))),el("div",{},el("b",{},"সঠিক উত্তর"),last.c!=null?bnD(last.c)+"/"+bnD((last.c||0)+(last.i||0))+(pn!=null?" ("+bnD(pn)+"%)":""):"–")),
+      imp?el("div",{style:"margin-top:10px"},el("span",{class:"badge "+imp[0]},imp[1]),prev?el("div",{class:"note",style:"margin-top:4px"},"আগের পরীক্ষায় ("+prev.t+") অবস্থান ছিল "+bnD(prev.r)+(pct(prev)!=null?", সঠিক উত্তর "+bnD(pct(prev))+"%":"")):null):el("div",{class:"note",style:"margin-top:8px"},"এটি প্রথম পরীক্ষা। পরের পরীক্ষা থেকে আগের সাথে তুলনা দেখানো হবে।")));
+    const pts=taken.map(e=>({v:pct(e)})).filter(p=>p.v!=null).slice(-8);
+    if(pts.length>1) home.append(el("div",{class:"card"},el("b",{},"📈 অগ্রগতি (সঠিক উত্তর %)"),chart(pts)));
+  } else home.append(el("div",{class:"card note"},"এখনো কোনো পরীক্ষার রেজাল্ট নেই। পরীক্ষা হলে এখানে দেখতে পাবে।"));
+  if(r.ex&&r.ex.length){
+    const t=el("table",{class:"rt"},el("tr",{},el("th",{},"তারিখ"),el("th",{},"পরীক্ষা"),el("th",{},"অবস্থান"),el("th",{},"সঠিক")));
+    [...r.ex].reverse().forEach(e=>t.append(e.a?el("tr",{},el("td",{},fmtD(e.d)),el("td",{},e.t),el("td",{colspan:"2",class:"note"},"অনুপস্থিত")):el("tr",{},el("td",{},fmtD(e.d)),el("td",{},e.t),el("td",{},bnD(e.r)+"/"+bnD(e.of)),el("td",{},pct(e)!=null?bnD(pct(e))+"%":"–"))));
+    home.append(el("div",{class:"card",style:"overflow-x:auto"},el("b",{},"📜 আগের সব রেজাল্ট"),t));
+  }
+  if(r.fee){ const keys=Object.keys(r.fee).sort().slice(-4).reverse(); const c=el("div",{class:"card"},el("b",{},"💳 মাসিক ফি"));
+    keys.forEach(k=>{ const [y,m]=k.split("-"); c.append(el("div",{style:"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"},el("span",{},MON[+m-1]+" "+bnD(y)),el("span",{class:"pill2 "+(r.fee[k]?"ok":"no")},r.fee[k]?"পরিশোধিত ✓":"বাকি"))); }); home.append(c); }
+  home.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
+  home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করো"));
+  home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); } $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
+  const panes={home,cls:el("div",{hidden:""},classPane(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ো। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"),subPane(r))};
+  v.append(panes.home,panes.cls,panes.note,panes.prop,panes.prac);
+  const old=document.getElementById("snav"); if(old) old.remove();
+  const items=[["home","🏠","Home"],["cls","📁","Class"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
+  const nav=el("nav",{class:"snav",id:"snav"}); const btns={};
+  const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
+  items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t); nav.append(btns[k]); });
+  document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
+  sel("home");
+  $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
+}
+async function enterKid(r,ph,remember){
+  const e=$("pErr"); window.G365PH=ph; await loadCtl(r.id);
+  if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ "+r.n+" এর ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু হবে।"; e.hidden=false; return false; }
+  if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id:r.id,ph})); }catch(_){} }
+  const kp=$("kidPick"); if(kp) kp.hidden=true;
+  renderPortal(r); return true;
+}
+function showKidPicker(kids,ph,remember){
+  const box=$("kidPick"); box.replaceChildren(); box.hidden=false;
+  box.append(el("b",{style:"display:block;margin:4px 0 8px"},"👨‍👩‍👧 কার জন্য দেখবেন? বাছাই করুন"));
+  kids.forEach(k=>box.append(el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px;text-align:left",onclick:async()=>{ $("pGo").disabled=true; const ok=await enterKid(k,ph,remember); $("pGo").disabled=false; if(!ok) box.hidden=false; }},"🎒 "+k.n+" · "+k.p+" · "+k.id)));
+  $("pLogin").hidden=false; const v=$("pView"); v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); }
+  $("pPh").value=ph; box.scrollIntoView({behavior:"smooth",block:"center"});
+}
+async function portalLogin(id,ph,remember){
+  const e=$("pErr"); e.hidden=true;
+  id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
+  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent=id?"সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।":"১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
+  $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
+  const done=()=>{ $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখো"; };
+  if(!id){ /* শুধু নম্বর দিয়ে: সব সন্তান */
+    let kids=await kidsOf(ph); if(!kids.length && await freshCheck()) return false; done();
+    if(!kids.length){ e.textContent="এই নম্বরে কোনো ভর্তি পাওয়া যায়নি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও, অথবা ক্লাস ও ID বাছাই করো। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
+    G365KIDS=kids; if(kids.length===1) return enterKid(kids[0],ph,remember);
+    showKidPicker(kids,ph,remember); return true;
+  }
+  let r=await openRecord(id,ph); if(!r && await freshCheck()) return false;
+  if(!r){ done(); e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
+  G365KIDS=await kidsOf(ph); if(!G365KIDS.some(k=>k.id===r.id)) G365KIDS.push(r); done();
+  return enterKid(r,ph,remember);
+}
+/* ID: ক্লাস ও নম্বর বাছাই — হাইফেন টাইপ করতে হবে না */
+(function(){ const cnt=(GD&&GD.cnt)||{}, nm=(GD&&GD.nm)||{}, cs=$("pCls"), ns=$("pNo");
+  const key=c=>{ const m=/^([A-Z]+)(\d+)$/.exec(c)||[0,c,0]; return [m[1],+m[2]]; };
+  Object.keys(cnt).sort((a,b)=>{ const x=key(a), y=key(b); return x[0]===y[0]?x[1]-y[1]:x[0].localeCompare(y[0]); }).forEach(c=>cs.append(el("option",{value:c},nm[c]||c)));
+  const sync=()=>{ $("pId").value=(cs.value&&ns.value)?"G365-"+cs.value+"-"+ns.value:""; };
+  cs.addEventListener("change",()=>{ ns.replaceChildren(el("option",{value:""},"নম্বর")); const n=cnt[cs.value]||0; for(let i=1;i<=n;i++){ const s=String(i).padStart(3,"0"); ns.append(el("option",{value:s},s)); } ns.disabled=!n; sync(); });
+  ns.addEventListener("change",sync);
+  let typing=false; $("pIdT").addEventListener("click",ev=>{ ev.preventDefault(); typing=!typing; $("idRow").hidden=typing; $("pId").hidden=!typing; $("pIdT").textContent=typing?"👆 ক্লাস ও নম্বর বাছাই করব":"✍️ ID নিজে টাইপ করতে চাও?"; if(typing){ $("pId").value=""; $("pId").focus(); } else { sync(); } });
+})();
+$("pGo").addEventListener("click",()=>portalLogin($("pId").value,$("pPh").value,$("pRem").checked));
+$("pDemo").addEventListener("click",()=>{ $("pId").value="G365-DEMO-000"; $("pPh").value="01700000000"; portalLogin("G365-DEMO-000","01700000000",false); });
+[ "pId","pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
+function showTab(t){
+  const por=t==="P"; $("admWrap").hidden=por; $("portalView").hidden=!por;
+  $("tAdm").classList.toggle("on",!por); $("tPor").classList.toggle("on",por); window.scrollTo(0,0);
+  { const n=document.getElementById("snav"); if(n) n.hidden=!por; document.body.classList.toggle("hasnav",!!n&&por); }
+  if(por && $("pView").hidden){ try{ const sv=JSON.parse(localStorage.getItem("g365:guardian")||"null"); if(sv&&sv.id&&sv.ph) portalLogin(sv.id,sv.ph,true); }catch(_){} }
+}
+$("tAdm").addEventListener("click",()=>showTab("A")); $("tPor").addEventListener("click",()=>showTab("P"));
+if(/update|আপডেট/i.test(location.hash||"")) showTab("P");
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

@@ -609,8 +609,8 @@ function logPlay(key,badge,sid,prog){
   const q=u=>encodeURIComponent(u);
   fetch(SHEET_URL+"?play=1&k="+q(key)+"&id="+q(sid)+"&pr="+q(prog)).catch(()=>{});
 }
-/* 🧩 Grammar Quiz — পাতার ওপরের ছোট বাটন থেকে খোলে */
-const GQ_DATA={"Class 3":{7:{title:"Grammar Quiz · Hello",pos:"right:5%;top:17.2%",qs:[
+/* 🧩 Quiz — পাতার ওপরের ছোট বাটন থেকে খোলে */
+const GQ_DATA={"Class 3":{7:{title:"Quiz · Hello",pos:"right:5%;top:17.2%",qs:[
  {q:"What's your name?",b:"What is the full form of What's?",o:["What is","What was","What has"],a:0,s:"gq1q_v1",oa:["gq1o0_v1","gq1o1_v1","gq1o2_v1"],w:"What's = What is. The letter i of 'is' is dropped and ( ' ) takes its place."},
  {q:"What is your name?",b:"Which is the correct short form?",o:["What's your name?","Whats your name?","What'is your name?"],a:0,s:"gq2q_v1",oa:["gq2o0_v1","gq2o1_v1","gq2o2_v1"],w:"Drop the i of 'is' and put ( ' ): What + 's = What's. 'Whats' without ( ' ) is wrong."},
  {q:"( ' )",b:"This sign is called an apostrophe. What does it show?",o:["Some letters are missing","A new word is added","A question is asked"],a:0,s:"gq3q_v1",oa:["gq3o0_v1","gq3o1_v1","gq3o2_v1"],w:"Right! When the i of 'is' or the a of 'am' is dropped, ( ' ) takes its place."},
@@ -672,11 +672,60 @@ function gqOpen(cfg){
 function gqAttach(boxes,cls,lim){
   const D=GQ_DATA[cls]; if(!D) return;
   Object.keys(D).forEach(pg=>{ pg=Number(pg); const bx=boxes[pg-1]; if(!bx||(lim&&pg>lim)||bx.querySelector(".gqBtn")) return;
-    const b=document.createElement("button"); b.type="button"; b.className="gqBtn"; b.textContent="🧩 Grammar Quiz";
+    const b=document.createElement("button"); b.type="button"; b.className="gqBtn"; b.textContent="🧩 Quiz";
     b.style.cssText="position:absolute;"+(D[pg].pos||"right:8px;top:8px")+";z-index:5;border:0;border-radius:99px;background:#7c3aed;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;box-shadow:0 2px 8px #0005;cursor:pointer";
     b.addEventListener("click",e=>{ e.stopPropagation(); gqOpen(D[pg]); }); bx.append(b); });
 }
-
+/* 📝 Vocabulary Quiz — শব্দ আগে ইংরেজি, বাংলা অর্থ লুকানো; ট্যাপ করলে অর্থ দেখা যায়। প্রতিটি শব্দ পুরো বইয়ে মাত্র একবার। */
+const VQ_DATA={"Class 1": {"7": {"title": "Quiz · Vocabulary", "pos": "right:3%;top:0.1%", "groups": [{"h": "📚 Cover & Contents", "w": [["English", "ইংরেজি", ["vwsprite_c1p7_v1",0,1.102]], ["for", "জন্য", ["vwsprite_c1p7_v1",1.402,2.216]], ["Today", "আজ", ["vwsprite_c1p7_v1",2.516,3.378]], ["Class", "শ্রেণি / ক্লাস", ["vwsprite_c1p7_v1",3.678,4.707]], ["One", "এক", ["vwsprite_c1p7_v1",5.007,5.868]], ["Contents", "সূচিপত্র", ["vwsprite_c1p7_v1",6.168,7.39]], ["Unit", "একক / ইউনিট", ["vwsprite_c1p7_v1",7.69,8.662]], ["Greetings", "শুভেচ্ছা", ["vwsprite_c1p7_v1",8.962,10.232]], ["and", "এবং / আর", ["vwsprite_c1p7_v1",10.532,11.394]], ["Farewells", "বিদায়ের কথা", ["vwsprite_c1p7_v1",11.694,12.939]], ["Lesson", "পাঠ", ["vwsprite_c1p7_v1",13.239,14.221]], ["Good", "ভালো", ["vwsprite_c1p7_v1",14.521,15.382]], ["Morning", "সকাল", ["vwsprite_c1p7_v1",15.682,16.641]], ["How", "কেমন / কীভাবে", ["vwsprite_c1p7_v1",16.941,17.778]], ["Are", "হও / আছ / আছে", ["vwsprite_c1p7_v1",18.078,18.82]], ["You", "তুমি", ["vwsprite_c1p7_v1",19.12,19.934]], ["Goodbye", "বিদায় / আবার দেখা হবে", ["vwsprite_c1p7_v1",20.234,21.312]], ["A", "একটি", ["vwsprite_c1p7_v1",21.612,22.33]], ["Rhyme", "ছড়া", ["vwsprite_c1p7_v1",22.63,23.588]], ["Two", "দুই", ["vwsprite_c1p7_v1",23.888,24.698]], ["Little", "ছোট্ট", ["vwsprite_c1p7_v1",24.998,25.931]], ["Blackbirds", "কালো পাখি (ব্ল্যাকবার্ড)", ["vwsprite_c1p7_v1",26.231,27.525]], ["Alphabet", "বর্ণমালা", ["vwsprite_c1p7_v1",27.825,28.998]], ["Numbers", "সংখ্যা", ["vwsprite_c1p7_v1",29.298,30.449]], ["Song", "গান", ["vwsprite_c1p7_v1",30.749,31.778]], ["Hands", "হাত (দুই হাত)", ["vwsprite_c1p7_v1",32.078,33.204]], ["Counting", "গোনা", ["vwsprite_c1p7_v1",33.504,34.534]], ["Cats", "বিড়ালগুলো", ["vwsprite_c1p7_v1",34.834,35.888]], ["Review", "আবার দেখা / পুনরালোচনা", ["vwsprite_c1p7_v1",36.188,37.122]], ["of", "এর", ["vwsprite_c1p7_v1",37.422,38.261]], ["Classroom", "শ্রেণিকক্ষ", ["vwsprite_c1p7_v1",38.561,39.711]], ["Instructions", "নির্দেশনা", ["vwsprite_c1p7_v1",40.011,41.449]], ["Questions", "প্রশ্ন", ["vwsprite_c1p7_v1",41.749,42.971]], ["Answers", "উত্তর", ["vwsprite_c1p7_v1",43.271,44.444]], ["Self-introduction", "নিজের পরিচয়", ["vwsprite_c1p7_v1",44.744,46.542]], ["In", "মধ্যে / ভিতরে", ["vwsprite_c1p7_v1",46.842,47.68]], ["the", "(নির্দিষ্ট কিছু বোঝায়)", ["vwsprite_c1p7_v1",47.98,48.721]], ["Village", "গ্রাম", ["vwsprite_c1p7_v1",49.021,50.051]], ["City", "শহর", ["vwsprite_c1p7_v1",50.351,51.309]], ["At", "এ / তে", ["vwsprite_c1p7_v1",51.609,52.446]], ["Home", "বাড়ি", ["vwsprite_c1p7_v1",52.746,53.656]], ["Animal", "প্রাণী", ["vwsprite_c1p7_v1",53.956,54.938]], ["Sounds", "শব্দ / ধ্বনি", ["vwsprite_c1p7_v1",55.238,56.435]], ["Where", "কোথায়", ["vwsprite_c1p7_v1",56.735,57.549]], ["Do", "করা (প্রশ্নে বসে)", ["vwsprite_c1p7_v1",57.849,58.663]], ["Live", "বাস করা", ["vwsprite_c1p7_v1",58.963,59.896]], ["Family", "পরিবার", ["vwsprite_c1p7_v1",60.196,61.251]], ["Tree", "গাছ", ["vwsprite_c1p7_v1",61.551,62.389]]]}, {"h": "📄 This page", "w": [["What", "কী", ["vwsprite_c1p7_v1",62.689,63.55]], ["see", "দেখা", ["vwsprite_c1p7_v1",63.85,64.735]], ["picture", "ছবি", ["vwsprite_c1p7_v1",65.035,66.017]], ["Who", "কে / কারা", ["vwsprite_c1p7_v1",66.317,67.105]], ["they", "তারা", ["vwsprite_c1p7_v1",67.405,68.194]], ["Listen", "শোনো", ["vwsprite_c1p7_v1",68.494,69.453]], ["repeat", "আবার বলো", ["vwsprite_c1p7_v1",69.753,70.758]], ["chorus", "সবাই মিলে একসাথে", ["vwsprite_c1p7_v1",71.058,72.112]], ["then", "তারপর", ["vwsprite_c1p7_v1",72.412,73.274]], ["small", "ছোট", ["vwsprite_c1p7_v1",73.574,74.604]], ["groups", "দল", ["vwsprite_c1p7_v1",74.904,76.054]], ["individually", "আলাদা আলাদাভাবে / একা একা", ["vwsprite_c1p7_v1",76.354,77.719]], ["I", "আমি", ["vwsprite_c1p7_v1",78.019,78.809]], ["am", "আছি / হই", ["vwsprite_c1p7_v1",79.109,79.995]], ["fine", "ভালো / সুস্থ", ["vwsprite_c1p7_v1",80.295,81.3]], ["Thank", "ধন্যবাদ দেওয়া", ["vwsprite_c1p7_v1",81.6,82.558]], ["Look", "দেখো / তাকাও", ["vwsprite_c1p7_v1",82.858,83.672]]]}]}}};
+function vqOpen(cfg){
+  const old=document.getElementById("vqOv"); if(old) old.remove();
+  const E=(t,css,txt)=>{ const e=document.createElement(t); if(css) e.style.cssText=css; if(txt!=null) e.textContent=txt; return e; };
+  const ov=E("div","position:fixed;inset:0;z-index:300;background:#0b1330ee;display:flex;align-items:center;justify-content:center;padding:10px;font-family:inherit"); ov.id="vqOv";
+  const card=E("div","background:#fff;color:#111;border-radius:20px;width:100%;max-width:460px;max-height:94vh;overflow:auto;padding:14px;box-sizing:border-box;box-shadow:0 10px 40px #0008");
+  ov.append(card); document.body.append(ov);
+  const BASE=(typeof SITE!=="undefined"?SITE:"")+"audio/";
+  let gA=null,gB=null;
+  const stopA=()=>{ if(gA){ try{gA.pause();}catch(_){} gA=null; } if(gB){ gB.style.background="#ccfbf1"; gB=null; } };
+  const close=()=>{ stopA(); ov.remove(); };
+  function play(au,b){ stopA(); const a=new Audio(BASE+au[0]+".mp3"); gA=a; gB=b; if(b) b.style.background="#5eead4"; let tm=0; const fin=()=>{ clearInterval(tm); if(gA===a) stopA(); }; a.onended=a.onerror=fin; const go=()=>{ try{ a.currentTime=au[1]; }catch(_){} const p=a.play(); if(p&&p.catch) p.catch(fin); tm=setInterval(()=>{ if(a.currentTime>=au[2]-0.02){ a.pause(); fin(); } },40); }; if(a.readyState>=1) go(); else a.addEventListener("loadedmetadata",go,{once:true}); }
+  const all=[]; cfg.groups.forEach(g=>g.w.forEach(w=>all.push(w)));
+  const shown=new Set();
+  const head=E("div","display:flex;justify-content:space-between;align-items:center;margin-bottom:6px");
+  head.append(E("b","font-size:17px","📝 "+cfg.title)); const x=E("button","border:0;background:#eee;border-radius:99px;width:36px;height:36px;font-size:18px;cursor:pointer","✕"); x.onclick=close; head.append(x);
+  const cnt=E("div","font-size:14px;color:#555;margin:2px 0 8px");
+  const bar=E("div","height:10px;background:#eee;border-radius:99px;overflow:hidden;margin-bottom:8px"); const fill=E("div","height:100%;background:#0d9488;width:0"); bar.append(fill);
+  const tools=E("div","display:flex;gap:8px;margin-bottom:6px");
+  const mk=(t,f)=>{ const b=E("button","flex:1;min-height:42px;font-size:15px;font-weight:700;border:2px solid #0d9488;border-radius:12px;background:#f0fdfa;color:#115e59;cursor:pointer",t); b.onclick=f; return b; };
+  const rows=[];
+  function upd(){ cnt.textContent="Tap a word to see its meaning · Revealed "+shown.size+" / "+all.length; fill.style.width=(100*shown.size/all.length)+"%"; }
+  function setRow(i,on){ const r=rows[i]; if(on) shown.add(i); else shown.delete(i); r.m.style.display=on?"block":"none"; r.h.style.display=on?"none":"block"; r.box.style.background=on?"#f0fdfa":"#fff"; r.box.style.borderColor=on?"#0d9488":"#cbd5e1"; }
+  tools.append(mk("👁 Show all",()=>{ all.forEach((_,i)=>setRow(i,true)); upd(); }),mk("🙈 Hide all",()=>{ all.forEach((_,i)=>setRow(i,false)); upd(); }));
+  card.append(head,cnt,bar,tools);
+  let idx=0;
+  cfg.groups.forEach(g=>{
+    card.append(E("div","font-size:15px;font-weight:800;color:#0f766e;margin:12px 0 4px",g.h+" · "+g.w.length));
+    g.w.forEach(([en,bnm,au])=>{ const i=idx++;
+      const row=E("div","display:flex;align-items:center;margin:6px 0");
+      const box=E("div","flex:1;min-height:56px;border:2px solid #cbd5e1;border-radius:14px;padding:8px 12px;cursor:pointer;background:#fff");
+      box.append(E("div","font-size:21px;font-weight:800;color:#111",en));
+      const h=E("div","font-size:13px;color:#94a3b8;margin-top:1px","Tap to see the meaning");
+      const m=E("div","font-size:18px;font-weight:700;color:#0f766e;margin-top:2px;display:none",bnm);
+      box.append(h,m); rows[i]={box,h,m};
+      box.onclick=()=>{ const on=!shown.has(i); setRow(i,on); if(on) play(au,null); upd(); };
+      const sb=E("button","flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#ccfbf1;font-size:20px;cursor:pointer;margin-left:8px","🔊"); sb.setAttribute("aria-label","Listen");
+      sb.onclick=e=>{ e.stopPropagation(); if(gB===sb){ stopA(); return; } play(au,sb); };
+      row.append(box,sb); card.append(row); }); });
+  const c=E("button","width:100%;min-height:50px;font-size:17px;font-weight:600;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer;margin-top:12px","Close"); c.onclick=close; card.append(c);
+  upd();
+}
+function vqAttach(boxes,cls,lim){
+  const D=VQ_DATA[cls]; if(!D) return;
+  Object.keys(D).forEach(pg=>{ pg=Number(pg); const bx=boxes[pg-1]; if(!bx||(lim&&pg>lim)||bx.querySelector(".vqBtn")) return;
+    const b=document.createElement("button"); b.type="button"; b.className="vqBtn"; b.textContent="📝 Quiz";
+    b.style.cssText="position:absolute;"+(D[pg].pos||"right:8px;top:8px")+";z-index:5;border:0;border-radius:99px;background:#0d9488;color:#fff;font-weight:700;font-size:14px;padding:7px 14px;box-shadow:0 2px 8px #0005;cursor:pointer";
+    b.addEventListener("click",e=>{ e.stopPropagation(); vqOpen(D[pg]); }); bx.append(b); });
+}
 function attachAnim(boxes,src,LIM,prog,sid){
   const AN_CFG=AN_ALL[prog].cfg, AN_HOT=AN_ALL[prog].hot;
   const AN={}, pc=(v,t)=>(v/t*100)+"%";
@@ -745,6 +794,7 @@ function bookPane(prog,sid){
     el("span",{style:"pointer-events:none"},i>OFF?"★ "+bnD(i-OFF):"মলাট/সূচি")));
   if(AN_ALL[prog]) attachAnim(boxes,src,LIM,prog,sid);
   gqAttach(boxes,prog,LIM);
+  vqAttach(boxes,prog,LIM);
   const list=el("div",{style:"width:100%"},boxes), wrap=el("div",{style:"overflow-x:auto;-webkit-overflow-scrolling:touch"},list);
   const ins=[], mb=[]; let zoom=false, lock=0;
   const lockCard=LIM<N?el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309;background:#fffbeb"},el("div",{style:"font-size:34px"},"🔒"),el("b",{},"পরের পাতাগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},dayNote(prog,LIM))):null;
