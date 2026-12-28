@@ -583,10 +583,10 @@ function anCue(c,on,AN){ if(!c) return; (c.hl||[]).concat(c.mv||[]).forEach(id=>
 function anStop(){ if(AN_CUR){ AN_CUR.stop=true; try{ AN_CUR.a.pause(); }catch(_){} anCue(AN_CUR.cue,false,AN_CUR.AN); AN_CUR.btn.classList.remove("on"); AN_CUR=null; } }
 function anSay(seq,btn,AN){
   if(AN_CUR&&AN_CUR.btn===btn){ anStop(); return; }
-  anStop(); const me={stop:false,btn:btn,a:null,AN:AN,cue:null}; AN_CUR=me; btn.classList.add("on"); let k=0;
+  anStop(); const me={stop:false,btn:btn,a:null,AN:AN,cue:null}; AN_CUR=me; btn.classList.add("on"); let k=0; const pre=seq.map(it=>{ const x=new Audio(SITE+"audio/"+it.a+".mp3"); x.preload="auto"; try{ x.load(); }catch(_){} return x; });
   const end=()=>{ anCue(me.cue,false,AN); me.cue=null; btn.classList.remove("on"); if(AN_CUR===me) AN_CUR=null; };
   const next=()=>{ anCue(me.cue,false,AN); me.cue=null; if(me.stop) return; if(k>=seq.length){ end(); return; }
-    const it=seq[k++]; me.cue=it; const a=new Audio(SITE+"audio/"+it.a+".mp3"); me.a=a;
+    const it=seq[k++]; me.cue=it; const a=pre[k-1]; me.a=a;
     a.onended=()=>{ anCue(me.cue,false,AN); me.cue=null; setTimeout(next,250); }; a.onerror=end;
     anCue(me.cue,true,AN); const pr=a.play(); if(pr&&pr.catch) pr.catch(end); };
   next();
