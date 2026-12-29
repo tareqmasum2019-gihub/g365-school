@@ -535,11 +535,12 @@ const DEMO_ID="G365-DEMO-000";
 function demoPane(prog,sid){
   const list=Object.keys(MYBOOKS).filter(k=>/^Class \d+$/.test(k)).sort((a,b)=>a.slice(6)-b.slice(6)), made={}, btns={};
   const row=el("div",{style:"display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-top:8px"}), host=el("div",{});
-  const root=el("div",{},el("div",{class:"card",style:"margin:6px 0 12px"},el("b",{},"👀 Demo: choose a class"),row),host);
+  const root=el("div",{},host);
+  root.picker=el("div",{class:"card",id:"demoPick",style:"margin:6px 0 12px;border:2px solid #f2b705"},el("b",{},"👀 Demo: choose a class"),row);
   let cur=null;
   function pick(k){ cur=made[k]=made[k]||classPane(k,sid); host.replaceChildren(cur);
     list.forEach(x=>{ const on=x===k, b=btns[x]; b.setAttribute("aria-pressed",String(on)); b.style.background=on?"#f2b705":"#16254f"; b.style.color=on?"#16254f":"#fff"; }); }
-  list.forEach(k=>{ btns[k]=el("button",{type:"button","aria-label":k,style:"min-height:44px;padding:0;border:0;border-radius:10px;font-weight:700;font-size:17px;cursor:pointer",onclick:()=>pick(k)},k.slice(6)); row.append(btns[k]); });
+  list.forEach(k=>{ btns[k]=el("button",{type:"button","aria-label":k,style:"min-height:44px;padding:0;border:0;border-radius:10px;font-weight:700;font-size:17px;cursor:pointer",onclick:()=>{ pick(k); if(root.onpick) root.onpick(k); }},k.slice(6)); row.append(btns[k]); });
   pick(list.includes(prog)?prog:list[0]);
   root.goLast=()=>{ if(cur&&cur.goLast) cur.goLast(); };
   return root;
@@ -943,6 +944,7 @@ function renderPortal(r){
   const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
   items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t); nav.append(btns[k]); });
   document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
+  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=v.firstChild, sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ sm.textContent=r.id+" · "+k; sel("cls"); }; } }
   sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
