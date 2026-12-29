@@ -216,8 +216,8 @@ html.rdr,html.rdr body{overflow:hidden}
 html.rdr main{padding-top:0;padding-bottom:0}
 .bkWrap{overflow:hidden;touch-action:none;-webkit-overflow-scrolling:touch}.bkWrap.zm{overflow:auto;touch-action:auto;overscroll-behavior:contain}
 .bkTop,.bkBar{touch-action:none}.bkTabs button.bk{position:sticky;left:0;z-index:1;box-shadow:6px 0 8px -2px var(--bg);background:var(--head);color:#fff;border-color:transparent}
-.idp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.idp.ids{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));max-height:232px;overflow-y:auto}
-.idp button{min-height:46px;padding:0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:17px;cursor:pointer;white-space:nowrap}.idp.ids button{font-size:15px}
+.idp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.idp button{min-height:46px;padding:0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:17px;cursor:pointer;white-space:nowrap}
 .idp button.on{background:var(--gold);border-color:var(--gold);color:#241a00}
 .bkTabs .l2 button{min-height:34px;font-weight:600;font-size:13px}
 .bigc{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:0 0 12px;padding:16px;border:0;border-radius:16px;color:#fff;cursor:pointer}
@@ -329,7 +329,7 @@ html.rdr main{padding-top:0;padding-bottom:0}
     <div class="card" style="margin-top:0">
       <label id="pIdL">১. ক্লাসে চাপো</label>
       <div class="idp" id="pCls" role="group" aria-labelledby="pIdL"></div>
-      <div id="pNoW" hidden><label id="pNoL">২. নিজের ID-তে চাপো</label><div class="idp ids" id="pNo" role="group" aria-labelledby="pNoL"></div></div>
+      <div id="pNoW" hidden><label for="pNo">২. নিজের ID বেছে নাও</label><select id="pNo"></select></div>
       <input id="pId" type="hidden">
       <label for="pPh">৩. অভিভাবকের WhatsApp নম্বর *</label>
       <input id="pPh" name="tel" type="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="tel">
@@ -337,6 +337,7 @@ html.rdr main{padding-top:0;padding-bottom:0}
       <div class="err" id="pErr" hidden></div>
       <div id="kidPick" hidden style="margin-top:10px"></div>
       <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখো</button>
+      <button class="btn green" id="pForgot" type="button" style="margin-top:10px;width:100%">💬 ID ভুলে গেছেন? শিক্ষককে মেসেজ দিন</button>
       <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখো (নমুনা শিক্ষার্থী)</button>
     </div>
     <p class="note">ID মনে না থাকলে ID না বেছে শুধু নম্বর দিলেও হবে। নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
@@ -1100,11 +1101,18 @@ async function portalLogin(id,ph,remember){
   async function pick(c,b){ const me=++run; mark(cs,b); $("pId").value=""; $("pErr").hidden=true; const L=[];
     for(let i=1;i<=(cnt[c]||0);i++){ const id="G365-"+c+"-"+String(i).padStart(3,"0"); if(GD.rec[await sha16("g365|"+id)]) L.push(id); }
     if(me!==run) return;
-    ns.replaceChildren(...L.map(id=>{ const x=el("button",{type:"button","aria-pressed":"false",onclick:()=>{ mark(ns,x); $("pId").value=id; $("pErr").hidden=true; }},id); return x; }));
-    $("pNoW").hidden=false; if(L.length===1) ns.firstChild.click(); }
+    const op=id=>el("option",{value:id},id), G=[]; for(let i=0;i<L.length;i+=50) G.push(L.slice(i,i+50));
+    ns.replaceChildren(el("option",{value:""},"এখানে চেপে ID বাছো"),...(G.length>1?G.map(g=>el("optgroup",{label:g[0].slice(-3)+" – "+g[g.length-1].slice(-3)},...g.map(op))):L.map(op)));
+    if(L.length===1){ ns.value=L[0]; $("pId").value=L[0]; }
+    $("pNoW").hidden=false; }
+  ns.addEventListener("change",()=>{ $("pId").value=ns.value; $("pErr").hidden=true; });
   Object.keys(cnt).sort((a,b)=>{ const x=key(a), y=key(b); return x[0]===y[0]?x[1]-y[1]:x[0].localeCompare(y[0]); }).forEach(c=>{ const n=nm[c]||c, m=/^Class (\d+)$/.exec(n), b=el("button",{type:"button","aria-label":n,"aria-pressed":"false",onclick:()=>pick(c,b)},m?m[1]:n); cs.append(b); });
 })();
 $("pGo").addEventListener("click",()=>portalLogin($("pId").value,$("pPh").value,$("pRem").checked));
+/* ID ভুলে গেলে: নম্বরসহ শিক্ষককে WhatsApp মেসেজ */
+$("pForgot").addEventListener("click",()=>{ const e=$("pErr"), ph=toEn($("pPh").value).replace(/[\s-]/g,"").replace(/^\+?88/,"");
+  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="আগে উপরের ঘরে ভর্তির সময় দেওয়া WhatsApp নম্বরটি লেখো, তারপর আবার এই বাটনে চাপো।"; e.hidden=false; $("pPh").focus(); return; }
+  e.hidden=true; window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("আসসালামু আলাইকুম, আমি আমার আইডি ভুলে গেছি। আমার WhatsApp নম্বর: "+ph),"_blank"); });
 $("pDemo").addEventListener("click",()=>{ $("pId").value="G365-DEMO-000"; $("pPh").value="01700000000"; portalLogin("G365-DEMO-000","01700000000",false); });
 [ "pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
 function showTab(t){
