@@ -687,8 +687,9 @@ function vqOpen(cfg){
   const BASE=(typeof SITE!=="undefined"?SITE:"")+"audio/";
   let gA=null,gB=null;
   const stopA=()=>{ if(gA){ try{gA.pause();}catch(_){} gA=null; } if(gB){ gB.style.background="#ccfbf1"; gB=null; } };
-  const close=()=>{ stopA(); ov.remove(); };
-  function play(au,b,nx){ stopA(); const a=new Audio(BASE+au[0]+".mp3"); gA=a; gB=b; if(b) b.style.background="#5eead4"; let tm=0,done=false; const fin=()=>{ if(done) return; done=true; clearInterval(tm); const mine=gA===a; if(mine) stopA(); if(mine&&nx) play(nx,null); }; a.onended=fin; a.onerror=()=>{ done=true; clearInterval(tm); if(gA===a) stopA(); }; const go=()=>{ try{ a.currentTime=au[1]; }catch(_){} const p=a.play(); if(p&&p.catch) p.catch(()=>{ done=true; if(gA===a) stopA(); }); tm=setInterval(()=>{ if(a.currentTime>=au[2]-0.02){ a.pause(); fin(); } },40); }; if(a.readyState>=1) go(); else a.addEventListener("loadedmetadata",go,{once:true}); }
+  let lp=-1; const lbs=[]; const resetLb=()=>{ lbs.forEach(b=>{ b.style.background="#e0e7ff"; b.textContent="🔁"; }); };
+  const close=()=>{ lp=-1; stopA(); ov.remove(); };
+  function play(au,b,nx,cb){ stopA(); const a=new Audio(BASE+au[0]+".mp3"); gA=a; gB=b; if(b) b.style.background="#5eead4"; let tm=0,done=false; const fin=()=>{ if(done) return; done=true; clearInterval(tm); const mine=gA===a; if(mine) stopA(); if(mine&&nx) play(nx,null,null,cb); else if(mine&&cb) cb(); }; a.onended=fin; a.onerror=()=>{ done=true; clearInterval(tm); if(gA===a) stopA(); }; const go=()=>{ try{ a.currentTime=au[1]; }catch(_){} const p=a.play(); if(p&&p.catch) p.catch(()=>{ done=true; if(gA===a) stopA(); }); tm=setInterval(()=>{ if(a.currentTime>=au[2]-0.02){ a.pause(); fin(); } },40); }; if(a.readyState>=1) go(); else a.addEventListener("loadedmetadata",go,{once:true}); }
   const all=[]; cfg.groups.forEach(g=>g.w.forEach(w=>all.push(w)));
   const shown=new Set();
   const head=E("div","display:flex;justify-content:space-between;align-items:center;margin-bottom:6px");
@@ -712,10 +713,12 @@ function vqOpen(cfg){
       const h=E("div","font-size:13px;color:#94a3b8;margin-top:1px","Tap to see the meaning");
       const m=E("div","font-size:18px;font-weight:700;color:#0f766e;margin-top:2px;display:none;align-items:center;gap:8px"); if(ps) m.append(E("span","flex:none;font-size:12px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:99px;padding:2px 9px",ps)); m.append(E("span","",bnm)); const bb=E("button","flex:none;border:0;border-radius:99px;background:#ccfbf1;font-size:13px;font-weight:700;color:#115e59;padding:3px 10px;cursor:pointer","🔊 বাংলা"); bb.onclick=e=>{ e.stopPropagation(); if(bau) play(bau,null); }; m.append(bb);
       box.append(h,m); rows[i]={box,h,m};
-      box.onclick=()=>{ const on=!shown.has(i); setRow(i,on); if(on) play(au,null,bau); upd(); };
+      box.onclick=()=>{ lp=-1; resetLb(); const on=!shown.has(i); setRow(i,on); if(on) play(au,null,bau); upd(); };
       const sb=E("button","flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#ccfbf1;font-size:20px;cursor:pointer;margin-left:8px","🔊"); sb.setAttribute("aria-label","Listen");
-      sb.onclick=e=>{ e.stopPropagation(); if(gB===sb){ stopA(); return; } play(au,sb); };
-      row.append(box,sb); card.append(row); }); });
+      sb.onclick=e=>{ e.stopPropagation(); lp=-1; resetLb(); if(gB===sb){ stopA(); return; } play(au,sb); };
+      const lb=E("button","flex:none;width:46px;height:34px;border:0;border-radius:12px;background:#e0e7ff;font-size:17px;cursor:pointer","🔁"); lb.setAttribute("aria-label","Repeat again and again"); lbs.push(lb);
+      lb.onclick=e=>{ e.stopPropagation(); if(lp===i){ lp=-1; stopA(); resetLb(); return; } lp=i; resetLb(); lb.style.background="#a5b4fc"; lb.textContent="⏹"; setRow(i,true); upd(); const run=()=>{ if(lp!==i) return; play(au,null,bau,()=>{ if(lp===i) setTimeout(run,700); }); }; run(); };
+      sb.style.marginLeft="0"; const col=E("div","display:flex;flex-direction:column;gap:4px;margin-left:8px"); col.append(sb,lb); row.append(box,col); card.append(row); }); });
   const c=E("button","width:100%;min-height:50px;font-size:17px;font-weight:600;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer;margin-top:12px","Close"); c.onclick=close; card.append(c);
   upd();
 }
