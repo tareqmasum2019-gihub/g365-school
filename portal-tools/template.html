@@ -704,14 +704,25 @@ function vqOpen(cfg){
   const BASE=(typeof SITE!=="undefined"?SITE:"")+"audio/";
   let gA=null,gB=null;
   const stopA=()=>{ if(gA){ try{gA.pause();}catch(_){} gA=null; } if(gB){ gB.style.background="#ccfbf1"; gB=null; } };
-  let lp=-1; const lbs=[]; const LT={iv:0,el:null}; const clrT=()=>{ clearInterval(LT.iv); LT.iv=0; if(LT.el){ LT.el.remove(); LT.el=null; } }; const resetLb=()=>{ clrT(); lbs.forEach(b=>{ b.style.background="#e0e7ff"; b.textContent="🔁"; }); };
-  const close=()=>{ lp=-1; clrT(); stopA(); ov.remove(); };
+  let lp=-1, lpN=0; const lbs=[]; const LT={iv:0,el:null}; const clrT=()=>{ clearInterval(LT.iv); LT.iv=0; if(LT.el){ LT.el.remove(); LT.el=null; } }; const resetLb=()=>{ clrT(); lbs.forEach(b=>{ b.style.background="#e0e7ff"; b.textContent="🔁"; }); };
+  const close=()=>{ lp=-1; clrT(); stopA(); Object.keys(AP).forEach(dropA); ov.remove(); };
   /* রেকর্ড করা অডিও না থাকলে ["@en"|"@bn", লেখা] → ফোনের নিজের কণ্ঠ */
   function speak(au,b,nx,cb){ stopA(); const S=window.speechSynthesis, tk={pause(){ if(S) S.cancel(); }}; gA=tk; gB=b; if(b) b.style.background="#5eead4"; let done=false, tm=0; const fin=()=>{ if(done) return; done=true; clearTimeout(tm); if(gA!==tk) return; stopA(); if(nx) play(nx,null,null,cb); else if(cb) cb(); };
     if(!S||typeof SpeechSynthesisUtterance==="undefined"){ setTimeout(fin,300); return; }
     const bn=au[0]==="@bn", u=new SpeechSynthesisUtterance(au[1]), L=bn?["bn-BD","bn-IN","bn"]:["en-IN","en-GB","en-US","en"], V=S.getVoices(); u.lang=L[0]; u.rate=.9; for(const l of L){ const f=V.find(x=>x.lang.replace("_","-").indexOf(l)===0); if(f){ u.voice=f; u.lang=f.lang; break; } }
     u.onend=fin; u.onerror=fin; tm=setTimeout(fin,6000); tk.u=u; S.speak(u); }
-  function play(au,b,nx,cb){ if(au[0][0]==="@"){ speak(au,b,nx,cb); return; } stopA(); const a=new Audio(BASE+au[0]+".mp3"); gA=a; gB=b; if(b) b.style.background="#5eead4"; let tm=0,done=false; const fin=()=>{ if(done) return; done=true; clearInterval(tm); const mine=gA===a; if(mine) stopA(); if(mine&&nx) play(nx,null,null,cb); else if(mine&&cb) cb(); }; a.onended=fin; a.onerror=()=>{ done=true; clearInterval(tm); if(gA===a) stopA(); }; const go=()=>{ try{ a.currentTime=au[1]; }catch(_){} const p=a.play(); if(p&&p.catch) p.catch(()=>{ done=true; if(gA===a) stopA(); }); tm=setInterval(()=>{ if(a.currentTime>=au[2]-0.02){ a.pause(); fin(); } },40); }; if(a.readyState>=1) go(); else a.addEventListener("loadedmetadata",go,{once:true}); }
+  /* একই অডিও ফাইল বারবার নতুন করে না খুলে একটাই প্লেয়ার বারবার ব্যবহার হয় (ফোনে বেশি প্লেয়ার খুললে শব্দ বন্ধ হয়ে যায়); আটকে গেলে নিজে আবার চেষ্টা করে */
+  const AP={}; const dropA=n=>{ const a=AP[n]; if(!a) return; delete AP[n]; a.onended=a.onerror=null; try{ a.pause(); a.removeAttribute("src"); a.load(); }catch(_){} };
+  const getA=n=>{ if(!AP[n]){ const k=Object.keys(AP); if(k.length>=6) dropA(k[0]); const a=new Audio(BASE+n+".mp3"); a.preload="auto"; AP[n]=a; } return AP[n]; };
+  function play(au,b,nx,cb,tr){ if(au[0][0]==="@"){ speak(au,b,nx,cb); return; } stopA(); const a=getA(au[0]); let tm=0,done=false,started=false,last=-1,mv=Date.now();
+    const tk={pause(){ done=true; clearInterval(tm); a.pause(); }}; gA=tk; gB=b; if(b) b.style.background="#5eead4";
+    const next=()=>{ if(gA!==tk) return; stopA(); if(nx) play(nx,null,null,cb); else if(cb) cb(); };
+    const fin=()=>{ if(done) return; tk.pause(); next(); };
+    const bad=()=>{ if(done) return; tk.pause(); dropA(au[0]); if((tr||0)<2) setTimeout(()=>{ if(gA===tk) play(au,b,nx,cb,(tr||0)+1); },400); else next(); };
+    const go=()=>{ if(done||started) return; started=true; try{ a.currentTime=au[1]; }catch(_){} const p=a.play(); if(p&&p.catch) p.catch(bad); };
+    a.onended=()=>{ if(started) fin(); }; a.onerror=bad;
+    tm=setInterval(()=>{ if(!started&&a.readyState>=1) go(); const c=a.currentTime; if(c!==last){ last=c; mv=Date.now(); } if(started&&c>=au[2]-0.02) fin(); else if(Date.now()-mv>10000) bad(); },40);
+    if(a.error) bad(); else if(a.readyState>=1) go(); }
   const all=[]; cfg.groups.forEach(g=>g.w.forEach(w=>all.push(w)));
   const shown=new Set();
   const head=E("div","display:flex;justify-content:space-between;align-items:center;margin-bottom:6px");
@@ -733,13 +744,13 @@ function vqOpen(cfg){
       const box=E("div","flex:1;min-height:56px;border:2px solid #cbd5e1;border-radius:14px;padding:8px 12px;cursor:pointer;background:#fff");
       { const t=E("div","font-size:21px;font-weight:800;color:#111",en); if(pr){ t.append(E("span","font-size:16px;font-weight:600;color:#b45309;margin-left:10px","("+pr+")")); } box.append(t); }
       const h=E("div","font-size:13px;color:#94a3b8;margin-top:1px","Tap to see the meaning");
-      const m=E("div","font-size:18px;font-weight:700;color:#0f766e;margin-top:2px;display:none;align-items:center;gap:8px"); if(ps) m.append(E("span","flex:none;font-size:12px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:99px;padding:2px 9px",ps)); m.append(E("span","",bnm)); const bb=E("button","flex:none;border:0;border-radius:99px;background:#ccfbf1;font-size:13px;font-weight:700;color:#115e59;padding:3px 10px;cursor:pointer","🔊 বাংলা"); bb.onclick=e=>{ e.stopPropagation(); if(bau) play(bau,null); }; m.append(bb);
+      const m=E("div","font-size:18px;font-weight:700;color:#0f766e;margin-top:2px;display:none;align-items:center;gap:8px"); if(ps) m.append(E("span","flex:none;font-size:12px;font-weight:700;color:#475569;background:#e2e8f0;border-radius:99px;padding:2px 9px",ps)); m.append(E("span","",bnm)); const bb=E("button","flex:none;border:0;border-radius:99px;background:#ccfbf1;font-size:13px;font-weight:700;color:#115e59;padding:3px 10px;cursor:pointer","🔊 বাংলা"); bb.onclick=e=>{ e.stopPropagation(); lp=-1; resetLb(); if(bau) play(bau,null); }; m.append(bb);
       box.append(h,m); rows[i]={box,h,m};
       box.onclick=()=>{ lp=-1; resetLb(); const on=!shown.has(i); setRow(i,on); if(on) play(au,null,bau); upd(); };
       const sb=E("button","flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#ccfbf1;font-size:20px;cursor:pointer;margin-left:8px","🔊"); sb.setAttribute("aria-label","Listen");
       sb.onclick=e=>{ e.stopPropagation(); lp=-1; resetLb(); if(gB===sb){ stopA(); return; } play(au,sb); };
       const lb=E("button","flex:none;width:46px;height:34px;border:0;border-radius:12px;background:#e0e7ff;font-size:17px;cursor:pointer","🔁"); lb.setAttribute("aria-label","Repeat again and again"); lbs.push(lb);
-      lb.onclick=e=>{ e.stopPropagation(); if(lp===i){ lp=-1; stopA(); resetLb(); return; } lp=i; resetLb(); lb.style.background="#a5b4fc"; lb.textContent="⏹"; setRow(i,true); upd(); const run=()=>{ if(lp!==i) return; play(au,null,bau,()=>{ if(lp===i) setTimeout(run,700); }); }; run();
+      lb.onclick=e=>{ e.stopPropagation(); if(lp===i){ lp=-1; stopA(); resetLb(); return; } lp=i; resetLb(); lb.style.background="#a5b4fc"; lb.textContent="⏹"; setRow(i,true); upd(); const my=++lpN, run=()=>{ if(lp!==i||my!==lpN) return; play(au,null,bau,()=>setTimeout(run,700)); }; run();
         let left=60; box.style.position="relative"; const tm=E("span","position:absolute;right:10px;top:10px;font-size:16px;font-weight:800;color:#4338ca;background:#e0e7ff;border-radius:99px;padding:3px 11px","⏱ 60"); box.append(tm); LT.el=tm;
         LT.iv=setInterval(()=>{ left--; tm.textContent="⏱ "+left; if(left<=0){ lp=-1; stopA(); resetLb(); const msg=E("div","margin-top:8px;font-size:16px;font-weight:800;color:#b45309;text-align:center;transition:transform 1.8s ease-in,opacity 1.8s ease-in;will-change:transform","🎉 তুমি অনেক ধৈর্যশীল! এমন ধৈর্যশীল স্টুডেন্ট বাংলাদেশে কমই আছে।"); box.append(msg); setTimeout(()=>{ msg.textContent="🕊️"; msg.style.fontSize="38px"; msg.style.lineHeight="1"; requestAnimationFrame(()=>requestAnimationFrame(()=>{ msg.style.transform="translate(70px,-260px) rotate(-18deg) scale(.7)"; msg.style.opacity="0"; })); setTimeout(()=>msg.remove(),2000); },5000); } },1000); };
       sb.style.marginLeft="0"; const col=E("div","display:flex;flex-direction:column;gap:4px;margin-left:8px"); col.append(sb,lb); row.append(box,col); card.append(row); }); });
