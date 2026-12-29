@@ -216,6 +216,9 @@ html.rdr,html.rdr body{overflow:hidden}
 html.rdr main{padding-top:0;padding-bottom:0}
 .bkWrap{overflow:hidden;touch-action:none;-webkit-overflow-scrolling:touch}.bkWrap.zm{overflow:auto;touch-action:auto;overscroll-behavior:contain}
 .bkTop,.bkBar{touch-action:none}.bkTabs button.bk{position:sticky;left:0;z-index:1;box-shadow:6px 0 8px -2px var(--bg);background:var(--head);color:#fff;border-color:transparent}
+.idp{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.idp.ids{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));max-height:232px;overflow-y:auto}
+.idp button{min-height:46px;padding:0 4px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font-weight:700;font-size:17px;cursor:pointer;white-space:nowrap}.idp.ids button{font-size:15px}
+.idp button.on{background:var(--gold);border-color:var(--gold);color:#241a00}
 .bkTabs .l2 button{min-height:34px;font-weight:600;font-size:13px}
 .bigc{display:flex;gap:14px;align-items:center;width:100%;text-align:left;margin:0 0 12px;padding:16px;border:0;border-radius:16px;color:#fff;cursor:pointer}
 .bigc.bk{padding:12px}.bigc img{flex:none;width:112px;aspect-ratio:907/1188;border-radius:8px;background:#fff;box-shadow:0 2px 8px #0005;object-fit:cover;display:block}
@@ -324,19 +327,19 @@ html.rdr main{padding-top:0;padding-bottom:0}
     <h1>🎓 My Classroom</h1>
     <p class="lead">এটি শিক্ষার্থীর নিজের ক্লাসরুম। শিক্ষার্থীর বর্তমান অবস্থা, সর্বশেষ রেজাল্ট এবং আগের সব রেজাল্ট এখানে দেখতে পাবে।</p>
     <div class="card" style="margin-top:0">
-      <label>শিক্ষার্থীর ID <span style="font-weight:400;color:#64748b">(একাধিক সন্তান থাকলে খালি রাখলেও হবে)</span></label>
-      <div class="idrow" id="idRow"><span class="idg">G365</span><select id="pCls"><option value="">ক্লাস বাছাই করো</option></select><select id="pNo" disabled><option value="">নম্বর</option></select></div>
-      <input id="pId" type="text" hidden placeholder="যেমন: G365-C1-001" autocapitalize="characters" autocomplete="off">
-      <a href="#" id="pIdT" class="note" style="display:inline-block;margin:6px 0 0">✍️ ID নিজে টাইপ করতে চাও?</a>
-      <label for="pPh">অভিভাবকের WhatsApp নম্বর *</label>
-      <input id="pPh" type="text" inputmode="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="off">
+      <label id="pIdL">১. ক্লাসে চাপো</label>
+      <div class="idp" id="pCls" role="group" aria-labelledby="pIdL"></div>
+      <div id="pNoW" hidden><label id="pNoL">২. নিজের ID-তে চাপো</label><div class="idp ids" id="pNo" role="group" aria-labelledby="pNoL"></div></div>
+      <input id="pId" type="hidden">
+      <label for="pPh">৩. অভিভাবকের WhatsApp নম্বর *</label>
+      <input id="pPh" name="tel" type="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="tel">
       <label style="display:flex;gap:8px;align-items:center;font-weight:400;margin-top:12px"><input id="pRem" type="checkbox" checked style="width:22px;min-height:22px"> এই ফোনে মনে রাখো</label>
       <div class="err" id="pErr" hidden></div>
       <div id="kidPick" hidden style="margin-top:10px"></div>
       <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখো</button>
       <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখো (নমুনা শিক্ষার্থী)</button>
     </div>
-    <p class="note">ID না জানলে বা নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
+    <p class="note">ID মনে না থাকলে ID না বেছে শুধু নম্বর দিলেও হবে। নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
   </div>
   <div id="pView" hidden></div>
 </section>
@@ -1090,18 +1093,20 @@ async function portalLogin(id,ph,remember){
   G365KIDS=await kidsOf(ph); if(!G365KIDS.some(k=>k.id===r.id)) G365KIDS.push(r); done();
   return enterKid(r,ph,remember);
 }
-/* ID: ক্লাস ও নম্বর বাছাই — হাইফেন টাইপ করতে হবে না */
-(function(){ const cnt=(GD&&GD.cnt)||{}, nm=(GD&&GD.nm)||{}, cs=$("pCls"), ns=$("pNo");
+/* ID: শুধু চাপ দিয়ে বাছাই — ক্লাস, তারপর নিজের ID; কিছু টাইপ করতে হয় না */
+(function(){ const cnt=(GD&&GD.cnt)||{}, nm=(GD&&GD.nm)||{}, cs=$("pCls"), ns=$("pNo"); let run=0;
   const key=c=>{ const m=/^([A-Z]+)(\d+)$/.exec(c)||[0,c,0]; return [m[1],+m[2]]; };
-  Object.keys(cnt).sort((a,b)=>{ const x=key(a), y=key(b); return x[0]===y[0]?x[1]-y[1]:x[0].localeCompare(y[0]); }).forEach(c=>cs.append(el("option",{value:c},nm[c]||c)));
-  const sync=()=>{ $("pId").value=(cs.value&&ns.value)?"G365-"+cs.value+"-"+ns.value:""; };
-  cs.addEventListener("change",()=>{ ns.replaceChildren(el("option",{value:""},"নম্বর")); const n=cnt[cs.value]||0; for(let i=1;i<=n;i++){ const s=String(i).padStart(3,"0"); ns.append(el("option",{value:s},s)); } ns.disabled=!n; sync(); });
-  ns.addEventListener("change",sync);
-  let typing=false; $("pIdT").addEventListener("click",ev=>{ ev.preventDefault(); typing=!typing; $("idRow").hidden=typing; $("pId").hidden=!typing; $("pIdT").textContent=typing?"👆 ক্লাস ও নম্বর বাছাই করব":"✍️ ID নিজে টাইপ করতে চাও?"; if(typing){ $("pId").value=""; $("pId").focus(); } else { sync(); } });
+  const mark=(box,b)=>[...box.children].forEach(x=>{ x.classList.toggle("on",x===b); x.setAttribute("aria-pressed",String(x===b)); });
+  async function pick(c,b){ const me=++run; mark(cs,b); $("pId").value=""; $("pErr").hidden=true; const L=[];
+    for(let i=1;i<=(cnt[c]||0);i++){ const id="G365-"+c+"-"+String(i).padStart(3,"0"); if(GD.rec[await sha16("g365|"+id)]) L.push(id); }
+    if(me!==run) return;
+    ns.replaceChildren(...L.map(id=>{ const x=el("button",{type:"button","aria-pressed":"false",onclick:()=>{ mark(ns,x); $("pId").value=id; $("pErr").hidden=true; }},id); return x; }));
+    $("pNoW").hidden=false; if(L.length===1) ns.firstChild.click(); }
+  Object.keys(cnt).sort((a,b)=>{ const x=key(a), y=key(b); return x[0]===y[0]?x[1]-y[1]:x[0].localeCompare(y[0]); }).forEach(c=>{ const n=nm[c]||c, m=/^Class (\d+)$/.exec(n), b=el("button",{type:"button","aria-label":n,"aria-pressed":"false",onclick:()=>pick(c,b)},m?m[1]:n); cs.append(b); });
 })();
 $("pGo").addEventListener("click",()=>portalLogin($("pId").value,$("pPh").value,$("pRem").checked));
 $("pDemo").addEventListener("click",()=>{ $("pId").value="G365-DEMO-000"; $("pPh").value="01700000000"; portalLogin("G365-DEMO-000","01700000000",false); });
-[ "pId","pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
+[ "pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
 function showTab(t){
   const por=t==="P"; $("admWrap").hidden=por; $("portalView").hidden=!por;
   $("tAdm").classList.toggle("on",!por); $("tPor").classList.toggle("on",por); window.scrollTo(0,0);
