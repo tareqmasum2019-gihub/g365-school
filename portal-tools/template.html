@@ -198,6 +198,8 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .bkSw .kn{position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s}
 .bkSw.on{background:#16a34a}.bkSw.on .tr{background:#bbf7d0}.bkSw.on .kn{transform:translateX(18px)}
 .bkQz{border:0;border-radius:99px;padding:0 18px;min-height:36px;font-size:14px;font-weight:800;color:#fff;cursor:pointer;background:linear-gradient(135deg,#14b8a6,#0f766e);box-shadow:0 4px 12px #0f766e66,inset 0 1px 0 #ffffff55}
+.bkQz{padding:0 12px;white-space:nowrap}.bkQz.v{background:linear-gradient(135deg,#f59e0b,#d97706)}
+.pgx .hs .hsn{right:4px;top:-17px;bottom:auto;background:#0f172a;color:#fff;font-size:11px;line-height:1.3;padding:2px 7px}
 .bkQz.g{background:linear-gradient(135deg,#8b5cf6,#6d28d9)}
 .bkBar{position:fixed;left:50%;transform:translateX(-50%);z-index:30;display:flex;align-items:center;gap:8px;padding:6px 10px;border-radius:22px;background:linear-gradient(160deg,#1e293b,#0f172a);box-shadow:0 8px 24px #0008,inset 0 1px 0 #ffffff33;width:max-content;max-width:96vw}
 .bkBar button{border:0;border-radius:14px;min-width:44px;min-height:44px;font-size:18px;color:#fff;background:linear-gradient(160deg,#ffffff33,#ffffff10);box-shadow:inset 0 1px 0 #ffffff44;cursor:pointer;padding:0 10px}
@@ -866,8 +868,8 @@ const BOOK_UNITS={"Class 1":[{"t":"Unit 1","a":6,"b":15,"ls":[["Good Morning (1)
 BOOK_UNITS["Class 10"]=BOOK_UNITS["Class 9"]; BOOK_UNITS["Class 10 Grammar"]=BOOK_UNITS["Class 9 Grammar"];
 function bookPane(prog,sid){
   const B=MYBOOKS[prog]; if(!B) return emptyCard("📖","এই ক্লাসের বই শিগগিরই আসছে",prog+" এর NCTB বই এখানে যোগ করা হবে।");
-  const N=B.n, OFF=B.off||0, LIM=ctlLim(prog,N), key="g365:sbk:"+sid+(B.sfx||""), ukey="g365:sbku:"+sid+prog, dkey="g365:sbkd:"+sid+(B.sfx||""), pkey="g365:spin:"+sid;
-  let p=1; try{ p=Number(localStorage.getItem(key))||1; }catch(_){}
+  const N=B.n, OFF=B.off||0, LIM=ctlLim(prog,N), kid=sid===DEMO_ID?sid+"-"+prog:sid+(B.sfx||""), key="g365:sbk:"+kid, ukey="g365:sbku:"+sid+prog, dkey="g365:sbkd:"+kid, pkey="g365:spin:"+sid;
+  let p=OFF+1; try{ p=Number(localStorage.getItem(key))||p; }catch(_){}
   p=Math.max(1,Math.min(LIM,p));
   let done=new Set(); try{ done=new Set(JSON.parse(localStorage.getItem(dkey)||"[]")); }catch(_){}
   const src=i=>B.dir+String(i).padStart(3,"0")+".webp";
@@ -938,8 +940,12 @@ function bookPane(prog,sid){
   const swB=el("button",{type:"button",class:"bkSw",role:"switch","aria-label":"Mark page done",onclick:()=>tog(p)},el("span",{class:"tr"},el("span",{class:"kn"})),el("span",{class:"tx"},"Not done"));
   const qz=(c,cls,t)=>el("button",{type:"button",class:"bkQz "+c,hidden:"",onclick:()=>{ const b=boxes[p-1].querySelector(cls); if(b) b.click(); }},t);
   const qzB=qz("",".vqBtn","✨ Quiz"), qzG=qz("g",".gqBtn","🧩 Quiz");
-  const tb=el("div",{class:"bkTop",style:"display:flex;justify-content:space-between;align-items:center;padding:4px 2px 8px"},swB,el("div",{style:"display:flex;gap:8px"},qzG,qzB));
-  function tbUp(){ const d=done.has(p); swB.classList.toggle("on",d); swB.querySelector(".tx").textContent=d?"✓ Done":"Not done"; swB.setAttribute("aria-checked",String(d)); qzB.hidden=!boxes[p-1].querySelector(".vqBtn"); qzG.hidden=!boxes[p-1].querySelector(".gqBtn"); }
+  /* 🔊 কথোপকথন: ভয়েসওয়ালা পাতায় বাজায়, অন্য পাতায় থাকলে সেই পাতায় নিয়ে যায় */
+  const vp=boxes.map((x,i)=>x.querySelector(".hs")?i+1:0).filter(Boolean);
+  const near=()=>vp.reduce((a,b)=>Math.abs(b-p)<Math.abs(a-p)?b:a,vp[0]);
+  const qzV=el("button",{type:"button",class:"bkQz v",hidden:"",onclick:()=>{ if(vp.includes(p)) boxes[p-1].querySelector(".hs").click(); else { const n=near(); if(n<ra||n>rb) selUnit(0,n); else go(n); } }},"🔊");
+  const tb=el("div",{class:"bkTop",style:"display:flex;justify-content:space-between;align-items:center;padding:4px 2px 8px"},swB,el("div",{style:"display:flex;gap:6px"},qzV,qzG,qzB));
+  function tbUp(){ const d=done.has(p); swB.classList.toggle("on",d); swB.querySelector(".tx").textContent=d?"✓ Done":"Not done"; swB.setAttribute("aria-checked",String(d)); qzB.hidden=!boxes[p-1].querySelector(".vqBtn"); qzG.hidden=!boxes[p-1].querySelector(".gqBtn"); qzV.hidden=!vp.length; qzV.textContent=!vp.length?"":vp.includes(p)?(qzG.hidden?"🔊 Listen":"🔊"):"🔊 Page "+(near()-OFF); qzV.setAttribute("aria-label",vp.includes(p)?"Listen":"Go to the listening page"); }
   const vis=()=>{ boxes.forEach((x,i)=>{ x.hidden=locked||end||i!==p-1; }); tb.style.display=locked||end?"none":"flex"; bar.style.display=locked?"none":"flex"; if(lockCard) lockCard.hidden=!(locked||end); };
   function setP(i){ p=i; inp.value=pl(p); tbUp(); try{localStorage.setItem(key,String(p));}catch(_){} }
   function fit(){ if(!wrap.clientWidth) return; const ww=wrap.clientWidth;
