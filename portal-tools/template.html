@@ -687,8 +687,8 @@ function vqOpen(cfg){
   const BASE=(typeof SITE!=="undefined"?SITE:"")+"audio/";
   let gA=null,gB=null;
   const stopA=()=>{ if(gA){ try{gA.pause();}catch(_){} gA=null; } if(gB){ gB.style.background="#ccfbf1"; gB=null; } };
-  let lp=-1; const lbs=[]; const resetLb=()=>{ lbs.forEach(b=>{ b.style.background="#e0e7ff"; b.textContent="🔁"; }); };
-  const close=()=>{ lp=-1; stopA(); ov.remove(); };
+  let lp=-1; const lbs=[]; const LT={iv:0,el:null}; const clrT=()=>{ clearInterval(LT.iv); LT.iv=0; if(LT.el){ LT.el.remove(); LT.el=null; } }; const resetLb=()=>{ clrT(); lbs.forEach(b=>{ b.style.background="#e0e7ff"; b.textContent="🔁"; }); };
+  const close=()=>{ lp=-1; clrT(); stopA(); ov.remove(); };
   function play(au,b,nx,cb){ stopA(); const a=new Audio(BASE+au[0]+".mp3"); gA=a; gB=b; if(b) b.style.background="#5eead4"; let tm=0,done=false; const fin=()=>{ if(done) return; done=true; clearInterval(tm); const mine=gA===a; if(mine) stopA(); if(mine&&nx) play(nx,null,null,cb); else if(mine&&cb) cb(); }; a.onended=fin; a.onerror=()=>{ done=true; clearInterval(tm); if(gA===a) stopA(); }; const go=()=>{ try{ a.currentTime=au[1]; }catch(_){} const p=a.play(); if(p&&p.catch) p.catch(()=>{ done=true; if(gA===a) stopA(); }); tm=setInterval(()=>{ if(a.currentTime>=au[2]-0.02){ a.pause(); fin(); } },40); }; if(a.readyState>=1) go(); else a.addEventListener("loadedmetadata",go,{once:true}); }
   const all=[]; cfg.groups.forEach(g=>g.w.forEach(w=>all.push(w)));
   const shown=new Set();
@@ -717,7 +717,9 @@ function vqOpen(cfg){
       const sb=E("button","flex:none;width:46px;height:46px;border:0;border-radius:50%;background:#ccfbf1;font-size:20px;cursor:pointer;margin-left:8px","🔊"); sb.setAttribute("aria-label","Listen");
       sb.onclick=e=>{ e.stopPropagation(); lp=-1; resetLb(); if(gB===sb){ stopA(); return; } play(au,sb); };
       const lb=E("button","flex:none;width:46px;height:34px;border:0;border-radius:12px;background:#e0e7ff;font-size:17px;cursor:pointer","🔁"); lb.setAttribute("aria-label","Repeat again and again"); lbs.push(lb);
-      lb.onclick=e=>{ e.stopPropagation(); if(lp===i){ lp=-1; stopA(); resetLb(); return; } lp=i; resetLb(); lb.style.background="#a5b4fc"; lb.textContent="⏹"; setRow(i,true); upd(); const run=()=>{ if(lp!==i) return; play(au,null,bau,()=>{ if(lp===i) setTimeout(run,700); }); }; run(); };
+      lb.onclick=e=>{ e.stopPropagation(); if(lp===i){ lp=-1; stopA(); resetLb(); return; } lp=i; resetLb(); lb.style.background="#a5b4fc"; lb.textContent="⏹"; setRow(i,true); upd(); const run=()=>{ if(lp!==i) return; play(au,null,bau,()=>{ if(lp===i) setTimeout(run,700); }); }; run();
+        let left=60; box.style.position="relative"; const tm=E("span","position:absolute;right:10px;top:10px;font-size:16px;font-weight:800;color:#4338ca;background:#e0e7ff;border-radius:99px;padding:3px 11px","⏱ 60"); box.append(tm); LT.el=tm;
+        LT.iv=setInterval(()=>{ left--; tm.textContent="⏱ "+left; if(left<=0){ lp=-1; stopA(); resetLb(); const msg=E("div","margin-top:8px;font-size:16px;font-weight:800;color:#b45309;text-align:center;transition:transform 1.8s ease-in,opacity 1.8s ease-in;will-change:transform","🎉 তুমি অনেক ধৈর্যশীল! এমন ধৈর্যশীল স্টুডেন্ট বাংলাদেশে কমই আছে।"); box.append(msg); setTimeout(()=>{ msg.textContent="🕊️"; msg.style.fontSize="38px"; msg.style.lineHeight="1"; requestAnimationFrame(()=>requestAnimationFrame(()=>{ msg.style.transform="translate(70px,-260px) rotate(-18deg) scale(.7)"; msg.style.opacity="0"; })); setTimeout(()=>msg.remove(),2000); },5000); } },1000); };
       sb.style.marginLeft="0"; const col=E("div","display:flex;flex-direction:column;gap:4px;margin-left:8px"); col.append(sb,lb); row.append(box,col); card.append(row); }); });
   const c=E("button","width:100%;min-height:50px;font-size:17px;font-weight:600;border:2px solid #cbd5e1;border-radius:14px;background:#fff;color:#111;cursor:pointer;margin-top:12px","Close"); c.onclick=close; card.append(c);
   upd();
