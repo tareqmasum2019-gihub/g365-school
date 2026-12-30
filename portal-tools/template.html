@@ -594,6 +594,13 @@ function ctxPaint(){ setTimeout(rdrPaint,0); const p=$("ctxPill"), s=$("hSub"); 
 function ctx(t){ CTXT=t; ctxPaint(); }
 const rHead=(t,back)=>el("div",{class:"rhead"},back?el("button",{type:"button",class:"btn ghost sm",onclick:back},"← Back"):null,el("b",{},"📂 "+t));
 const PAPN=n=>n===2?"English 2nd Paper":"English 1st Paper";
+/* 🎯 Kahoot ফোল্ডার: শিক্ষক ড্যাশবোর্ড থেকে পাঠালে (Sheet-এর Live ট্যাব) লিংক এখানে আসে */
+function kahootView(prog){
+  const box=el("div",{}), st=el("div",{class:"card note"},"দেখা হচ্ছে…"), list=el("div",{});
+  box.append(st,list);
+  loadLive(prog,list,n=>{ if(n>0) st.remove(); else st.replaceWith(emptyCard("🎯","এখন কোনো Kahoot চালু নেই","শিক্ষক Kahoot শুরু করলে লিংক এখানে আসবে। তখন চাপ দিয়ে পরীক্ষা দাও।")); });
+  return box;
+}
 function classPane(prog,sid,onBack){
   if(!MYBOOKS[prog+" Grammar"]) return classPaneP(prog,sid,0,onBack);
   const root=el("div",{}), chooser=el("div",{}), host=el("div",{hidden:""});
@@ -601,7 +608,8 @@ function classPane(prog,sid,onBack){
   function showChooser(){ host.hidden=true; chooser.hidden=false; host.replaceChildren(); cur=null; ctx(prog); window.scrollTo(0,0); }
   function openPaper(n){ cur=classPaneP(prog,sid,n,showChooser); host.replaceChildren(cur); chooser.hidden=true; host.hidden=false; window.scrollTo(0,0); }
   const tile=(n,ic,bg,sub)=>el("button",{type:"button",class:"bigc",style:"background:"+bg,onclick:()=>openPaper(n)},el("div",{style:"flex:none;font-size:38px"},ic),el("div",{style:"min-width:0"},el("div",{class:"a"},prog),el("div",{class:"b"},PAPN(n)),el("div",{class:"c"},sub+" ›")));
-  chooser.append(rHead(prog,onBack),el("div",{class:"note",style:"margin:6px 0 10px"},"Two classrooms: choose one."),tile(1,"📖","#6b5a1d","English for Today"),tile(2,"📘","#1d4f6b","English Grammar and Composition"));
+  chooser.append(rHead(prog,onBack),el("div",{class:"note",style:"margin:6px 0 10px"},"Two classrooms: choose one."),tile(1,"📖","#6b5a1d","English for Today"),tile(2,"📘","#1d4f6b","English Grammar and Composition"),
+    el("button",{type:"button",class:"bigc",style:"background:#46178f",onclick:()=>{ cur=null; host.replaceChildren(rHead(prog+" › Kahoot",showChooser),kahootView(prog)); chooser.hidden=true; host.hidden=false; ctx(prog+" › Kahoot"); window.scrollTo(0,0); }},el("div",{style:"flex:none;font-size:38px"},"🎯"),el("div",{style:"min-width:0"},el("div",{class:"a"},prog),el("div",{class:"b"},"Kahoot"),el("div",{class:"c"},"Quiz and exam ›"))));
   root.append(chooser,host); ctx(prog);
   root.goLast=()=>{ if(cur&&cur.goLast) cur.goLast(); };
   return root;
@@ -640,6 +648,7 @@ function classPaneP(prog,sid,paper,onBack){
     if(name==="Books"){
       view.append(el("button",{type:"button",class:"bigc bk",style:"background:"+(paper===2?"#1d4f6b":"#6b5a1d"),onclick:openBook},el("img",{alt:"Cover",src:B.dir+"001.webp"}),
         el("div",{style:"min-width:0"},el("div",{class:"a"},"National Curriculum Textbook"),el("div",{class:"b"},B.name),el("div",{class:"c"},(paper===2?"Second Paper":"First Paper")+" · Open ›"))),bookEl.cnt); return; }
+    if(name==="Kahoot"){ view.append(kahootView(prog)); return; }
     if(name==="Sentence"){
       const days=u1Days(), cur=dInfo&&!dInfo.man?dInfo.n:days.length;
       const dt=dInfo&&dInfo.t?String(dInfo.t).split("-"):null, nxt=dt&&dt.length===3?bnD(Number(dt[2]))+" "+MON[Number(dt[1])-1]:"";
@@ -652,6 +661,7 @@ function classPaneP(prog,sid,paper,onBack){
   }
   const g=el("div",{class:"cgrid"});
   folders.forEach(([nm,ic,on],i)=>g.append(el("button",{type:"button",class:on?"":"soon",style:"background:"+hue(i),onclick:()=>open(nm)},el("span",{},el("span",{class:"ic"},ic),nm),el("small",{},on?"Open":"Soon"))));
+  if(!paper) g.insertBefore(el("button",{type:"button",style:"background:#46178f",onclick:()=>open("Kahoot")},el("span",{},el("span",{class:"ic"},"🎯"),"Kahoot"),el("small",{},"Open")),g.children[1]||null);
   grid.append(rHead(ttl,onBack),g);
   root.append(grid,view); ctx(ttl);
   root.goLast=()=>{ if(!view.hidden&&bookEl&&view.contains(bookEl)) bookEl.goLast(); };
