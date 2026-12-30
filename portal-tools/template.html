@@ -540,19 +540,38 @@ function chart(points){
   return svg;
 }
 
-function loadLive(prog,box,cb){
-  if(!SHEET_URL){ if(cb) cb(0); return; }
-  fetch(SHEET_URL+"?live=1&t="+Date.now()).then(x=>x.json()).then(list=>{
-    if(!Array.isArray(list)) return;
-    const mine=list.filter(x=>/^https:\/\//.test(x.u||"") && (!x.c || /^(সব|all)/i.test(x.c) || x.c.toLowerCase()===String(prog).toLowerCase())).slice(-3).reverse();
-    mine.forEach(x=>{
-      box.append(el("div",{class:"card",style:"border:2px solid #15803d"},el("b",{},"🎯 লাইভ ক্লাস (Kahoot)"),
-        x.w?el("div",{class:"note",style:"margin-top:4px"},"🕒 "+x.w):"",
-        x.n?el("div",{style:"margin-top:4px;white-space:pre-wrap"},x.n):"",
-        el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ Kahoot ক্লাসে যোগ দাও")));
-    });
-    if(cb) cb(mine.length);
-  }).catch(()=>{ if(cb) cb(0); });
+/* লিংকের মেয়াদ: Live ট্যাবের সময়ের ঘরে [শেষ সময় সেকেন্ডে/ঘন্টা] থাকলে কাউন্টডাউন চলে, শেষ হলে লিংক আর দেখায় না */
+function examTime(w){ const m=/\[(\d{10})\/(\d+)\]/.exec(w||""); return m?{end:+m[1]*1000,h:+m[2]}:null; }
+function examLeft(t){ return Math.min(t.end-Date.now(),t.h*3600e3); }
+function leftTxt(ms){ const s=Math.max(0,Math.floor(ms/1000)); return Math.floor(s/3600)+" ঘন্টা "+Math.floor(s%3600/60)+" মিনিট "+s%60+" সেকেন্ড"; }
+function examTick(node,t,done,end){ const f=()=>{ const l=examLeft(t); if(l<=0){ clearInterval(iv); done(); return; } node.textContent=leftTxt(l)+(end||""); }; const iv=setInterval(()=>{ if(!node.isConnected){ clearInterval(iv); return; } f(); },1000); f(); }
+function liveList(prog){
+  if(!SHEET_URL) return Promise.resolve([]);
+  return fetch(SHEET_URL+"?live=1&t="+Date.now()).then(x=>x.json()).then(list=>!Array.isArray(list)?[]:list.filter(x=>/^https:\/\//.test(x.u||"") && (!x.c || /^(সব|all)/i.test(x.c) || x.c.toLowerCase()===String(prog).toLowerCase()))
+    .map(x=>({...x,t:examTime(x.w)})).filter(x=>!x.t||examLeft(x.t)>0).slice(-3).reverse());
+}
+function examCard(x,done){
+  const c=el("div",{class:"card",style:"border:2px solid #15803d"},el("b",{},"🎯 "+(x.n||"Online Exam")));
+  if(x.t){ const n=el("b",{style:"color:#15803d;font-variant-numeric:tabular-nums"}); c.append(el("div",{class:"note",style:"margin-top:4px"},"পরীক্ষা দেওয়া যাবে "+x.t.h+" ঘন্টা। আর ",n," বাকি।")); setTimeout(()=>examTick(n,x.t,()=>{ c.remove(); if(done) done(); }),0); }
+  else if(x.w) c.append(el("div",{class:"note",style:"margin-top:4px"},"🕒 "+x.w));
+  c.append(el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ পরীক্ষা দাও")); return c;
+}
+function loadLive(prog,box,cb){ liveList(prog).then(L=>{ L.forEach(x=>box.append(examCard(x))); if(cb) cb(L.length); }).catch(()=>{ if(cb) cb(0); }); }
+/* Home-এর Online Exam বক্স: লিংক এলে বক্সেই কাউন্টডাউন, চাপ দিলে পরীক্ষা খোলে */
+function examBox(prog){
+  const root=el("div",{id:"liveBox"}); let cls=prog, no=0, last=0;
+  const face=(live,sub,extra,url)=>{ const a={class:"oex"+(live?" live":""),style:"text-decoration:none;color:#fff;box-sizing:border-box"}; if(url){ a.href=url; a.target="_blank"; a.rel="noopener"; }
+    return el(url?"a":"div",a,el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1;min-width:0"},el("b",{},"Online Exam"),el("small",{},sub),extra||null),url?el("div",{style:"font-size:22px"},"›"):null); };
+  const idle=()=>root.replaceChildren(face(false,"এখন কোনো পরীক্ষা চালু নেই। লিংক এলে এখান থেকেই পরীক্ষা দেওয়া যাবে 24 ঘন্টা।"));
+  const paint=L=>{ if(!L.length){ idle(); return; } const x=L[0]; let extra=null;
+    if(x.t){ const n=el("b",{style:"display:inline;font-size:18px;font-variant-numeric:tabular-nums"}); extra=el("div",{style:"margin-top:4px;font-size:14px;line-height:1.45"},"⏳ ",n," পরীক্ষা দাও"); setTimeout(()=>examTick(n,x.t,load,"ের মধ্যে"),0); }
+    root.replaceChildren(face(true,(x.n?x.n+" · ":"")+(x.t?"পরীক্ষা দেওয়া যাবে "+x.t.h+" ঘন্টা":(x.w||"এখন চালু আছে")),extra,x.u)); L.slice(1).forEach(y=>root.append(examCard(y))); };
+  function load(){ const k=++no; last=Date.now(); liveList(cls).then(L=>{ if(k===no) paint(L); }).catch(()=>{ if(k===no&&!root.querySelector(".live")) idle(); }); }
+  root.replaceChildren(face(false,"পরীক্ষার তথ্য দেখা হচ্ছে…")); load();
+  root.pick=c=>{ if(c===cls) return; cls=c; root.replaceChildren(face(false,"পরীক্ষার তথ্য দেখা হচ্ছে…")); load(); };
+  root.fresh=()=>{ if(Date.now()-last>20000) load(); };
+  document.addEventListener("visibilitychange",function v(){ if(!root.isConnected){ document.removeEventListener("visibilitychange",v); return; } if(!document.hidden) root.fresh(); });
+  return root;
 }
 
 function stuClsOk(it,prog){ return !it.c || String(it.c).toLowerCase()===String(prog).toLowerCase() || /^(সব|all)/i.test(it.c); }
@@ -1031,10 +1050,8 @@ function renderPortal(r){
   { const hero=el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:"")));
     if(G365KIDS.length>1){ hero.append(el("button",{type:"button",class:"btn ghost",style:"margin-top:10px;padding:6px 14px;min-height:36px;font-size:14px",onclick:()=>showKidPicker(G365KIDS,window.G365PH,true)},"🔄 অন্য সন্তান ("+bnD(G365KIDS.length)+" জন)")); }
     top.push(hero); }
-  const oex=el("button",{class:"oex",type:"button"},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1"},el("b",{},"Online Exam"),el("small",{},"পরীক্ষার তথ্য দেখা হচ্ছে…")),el("div",{style:"font-size:22px"},"›"));
-  const lv=el("div",{id:"liveBox"});
-  loadLive(r.p,lv,n=>{ const sm=oex.querySelector("small"); if(n>0){ oex.classList.add("live"); sm.textContent="🟢 এখন চালু আছে, নিচে যোগ দাও"; oex.onclick=()=>lv.scrollIntoView({behavior:"smooth",block:"center"}); } else { sm.textContent="এখন কোনো অনলাইন পরীক্ষা চালু নেই"; oex.onclick=()=>{ sm.textContent="পরীক্ষা শুরু হলে এখানেই লিংক আসবে। আপডেটের জন্য আসতে থাকো।"; }; } });
-  const home=el("div",{id:"stHome"},top,oex,lv);
+  const lv=examBox(r.p);
+  const home=el("div",{id:"stHome"},top,lv);
   if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); home.append(c); }
   if(last){
     let imp=null;
@@ -1066,10 +1083,10 @@ function renderPortal(r){
   const old=document.getElementById("snav"); if(old) old.remove();
   const items=[["home","🏠","Home"],["cls","📁","Class"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
   const nav=el("nav",{class:"snav",id:"snav"}); const btns={};
-  const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
+  const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); if(k==="home") lv.fresh(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
   items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t); nav.append(btns[k]); });
   document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
-  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ sm.textContent=r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
+  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ lv.pick(k); sm.textContent=r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
   sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
