@@ -555,16 +555,16 @@ function loadLive(prog,box,cb){
   }).catch(()=>{ if(cb) cb(0); });
 }
 
-/* Kahoot-এর "Your player identifier" ঘরের জন্য: আইডি.নাম, এক চাপে কপি */
-function kahootId(r){ return String(r.id||"").trim()+"."+String(r.n||"").replace(/\s+/g," ").trim(); }
+/* Kahoot-এর "Your player identifier" ঘরের জন্য: শুধু আইডি, এক চাপে কপি */
+function kahootId(r){ return String(r.id||"").trim(); }
 async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(_){}
   const a=el("textarea",{readonly:"",style:"position:fixed;top:0;left:0;opacity:0"}); a.value=t; document.body.append(a); a.select(); a.setSelectionRange(0,t.length); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} a.remove(); return ok; }
 function idCard(r){
   const t=kahootId(r), nm=el("div",{style:"flex:1;min-width:0;font-weight:700;font-size:17px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"},t);
-  const b=el("button",{type:"button",class:"btn",style:"flex:none;width:auto;margin:0;min-height:46px;padding:8px 16px",onclick:async()=>{ const ok=await copyText(t); b.textContent=ok?"কপি হয়েছে ✓":"নামটা চেপে ধরে কপি করো"; clearTimeout(b.tm); b.tm=setTimeout(()=>{ b.textContent="কপি করো"; },4000); }},"কপি করো");
-  return el("div",{class:"card",id:"kidCard"},el("b",{},"🏷️ Kahoot-এ তোমার নাম"),
+  const b=el("button",{type:"button",class:"btn",style:"flex:none;width:auto;margin:0;min-height:46px;padding:8px 16px",onclick:async()=>{ const ok=await copyText(t); b.textContent=ok?"কপি হয়েছে ✓":"আইডিটা চেপে ধরে কপি করো"; clearTimeout(b.tm); b.tm=setTimeout(()=>{ b.textContent="কপি করো"; },4000); }},"কপি করো");
+  return el("div",{class:"card",id:"kidCard"},el("b",{},"🏷️ Kahoot-এ তোমার আইডি"),
     el("div",{style:"display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 8px 8px 12px;border:2px dashed var(--gold);border-radius:12px"},nm,b),
-    el("div",{class:"note"},"আগে নামটা কপি করো, তারপর পরীক্ষা খোলো। “Your player identifier” লেখা ঘরে নামটা পেস্ট করে “OK, go!” চাপো। প্রতিবার এই নামটাই দেবে।"));
+    el("div",{class:"note"},"আগে আইডিটা কপি করো, তারপর পরীক্ষা খোলো। “Your player identifier” লেখা ঘরে আইডিটা পেস্ট করে “OK, go!” চাপো। প্রতিবার এই আইডিটাই দেবে।"));
 }
 function stuClsOk(it,prog){ return !it.c || String(it.c).toLowerCase()===String(prog).toLowerCase() || /^(সব|all)/i.test(it.c); }
 function emptyCard(icon,title,txt){ return el("div",{class:"card emp"},el("div",{class:"ei"},icon),el("b",{},title),el("div",{class:"note"},txt)); }
