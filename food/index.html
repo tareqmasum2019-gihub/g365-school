@@ -207,7 +207,7 @@ const mny=n=>'৳'+bn(Number(n).toLocaleString('en-US'));
 let STK=null;
 /* OWNER RULE (22 Nov 2026): ghee stock is fixed and always orderable until the owner says otherwise. 1=500g 2=1kg 3=250g 4=100g. Remove GFIX to restore real stock. */
 const GFIX={};
-const RSVURL="https://script.google.com/macros/s/AKfycbztN8f7n68N7dJzl00s2N8Q42y6QArsJ0IFvHqzSmulSvC3LEkE8dWl1hel9g6x5Gyvsw/exec";let RSV={},MYR={};
+const RSVURL="https://script.google.com/macros/s/AKfycbxQKikTzJUB9xyIqC4-Vdwd2zTp8BQdLspJQponDR96bof76NI0YNUkhtqbXdsb3vJ6Mg/exec";let RSV={},MYR={};
 const rsvOf=id=>Math.max(0,(+RSV[id]||0)-(+MYR[id]||0));
 const skRaw=p=>GFIX[p.id]!=null?{q:GFIX[p.id],a:1}:(STK?(STK[p.id]||{q:0,a:0}):null);
 const skR=p=>{const r=skRaw(p);return r&&!r.a?{q:Math.max(0,(+r.q||0)-rsvOf(p.id)),a:0}:r};
