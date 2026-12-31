@@ -58,8 +58,15 @@ function show(ids,S){var h="";ids.forEach(function(i){var p=PM[i];var q=S&&S[i]?
 var GALL=[96,97,19,109,82,83,20];
 document.getElementById("tl").innerHTML='<div class="it"><span>স্টক দেখা হচ্ছে…</span></div>';
 function stkApply(s){show(GALL,s)}
-var SHEET="https://docs.google.com/spreadsheets/d/11KqcHILdAIdW_-XgQAPCkxYhAHXuc4PtHW06Ch76wl0/gviz/tq?tqx=out:csv";
-fetch(SHEET+"&_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/G365STK:(\{[\s\S]*\})/.exec(t.replace(/""/g,'"'));if(!m)throw 0;var j=JSON.parse(m[1]);if(!j.s)throw 0;stkApply(j.s)}).catch(function(){fetch("stock.json",{cache:"no-store"}).then(function(r){return r.json()}).then(function(d){if(d&&d.s)stkApply(d.s)}).catch(function(){})});
+var SHEET="https://docs.google.com/spreadsheets/d/11KqcHILdAIdW_-XgQAPCkxYhAHXuc4PtHW06Ch76wl0/gviz/tq?tqx=out:csv",RSVURL="https://script.google.com/macros/s/AKfycbxQKikTzJUB9xyIqC4-Vdwd2zTp8BQdLspJQponDR96bof76NI0YNUkhtqbXdsb3vJ6Mg/exec";
+function stkLoadAll(){var best=null,rs={},n=0;
+function take(j){if(j&&j.s&&Object.keys(j.s).length&&(!best||(j.t||"")>=(best.t||"")))best=j}
+function fin(){if(++n<3||!best)return;var s={},k,r,q;for(k in best.s){r=best.s[k];q=+r.q||0;if(!r.a)q=Math.max(0,q-(+rs[k]||0));s[k]={q:q,a:r.a}}stkApply(s)}
+fetch(SHEET+"&_="+Date.now(),{cache:"no-store"}).then(function(r){return r.text()}).then(function(t){var m=/G365STK:(\{[\s\S]*\})/.exec(t.replace(/""/g,'"'));if(m)take(JSON.parse(m[1]))}).catch(function(){}).then(fin);
+fetch("stock.json",{cache:"no-store"}).then(function(r){return r.json()}).then(take).catch(function(){}).then(fin);
+var c=window.AbortController?new AbortController():null,tm=setTimeout(function(){c&&c.abort()},8000);
+fetch(RSVURL,{cache:"no-store",signal:c?c.signal:undefined}).then(function(r){return r.json()}).then(function(j){clearTimeout(tm);if(j&&j.r)rs=j.r}).catch(function(){}).then(fin)}
+stkLoadAll();setInterval(stkLoadAll,60000);
 function goForm(){try{if(window.parent&&window.parent!==window){window.parent.postMessage("g365-go","*");return false}}catch(e){}return true}
 </script><script>
 /* পাঠ-আড্ডা: প্রতি ৬ সেকেন্ডে এলোমেলো ক্রমে নতুন একজন মনীষী */
