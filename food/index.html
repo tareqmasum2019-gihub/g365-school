@@ -207,7 +207,20 @@ const mny=n=>'৳'+bn(Number(n).toLocaleString('en-US'));
 let STK=null;
 /* OWNER RULE (22 Nov 2026): ghee stock is fixed and always orderable until the owner says otherwise. 1=500g 2=1kg 3=250g 4=100g. Remove GFIX to restore real stock. */
 const GFIX={};
-const skR=p=>GFIX[p.id]!=null?{q:GFIX[p.id],a:1}:(STK?(STK[p.id]||{q:0,a:0}):null);
+const RSVURL="https://script.google.com/macros/s/AKfycbztN8f7n68N7dJzl00s2N8Q42y6QArsJ0IFvHqzSmulSvC3LEkE8dWl1hel9g6x5Gyvsw/exec";let RSV={},MYR={};
+const rsvOf=id=>Math.max(0,(+RSV[id]||0)-(+MYR[id]||0));
+const skRaw=p=>GFIX[p.id]!=null?{q:GFIX[p.id],a:1}:(STK?(STK[p.id]||{q:0,a:0}):null);
+const skR=p=>{const r=skRaw(p);return r&&!r.a?{q:Math.max(0,(+r.q||0)-rsvOf(p.id)),a:0}:r};
+function rsvLoad(){if(!RSVURL)return;const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);fetch(RSVURL,{cache:'no-store',signal:c.signal}).then(r=>r.json()).then(j=>{clearTimeout(t);if(j&&j.r){RSV=j.r;try{draw()}catch(e){}}}).catch(()=>{clearTimeout(t)})}
+async function rsvTake(items,ph){if(!RSVURL)return true;
+ const tok='R'+Date.now().toString(36)+Math.random().toString(36).slice(2,6).toUpperCase();
+ const body={tok,ph:String(ph||''),items:items.map(i=>{const p=PRODUCTS.find(x=>x.id==i.sl),r=p&&skRaw(p);return {sl:i.sl,q:i.qty,cap:(r&&!r.a)?Math.max(0,+r.q||0):null}})};
+ const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);
+ try{const r=await fetch(RSVURL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body),signal:c.signal});clearTimeout(t);const j=await r.json();
+  if(j&&j.ok===false&&j.short&&j.short.length){await new Promise(res=>{rsvLoad();setTimeout(res,1200)});const nm=j.short.map(id=>{const p=PRODUCTS.find(x=>x.id==id);return p?pnm(p):id}).join(', ');warn('এইমাত্র অন্য ক্রেতা নিয়ে নিয়েছেন, স্টক কম: '+nm+'। কার্ট ঠিক করে আবার চাপুন',1);return false}
+  if(j&&j.ok){items.forEach(i=>{MYR[i.sl]=(+MYR[i.sl]||0)+i.qty;RSV[i.sl]=(+RSV[i.sl]||0)+i.qty})}
+ }catch(e){clearTimeout(t)}
+ return true}
 const maxq=k=>{const p=PRODUCTS.find(x=>x.id==k);const r=p&&skR(p);return !r?Infinity:((+r.q||0)<=0?0:(r.a?Infinity:Math.max(0,+r.q||0)))};
 const preOf=p=>false; /* প্রি-অর্ডার বন্ধ: স্টক ০ হলে অর্ডার করা যায় না */
 const pnm=p=>p.name+(preOf(p)?' [Pre Order]':'');
@@ -388,6 +401,7 @@ const doSend=async()=>{
   if(!d||!t||!o){warn('জেলা, উপজেলা ও ডাকঘর বেছে নিন');return}
   if(!/^\d{4}$/.test(c)){warn('৪ ডিজিটের পোস্টকোড লিখুন');return}
   ad='ডাকঘর: '+o+'-'+bn(c)+', থানা: '+t+', জেলা: '+d+'।'}
+ if(!OWNER){$('send').disabled=true;const okR=await rsvTake(items,ph);$('send').disabled=false;if(!okR)return}
  if(!DB||!UID||OWNER){waFB(M,nm,ph,ad,items,net,$('no').value.trim(),cidp(CID||idv));return}$('send').disabled=true;
  try{const ref=DB.doc('vip_orders/'+UID);let prev=[];try{const sn=await ref.get();if(sn.exists)prev=(sn.data().orders||[]).slice(-49)}catch(e){}
   await ref.set({orders:prev.concat([{name:nm,phone:ph,addr:ad,note:$('no').value.trim(),items,net,courier:COUR,charge:chg,cid:cidp(CID||idv),na:window.__NA?1:0,at:new Date().toISOString()}])});
@@ -506,7 +520,7 @@ gOpen(1);
  ov.addEventListener('focusout',()=>{setTimeout(()=>{if(!isF(document.activeElement))sp.style.height='0'},250)});
  if(window.visualViewport)visualViewport.addEventListener('resize',()=>{const a=document.activeElement;if(isF(a)&&ov.contains(a))fit(a)});
 })();
-draw();stkLoad();setInterval(stkLoad,120000);{let n=0;const t=setInterval(()=>{if(STK!==null||++n>12){clearInterval(t);return}stkLoad()},5000)}
+draw();stkLoad();rsvLoad();setInterval(rsvLoad,30000);setInterval(stkLoad,120000);{let n=0;const t=setInterval(()=>{if(STK!==null||++n>12){clearInterval(t);return}stkLoad()},5000)}
 // owner inbox: shown only to people who can edit this page
 const LS={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}}};
 let ORD=[],INB=false,FIRST=true;
