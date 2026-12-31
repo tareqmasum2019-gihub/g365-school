@@ -115,15 +115,39 @@ select{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-
 #gate .gco em{display:block;font-style:normal;margin-top:3px;color:var(--g);font-weight:600;font-size:.82rem}
 #gate .gsr{margin-top:6px}#gate .gsr .ado{cursor:pointer}#gate .gsr small{color:var(--mut)}
 #gsum{margin:6px 0}
+
+/* fixed header, only product list scrolls; compact cart bar */
+#gsum,#sum1,#sum2{display:none!important}
+body{padding-block:0!important}
+#app{height:calc(100dvh - 62px);display:flex;flex-direction:column;overflow:hidden}
+#app>*{flex:none}
+#app>#s3{flex:1 1 auto;min-height:0;display:flex;flex-direction:column}
+#s3>*{flex:none}
+#s3>#list{flex:1 1 auto;min-height:0}
+.hero{margin:4px 0 0}.hero .tg{font-size:.68rem;letter-spacing:1.6px}.hero h1{font-size:1.3rem;margin:0 0 2px}
+#hrow{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:4px 0 0}
+#hrow h2{font-size:1.1rem;margin:0;color:var(--g);white-space:nowrap}
+#ged2{border:1.5px solid var(--g);background:var(--card);color:var(--g);border-radius:5px;padding:5px 9px;font-weight:800;font-size:.76rem;line-height:1.2}
+#catnav{margin:4px 0 0;padding:5px 0;gap:4px}
+#catnav button{border-radius:5px!important;padding:5px 9px;font-size:.82rem}
+.sl .ch{margin:8px 2px 10px;padding:6px 10px;border-radius:6px;border-width:1.5px;box-shadow:none}
+.ch b{font-size:1.05rem}.ch i{font-size:.74rem;margin-top:1px}.ch i:before,.ch i:after{margin:0 5px}
+.card .pn{font-size:1.06rem}.card .p{font-size:1.2rem}.card .stk{font-size:.8rem}.card .add{font-size:.98rem}.card .mc{font-size:.7rem}
+.bar>div:last-child{min-height:0}
+.bar{padding-top:7px;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))}
+.bar .t{width:auto}.bar .t b{font-size:1.15rem}.bar .t small{font-size:.72rem}
+.send{width:auto;min-width:128px;height:42px;padding:0 18px;border-radius:6px;font-size:.95rem}.bar .send br{display:none}
+#cartfin .cfh{padding:8px 16px;font-size:1rem}
+#cartitems>div{padding:4px 0!important}
+#cartitems .q button{width:28px;height:28px;font-size:16px;border-radius:5px}
 </style>
 <div class="w" id="own" hidden><button class="add" id="ownb" style="width:100%;margin-top:12px">📥 অর্ডার ইনবক্স</button><div id="inbox" hidden></div><button class="add" id="stkb" style="width:100%;margin-top:8px">📦 Stock Update</button><button class="add" id="gprev" style="width:100%;margin-top:8px;background:var(--card);color:var(--g);border:1.5px solid var(--g)">👁 ক্রেতার ধাপগুলো দেখুন</button><div id="stkp" hidden><textarea id="stkt" rows="3" placeholder="অ্যাপ থেকে কপি করা কোড এখানে পেস্ট করুন"></textarea><button class="add" id="stks" style="width:100%;margin-top:6px">স্টক বসান</button><div id="stkm" class="msg"></div></div></div>
 <div class="w" id="app">
 <div id="tmsg" role="alert" hidden style="position:sticky;top:env(safe-area-inset-top,0px);z-index:5;margin:8px 0;padding:10px 12px;border-radius:12px;background:var(--warn);color:#fff;font-weight:700;text-align:center"></div>
 <div class="hero"><div class="tg">From Nature to your Home</div><h1>G365 Food অর্ডার</h1></div>
 <button type="button" id="rsb" style="position:fixed;top:max(8px,env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:75;padding:6px 11px;border-radius:99px;border:1.5px solid var(--g);background:var(--card);color:var(--g);font-weight:800;font-size:.78rem;box-shadow:0 2px 8px rgba(0,0,0,.15)">🤝 রিসেলার</button><div id="gsum" class="sumb" hidden></div>
-<p class="sub" style="text-align:center">পণ্য বেছে নিয়ে নিচের Confirm Order চাপুন। আমরা ফোনে নিশ্চিত করব।</p>
-<button type="button" class="trkbtn" data-trk="1" style="margin:2px 0 12px"><span class="ti">📦</span><span class="tx"><b>আপনার পার্সেলের বর্তমান অবস্থান দেখুন</b><small>মোবাইল নম্বর ও আইডি দিয়ে সাথে সাথে জানুন</small></span><span class="ta">›</span></button>
-<div id="s3"><h2 style="font-size:1.05rem;margin:14px 0 4px;color:var(--g)">পণ্য বেছে নিন</h2>
+
+<div id="s3"><div id="hrow"><h2>পণ্য বেছে নিন</h2><button type="button" id="ged2" hidden>✏️ নাম ঠিকানা পরিবর্তন করুন</button></div>
 <div id="tops" hidden></div>
 <div id="catnav"></div>
 <div id="list"></div></div>
@@ -183,7 +207,7 @@ body.trk-on [data-trk].trkbtn{display:flex!important}
 <button type="button" class="add" id="trkg" style="width:100%;margin-top:12px;padding:13px;font-size:1.02rem">🔍 অবস্থা দেখুন</button>
 <div id="trkm" class="msg err" role="alert"></div><div id="trkr"></div></div></div>
 <div id="gate" role="dialog" aria-label="অর্ডার শুরু"><div class="w" id="gin"></div><div class="w" style="padding-top:0"><div id="apkbar" hidden style="margin:0 0 12px;padding:10px 12px;border:1.5px solid var(--g);border-radius:14px;background:var(--card);position:relative"><button type="button" id="apkx" aria-label="বন্ধ করুন" style="position:absolute;top:2px;right:4px;border:0;background:none;color:var(--mut);font-size:1.1rem;padding:4px 8px">✕</button><div style="font-weight:800;color:var(--g);padding-right:22px">📱 G365 Food অ্যাপ</div><div id="apkand" hidden><div style="color:var(--mut);font-size:.82rem;margin:2px 0 8px">ফোনের স্ক্রিনে রাখুন, এক ট্যাপেই অর্ডার করুন।</div><a id="apkdl" href="https://github.com/tareqmasum2019-gihub/g365-school/raw/main/android-food/G365-Food.apk" target="_blank" rel="noopener" style="display:block;text-align:center;padding:11px;border-radius:12px;background:var(--g);color:#fff;font-weight:800;text-decoration:none">⬇ অ্যাপ ডাউনলোড করুন (Android)</a><div style="color:var(--mut);font-size:.76rem;margin-top:6px">ডাউনলোডের পর ফাইলটি খুলে "ইনস্টল" চাপুন। ফোন অনুমতি চাইলে "অনুমতি দিন" চাপুন।</div></div><div id="apkios" hidden style="color:var(--mut);font-size:.84rem;margin-top:2px">হোম স্ক্রিনে রাখতে Safari-র <b>Share</b> বাটন চেপে <b>Add to Home Screen</b> চাপুন।</div></div><script>(function(){try{var ua=navigator.userAgent||'',bar=document.getElementById('apkbar');if(!bar)return;var wv=/; wv\)/.test(ua)||/G365Food/.test(ua),and=/Android/.test(ua),ios=/iPhone|iPad|iPod/.test(ua);try{if(localStorage.getItem('apkx')==='1')return}catch(e){}if(wv)return;if(and){document.getElementById('apkand').hidden=false;bar.hidden=false}else if(ios){document.getElementById('apkios').hidden=false;bar.hidden=false}document.getElementById('apkx').onclick=function(){bar.hidden=true;try{localStorage.setItem('apkx','1')}catch(e){}}}catch(e){}})()</script></div></div>
-<div class="bar"><div id="bmsg" role="alert" hidden style="max-width:520px;margin:0 auto 8px;padding:8px 12px;border-radius:10px;background:var(--warn);color:#fff;font-weight:700;text-align:center"></div><div><div class="t"><b id="tot">৳0</b><small id="cnt">কার্ট খালি</small></div><button class="send" id="send" disabled>Confirm<br>Order</button></div></div>
+<div class="bar"><div id="bmsg" role="alert" hidden style="max-width:520px;margin:0 auto 8px;padding:8px 12px;border-radius:10px;background:var(--warn);color:#fff;font-weight:700;text-align:center"></div><div><div class="t"><b id="tot">৳0</b><small id="cnt">কার্ট খালি</small></div><button class="send" id="send" disabled>Confirm Order</button></div></div>
 
 <script>
 // only selling data is here; cost and stock are never shared with customers
@@ -352,7 +376,7 @@ function chk2(){const g=i=>$(i).value.trim(),dg=x=>x.replace(/[০-৯]/g,d=>'�
  return ''}
 $('next2').onclick=()=>{const er=chk2();if(er){warn(er);return}try{document.activeElement.blur()}catch(x){}STEP2=true;S2PO=COUR==='Post Office';showS3();stepScroll($('sum1'))};
 function cartRender(){const L=document.getElementById('cartitems');if(!L)return;const items=PRODUCTS.filter(p=>CART[p.id]);const sub=items.reduce((a,p)=>a+p.price*CART[p.id],0),ch=COUR?CH[COUR]:0;
- L.innerHTML=items.map(p=>'<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><div style="flex:1;min-width:0;line-height:1.25"><b style="display:inline">'+ee(p.name)+(preOf(p)?'<span class="tag">Pre Order</span>':'')+'</b><br><small style="color:var(--mut)">'+mny(p.price)+' × '+bn(CART[p.id])+' = '+mny(p.price*CART[p.id])+'</small></div><div class="q"><button type="button" data-cm="'+p.id+'" aria-label="কমান">−</button><em>'+bn(CART[p.id])+'</em><button type="button" data-cp="'+p.id+'" aria-label="বাড়ান">+</button></div></div>').join('');
+ L.innerHTML=items.map(p=>'<div style="display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line)"><div style="flex:1;min-width:0;line-height:1.25"><b style="display:inline;font-size:.92rem;font-weight:600">'+ee(p.name)+(preOf(p)?'<span class="tag">Pre Order</span>':'')+'</b></div><div class="q"><button type="button" data-cm="'+p.id+'" aria-label="কমান">−</button><em>'+bn(CART[p.id])+'</em><button type="button" data-cp="'+p.id+'" aria-label="বাড়ান">+</button></div></div>').join('');
  try{$('cartn').textContent=bn(items.reduce((a,p)=>a+CART[p.id],0))+'টি পণ্য'}catch(x){}
  $('carttot').innerHTML='<span>কুরিয়ার '+(COUR?ee(COUR)+' '+mny(ch):'—')+'</span><b style="color:var(--g)">মোট '+mny(sub+ch)+'</b>'}
 
@@ -426,7 +450,7 @@ function poIdx(){if(PI)return PI;if(!GEO)return[];PI=[];const um={},dm={};for(co
 function gGeo(){if(!$('gate').hidden&&G.st===4)gDraw()}
 function gSkip(){$('gate').hidden=true;document.body.style.overflow=''}
 function gOpen(s){try{closeWa()}catch(e){}G.st=s;G.err='';$('gate').hidden=false;document.body.style.overflow='hidden';gDraw();try{$('gate').scrollTop=0}catch(e){}}
-function gStrip(){const e=$('gsum');if(!e)return;if(!STEP2){e.hidden=true;return}e.innerHTML='<span>👤 <b>'+ee(G.nm)+'</b> · '+ee(G.ph)+' · '+ee(COUR)+'</span><button type="button" id="ged">বদলান</button>';e.hidden=false;$('ged').onclick=()=>gOpen(1)}
+function gStrip(){const e=$('ged2');if(!e)return;e.hidden=!STEP2;e.onclick=()=>gOpen(1)}
 function gFinish(){setTimeout(()=>{if(PEND){const k=PEND;PEND=null;try{if(incOK(k)){CART[k]=(CART[k]||0)+1;draw()}}catch(e){}}},0);$('gate').hidden=true;document.body.style.overflow='';const PO=COUR==='Post Office';STEP2=true;S2PO=PO;$('s1').hidden=true;
  $('sum1').innerHTML='<span>✓ কুরিয়ার: <b>'+ee(COUR)+'</b> · ৳'+bn(CH[COUR])+'</span><button type="button" id="ed1">বদলান</button>';$('sum1').hidden=false;$('ed1').onclick=()=>{closeCart();gOpen(3)};
  showS3();$('ed2').onclick=()=>{closeCart();gOpen(1)};gStrip();try{window.scrollTo({top:0})}catch(x){}}
