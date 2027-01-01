@@ -240,10 +240,10 @@ html.rdr main{padding-top:0;padding-bottom:0}
   <section id="formView">
     <h1>ভর্তি ফর্ম</h1>
     <p class="lead">অনলাইনে ইংরেজি শেখার কোর্স। অভিভাবক ফর্মটি পূরণ করুন।</p>
-    <div class="cd" id="cdCard" hidden><div class="cdh">⏳ ক্লাস শুরু হতে বাকি</div><div class="cdg"><div><b id="cdD">০</b><span>দিন</span></div><div><b id="cdH">০</b><span>ঘণ্টা</span></div><div><b id="cdM">০</b><span>মিনিট</span></div><div><b id="cdS">০</b><span>সেকেন্ড</span></div></div><div class="cdf">ক্লাস শুরু: ১ জানুয়ারি ২০২৭, সকাল ৯টা</div></div>
+    <div class="cd" id="cdCard"><div class="cdh">🟢 ক্লাস চলমান</div><div class="cdf">Class 1–10 এর ক্লাস এখন চলছে। আজই ভর্তি হয়ে ক্লাসে যোগ দিন।</div></div>
     <div class="card" style="margin-top:0">
       <div class="info">
-        <div><b>কোর্স শুরু</b>১ জানুয়ারি ২০২৭</div>
+        <div><b>ক্লাসের অবস্থা</b>ক্লাস চলমান</div>
         <div><b>মাসিক ফি</b>১০০ টাকা</div>
         <div><b>ক্লাস</b>অনলাইন</div>
         <div><b>গ্যারান্টি</b>ভালো না লাগলে ১০০ টাকা ফেরত</div>
@@ -307,7 +307,7 @@ html.rdr main{padding-top:0;padding-bottom:0}
       <div class="step"><div class="n">২</div><div class="t"><b>নিচের বার্তাটি WhatsApp-এ পাঠান</b>
         <div class="note">বার্তাটি ব্যক্তিগতভাবে পাঠান, গ্রুপে নয়, কারণ এতে আপনার মোবাইল নম্বর ও ঠিকানা আছে।</div></div></div>
       <div class="step"><div class="n">৩</div><div class="t"><b>ক্লাসের WhatsApp গ্রুপে যোগ দিন</b>
-        <div class="note">ভর্তি নিশ্চিত হলে শিক্ষার্থীকে ID ও ক্লাসরুমের পাসওয়ার্ড দেওয়া হবে।</div></div></div>
+        <div class="note">ভর্তি নিশ্চিত হলে শিক্ষার্থীর স্টুডেন্ট আইডি (Student ID) WhatsApp-এ জানানো হবে। ঢুকতে লাগবে এই আইডি আর আপনার WhatsApp নম্বর।</div></div></div>
     </div>
 
     <div class="card">
@@ -329,7 +329,7 @@ html.rdr main{padding-top:0;padding-bottom:0}
     <div class="card" style="margin-top:0">
       <label id="pIdL">১. ক্লাসে চাপো</label>
       <div class="idp" id="pCls" role="group" aria-labelledby="pIdL"></div>
-      <div id="pNoW" hidden><label for="pNo">২. নিজের ID বেছে নাও</label><select id="pNo"></select></div>
+      <div id="pNoW" hidden><label for="pNo">২. নিজের স্টুডেন্ট আইডি (Student ID) বেছে নাও</label><select id="pNo"></select></div>
       <input id="pId" type="hidden">
       <label for="pPh">৩. অভিভাবকের WhatsApp নম্বর *</label>
       <input id="pPh" name="tel" type="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="tel">
@@ -337,10 +337,10 @@ html.rdr main{padding-top:0;padding-bottom:0}
       <div class="err" id="pErr" hidden></div>
       <div id="kidPick" hidden style="margin-top:10px"></div>
       <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখো</button>
-      <button class="btn green" id="pForgot" type="button" style="margin-top:10px;width:100%">💬 ID ভুলে গেছেন? শিক্ষককে মেসেজ দিন</button>
+      <button class="btn green" id="pForgot" type="button" style="margin-top:10px;width:100%">💬 স্টুডেন্ট আইডি ভুলে গেছেন? শিক্ষককে মেসেজ দিন</button>
       <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখো (নমুনা শিক্ষার্থী)</button>
     </div>
-    <p class="note">ID মনে না থাকলে ID না বেছে শুধু নম্বর দিলেও হবে। নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
+    <p class="note">স্টুডেন্ট আইডি মনে না থাকলে আইডি না বেছে শুধু নম্বর দিলেও হবে। নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক স্টুডেন্ট আইডি ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
   </div>
   <div id="pView" hidden></div>
 </section>
@@ -353,7 +353,6 @@ html.rdr main{padding-top:0;padding-bottom:0}
 const BKASH = "01752958832";       /* বিকাশ নম্বর */
 const TEACHER_WA = "8801752958832"; /* বার্তা পাঠানোর WhatsApp নম্বর (দেশের কোডসহ) */
 const FEE = "১০০ টাকা";
-const START_TEXT = "১ জানুয়ারি ২০২৭";
 const Q = "?s=cl&p=a&mlu=4&ilr=4";
 const G = "https://chat.whatsapp.com/";
 const PROGRAMS = [
@@ -485,12 +484,6 @@ $("again").addEventListener("click", ()=>{
 <script>
 /* ===== অভিভাবক পোর্টাল ===== */
 const bnD = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-/* ⏳ ক্লাস শুরুর কাউন্টডাউন: ১ জানুয়ারি ২০২৭, সকাল ৯টা (ঢাকা) = 03:00 UTC */
-(function(){ const T=Date.UTC(2027,0,1,3,0,0), card=document.getElementById("cdCard"); if(!card) return;
-  function tick(){ let ms=T-Date.now(); if(ms<=0){ card.innerHTML='<div class="cdh">🎉 ক্লাস শুরু হয়েছে!</div>'; card.hidden=false; clearInterval(iv); return; }
-    const s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
-    document.getElementById("cdD").textContent=bnD(d); document.getElementById("cdH").textContent=bnD(h); document.getElementById("cdM").textContent=bnD(m); document.getElementById("cdS").textContent=bnD(x); card.hidden=false; }
-  const iv=setInterval(tick,1000); tick(); })();
 const MON = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const fmtD = d => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||""); return m? bnD(+m[3])+" "+MON[+m[2]-1]+" "+bnD(m[1]) : (d||""); };
 let GD=null; try{ GD=JSON.parse($("gdata").textContent); }catch(_){ GD=null; }
@@ -562,9 +555,9 @@ async function copyText(t){ try{ await navigator.clipboard.writeText(t); return 
 function idCard(r){
   const t=kahootId(r), nm=el("div",{style:"flex:1;min-width:0;font-weight:700;font-size:17px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"},t);
   const b=el("button",{type:"button",class:"btn",style:"flex:none;width:auto;margin:0;min-height:46px;padding:8px 16px",onclick:async()=>{ const ok=await copyText(t); b.textContent=ok?"কপি হয়েছে ✓":"আইডিটা চেপে ধরে কপি করো"; clearTimeout(b.tm); b.tm=setTimeout(()=>{ b.textContent="কপি করো"; },4000); }},"কপি করো");
-  return el("div",{class:"card",id:"kidCard"},el("b",{},"🏷️ Kahoot-এ তোমার আইডি"),
+  return el("div",{class:"card",id:"kidCard"},el("b",{},"🏷️ তোমার স্টুডেন্ট আইডি (Student ID)"),
     el("div",{style:"display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 8px 8px 12px;border:2px dashed var(--gold);border-radius:12px"},nm,b),
-    el("div",{class:"note"},"আগে আইডিটা কপি করো, তারপর পরীক্ষা খোলো। “Your player identifier” লেখা ঘরে আইডিটা পেস্ট করে “OK, go!” চাপো। প্রতিবার এই আইডিটাই দেবে।"));
+    el("div",{class:"note"},"Kahoot-এ এই স্টুডেন্ট আইডি লাগবে। আগে আইডিটা কপি করো, তারপর পরীক্ষা খোলো। “Your player identifier” লেখা ঘরে আইডিটা পেস্ট করে “OK, go!” চাপো। প্রতিবার এই আইডিটাই দেবে।"));
 }
 function stuClsOk(it,prog){ return !it.c || String(it.c).toLowerCase()===String(prog).toLowerCase() || /^(সব|all)/i.test(it.c); }
 function emptyCard(icon,title,txt){ return el("div",{class:"card emp"},el("div",{class:"ei"},icon),el("b",{},title),el("div",{class:"note"},txt)); }
@@ -654,7 +647,7 @@ function classPaneP(prog,sid,paper,onBack){
     if(name==="Sentence"){
       const days=u1Days(), cur=dInfo&&!dInfo.man?dInfo.n:days.length;
       const dt=dInfo&&dInfo.t?String(dInfo.t).split("-"):null, nxt=dt&&dt.length===3?bnD(Number(dt[2]))+" "+MON[Number(dt[1])-1]:"";
-      view.append(el("p",{class:"note",style:"margin:0 0 8px"},cur<1?"ক্লাস শুরু হলে প্রতিদিন একটা করে সেট খুলবে।":"আজ পর্যন্ত খোলা সেট: Day "+bnD(Math.min(cur,days.length))+"। আগের সব সেট আবার পড়তে পারবে।"));
+      view.append(el("p",{class:"note",style:"margin:0 0 8px"},cur<1?"ক্লাস চলমান। প্রতিদিন একটা করে সেট খুলবে।":"আজ পর্যন্ত খোলা সেট: Day "+bnD(Math.min(cur,days.length))+"। আগের সব সেট আবার পড়তে পারবে।"));
       days.forEach((d,i)=>{ if(i<cur) view.append(el("div",{class:"card",style:"margin:8px 0"},el("div",{class:"note"},"Day "+bnD(i+1)+" · "+d.t),el("div",{style:"font-size:18px;line-height:1.6;margin-top:4px"},d.items.map(x=>el("div",{},"• "+x))))); });
       if(cur<days.length) view.append(el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309"},el("div",{style:"font-size:30px"},"🔒"),el("b",{},"পরের সেটগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},nxt?"পরের সেট খুলবে "+nxt+" সকাল ৬টায়।":"প্রতিদিন নতুন সেট খুলবে।")));
       return;
@@ -673,7 +666,7 @@ function dayNote(prog,LIM0){ const B0=MYBOOKS[prog], LIM=LIM0-((B0&&B0.off)||0);
   const MB=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
   let t=d&&d.t?String(d.t).split("-"):null; const dt=t&&t.length===3?bnD(Number(t[2]))+" "+MB[Number(t[1])-1]:"";
   if(d&&!d.man){
-    if(!d.n) return "নমুনা: বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। ২ ও ৩ নম্বর পাতায় 🔊 বাটন চাপলে শুনতে পাবে আর ছবি নড়বে। ক্লাস শুরু হলে"+(dt?" ("+dt+")":"")+" প্রতিদিন একটু একটু করে নতুন পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করো।";
+    if(!d.n) return "নমুনা: বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। ২ ও ৩ নম্বর পাতায় 🔊 বাটন চাপলে শুনতে পাবে আর ছবি নড়বে। ক্লাস চলমান, প্রতিদিন একটু একটু করে নতুন পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করো।";
     return "আজ Day "+bnD(d.n)+" · বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। "+(dt?"পরের পাতা খুলবে "+dt+" সকাল ৬টায়। ":"")+"আগের সব পাতা আবার পড়তে পারবে।";
   }
   return "আজ বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবে।";
@@ -1029,7 +1022,7 @@ function renderPortal(r){
   const v=$("pView"), top=[]; v.replaceChildren();
   const taken=(r.ex||[]).filter(e=>!e.a);
   const last=taken[taken.length-1], prev=taken[taken.length-2];
-  { const hero=el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:"")));
+  { const hero=el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},"Student ID: "+r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:"")));
     if(G365KIDS.length>1){ hero.append(el("button",{type:"button",class:"btn ghost",style:"margin-top:10px;padding:6px 14px;min-height:36px;font-size:14px",onclick:()=>showKidPicker(G365KIDS,window.G365PH,true)},"🔄 অন্য সন্তান ("+bnD(G365KIDS.length)+" জন)")); }
     top.push(hero); }
   const oex=el("button",{class:"oex",type:"button"},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1"},el("b",{},"Online Exam"),el("small",{},"পরীক্ষার তথ্য দেখা হচ্ছে…")),el("div",{style:"font-size:22px"},"›"));
@@ -1059,7 +1052,7 @@ function renderPortal(r){
     keys.forEach(k=>{ const [y,m]=k.split("-"); c.append(el("div",{style:"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"},el("span",{},MON[+m-1]+" "+bnD(y)),el("span",{class:"pill2 "+(r.fee[k]?"ok":"no")},r.fee[k]?"পরিশোধিত ✓":"বাকি"))); }); home.append(c); }
   home.append(el("div",{class:"note",style:"text-align:center;margin:14px 0;font-style:italic"},"“Whoever follows a path in pursuit of knowledge, Allah will make easy for him the path to Paradise.” — Prophet Muhammad (PBUH)"));
   home.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
-  home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করো"));
+  home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("শিক্ষার্থী: "+r.n+"\nস্টুডেন্ট আইডি: "+r.id+"\n\nএই শিক্ষার্থী সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করো"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); } $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px",onclick:()=>showTab("A")},"📝 আরেকজনকে ভর্তি করুন"));
   const panes={home,cls:el("div",{hidden:""},(r.id===DEMO_ID?demoPane:classPane)(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ো। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"),subPane(r))};
@@ -1070,13 +1063,13 @@ function renderPortal(r){
   const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
   items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t); nav.append(btns[k]); });
   document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
-  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ sm.textContent=r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
+  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
   sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
 async function enterKid(r,ph,remember){
   const e=$("pErr"); window.G365PH=ph; await loadCtl(r.id);
-  if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ "+r.n+" এর ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু হবে।"; e.hidden=false; return false; }
+  if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ "+r.n+" এর স্টুডেন্ট আইডি এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, আইডি আবার চালু হবে।"; e.hidden=false; return false; }
   if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id:r.id,ph})); }catch(_){} }
   const kp=$("kidPick"); if(kp) kp.hidden=true;
   renderPortal(r); return true;
@@ -1084,24 +1077,24 @@ async function enterKid(r,ph,remember){
 function showKidPicker(kids,ph,remember){
   const box=$("kidPick"); box.replaceChildren(); box.hidden=false;
   box.append(el("b",{style:"display:block;margin:4px 0 8px"},"👨‍👩‍👧 কার জন্য দেখবেন? বাছাই করুন"));
-  kids.forEach(k=>box.append(el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px;text-align:left",onclick:async()=>{ $("pGo").disabled=true; const ok=await enterKid(k,ph,remember); $("pGo").disabled=false; if(!ok) box.hidden=false; }},"🎒 "+k.n+" · "+k.p+" · "+k.id)));
+  kids.forEach(k=>box.append(el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px;text-align:left",onclick:async()=>{ $("pGo").disabled=true; const ok=await enterKid(k,ph,remember); $("pGo").disabled=false; if(!ok) box.hidden=false; }},"🎒 "+k.n+" · "+k.p+" · Student ID: "+k.id)));
   $("pLogin").hidden=false; const v=$("pView"); v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); }
   $("pPh").value=ph; box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 async function portalLogin(id,ph,remember){
   const e=$("pErr"); e.hidden=true;
   id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
-  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent=id?"সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।":"১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
+  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent=id?"সঠিক স্টুডেন্ট আইডি এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।":"১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
   $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
   const done=()=>{ $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখো"; };
   if(!id){ /* শুধু নম্বর দিয়ে: সব সন্তান */
     let kids=await kidsOf(ph); if(!kids.length && await freshCheck()) return false; done();
-    if(!kids.length){ e.textContent="এই নম্বরে কোনো ভর্তি পাওয়া যায়নি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও, অথবা ক্লাস ও ID বাছাই করো। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
+    if(!kids.length){ e.textContent="এই নম্বরে কোনো ভর্তি পাওয়া যায়নি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও, অথবা ক্লাস ও স্টুডেন্ট আইডি বাছাই করো। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
     G365KIDS=kids; if(kids.length===1) return enterKid(kids[0],ph,remember);
     showKidPicker(kids,ph,remember); return true;
   }
   let r=await openRecord(id,ph); if(!r && await freshCheck()) return false;
-  if(!r){ done(); e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
+  if(!r){ done(); e.textContent="স্টুডেন্ট আইডি বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
   G365KIDS=await kidsOf(ph); if(!G365KIDS.some(k=>k.id===r.id)) G365KIDS.push(r); done();
   return enterKid(r,ph,remember);
 }
@@ -1113,7 +1106,7 @@ async function portalLogin(id,ph,remember){
     for(let i=1;i<=(cnt[c]||0);i++){ const id="G365-"+c+"-"+String(i).padStart(3,"0"); if(GD.rec[await sha16("g365|"+id)]) L.push(id); }
     if(me!==run) return;
     const op=id=>el("option",{value:id},id), G=[]; for(let i=0;i<L.length;i+=50) G.push(L.slice(i,i+50));
-    ns.replaceChildren(el("option",{value:""},"এখানে চেপে ID বাছো"),...(G.length>1?G.map(g=>el("optgroup",{label:g[0].slice(-3)+" – "+g[g.length-1].slice(-3)},...g.map(op))):L.map(op)));
+    ns.replaceChildren(el("option",{value:""},"এখানে চেপে স্টুডেন্ট আইডি বাছো"),...(G.length>1?G.map(g=>el("optgroup",{label:g[0].slice(-3)+" – "+g[g.length-1].slice(-3)},...g.map(op))):L.map(op)));
     if(L.length===1){ ns.value=L[0]; $("pId").value=L[0]; }
     $("pNoW").hidden=false; }
   ns.addEventListener("change",()=>{ $("pId").value=ns.value; $("pErr").hidden=true; });
@@ -1123,7 +1116,7 @@ $("pGo").addEventListener("click",()=>portalLogin($("pId").value,$("pPh").value,
 /* ID ভুলে গেলে: নম্বরসহ শিক্ষককে WhatsApp মেসেজ */
 $("pForgot").addEventListener("click",()=>{ const e=$("pErr"), ph=toEn($("pPh").value).replace(/[\s-]/g,"").replace(/^\+?88/,"");
   if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="আগে উপরের ঘরে ভর্তির সময় দেওয়া WhatsApp নম্বরটি লেখো, তারপর আবার এই বাটনে চাপো।"; e.hidden=false; $("pPh").focus(); return; }
-  e.hidden=true; window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("আসসালামু আলাইকুম, আমি আমার আইডি ভুলে গেছি। আমার WhatsApp নম্বর: "+ph),"_blank"); });
+  e.hidden=true; window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("আসসালামু আলাইকুম, আমি আমার স্টুডেন্ট আইডি (Student ID) ভুলে গেছি। আমার WhatsApp নম্বর: "+ph),"_blank"); });
 $("pDemo").addEventListener("click",()=>{ $("pId").value="G365-DEMO-000"; $("pPh").value="01700000000"; portalLogin("G365-DEMO-000","01700000000",false); });
 [ "pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
 function showTab(t){
