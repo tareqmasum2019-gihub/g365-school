@@ -217,6 +217,27 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .bkTabs button.on{border-color:transparent;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
 .bkTabs button.lk{opacity:.6}
 html,body{overscroll-behavior-y:none}
+/* ===== My Work ও Achievement ===== */
+.snav button{flex:1 1 auto;padding:0;font-size:11.5px}
+.wkH{background:linear-gradient(150deg,#24397a,#16254f 55%,#0e1938);color:#fff;border-radius:18px;padding:16px;display:flex;gap:16px;align-items:center;margin:0 0 14px;box-shadow:0 8px 22px #16254f33}
+.wkH .t{min-width:0;flex:1}.wkH h2{margin:0;font-size:22px;line-height:1.25}.wkH p{margin:3px 0 0;font-size:14px;color:#dbe3f7;line-height:1.45}
+.ring{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(#f2b705 calc(var(--p)*1%),#ffffff26 0)}
+.ring>div{width:68px;height:68px;border-radius:50%;background:#16254f;display:grid;place-items:center;text-align:center;line-height:1.1}.ring b{font-size:21px;display:block}.ring small{font-size:11px;color:#dbe3f7}
+.wk3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 6px}
+.wk3 div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 4px;text-align:center;font-size:13px;color:var(--muted)}.wk3 b{display:block;font-size:24px;line-height:1.2;color:var(--ink)}
+.wk3 .r b{color:#dc2626}.wk3 .g b{color:#16a34a}.wk3 .y b{color:#b45309}
+.wkS{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:20px 2px 8px}.wkS b{font-size:18px}.wkS span{font-size:13px;color:var(--muted)}
+.wkL{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.wkR{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:10px 12px;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;text-align:left;font:inherit}.wkL>.wkR:first-child{border-top:0}
+button.wkR{cursor:pointer}button.wkR:active{background:#f2b70522}button.wkR:focus-visible{outline:3px solid var(--gold);outline-offset:-3px}
+.wkR .i{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-size:20px;background:#dc26261a}.wkR .i.g{background:#16a34a22}.wkR .i.y{background:#f2b70533}
+.wkR .m{flex:1;min-width:0}.wkR .m b{display:block;font-size:16px;line-height:1.35}.wkR .m small{display:block;font-size:13px;color:var(--muted);line-height:1.4}
+.wkR .e{flex:none;font-size:14px;font-weight:700;color:var(--muted);text-align:right}.wkR .e.go{background:var(--head);color:#fff;border-radius:99px;padding:5px 13px}.wkR .e.p{color:#15803d;font-size:16px}
+.wkE{padding:18px 14px;text-align:center;font-size:15px}.wkE b{display:block;font-size:17px}
+.wkM{width:100%;min-height:46px;border:0;border-top:1px solid var(--line);background:transparent;color:inherit;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+.rmk{display:inline-block;border-radius:99px;padding:3px 13px;font-size:14px;font-weight:700;margin-top:8px}
+.rmk.a{background:#dcfce7;color:#14532d}.rmk.b{background:#fef3c7;color:#713f12}.rmk.c{background:#fee2e2;color:#7f1d1d}.rmk.n{background:#e5e7eb;color:#374151}
+@media (prefers-color-scheme:dark){.wk3 .y b{color:#fbbf24}.wk3 .r b{color:#f87171}.wk3 .g b,.wkR .e.p{color:#4ade80}}
 /* 🔴 বাকি কাজের সংখ্যা (নোটিফিকেশন) */
 .nb{font-style:normal;background:#dc2626;color:#fff;font-weight:700;font-size:13px;line-height:22px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;text-align:center;box-sizing:border-box;text-shadow:none}
 .nb[hidden]{display:none}
@@ -407,8 +428,6 @@ const SHEET_URL = "https://script.google.com/macros/s/AKfycbxUsPsiLOzZVAdiszDMzE
 /* ---- শিক্ষক এখানে যোগ করবেন (বই, নোট, প্রপার্টি, অফলাইন) ---- */
 const SITE="https://tareqmasum2019-gihub.github.io/g365-school/";
 const MYBOOKS={"Class 1":{n:98,off:5,dir:SITE+"book1/p",name:"English for Today, Class One"},"Class 2":{n:106,off:6,def:3,dir:SITE+"book2/p",name:"English for Today, Class Two"},"Class 3":{n:130,off:6,def:3,dir:SITE+"book3/p",name:"English for Today, Class Three"},"Class 4":{n:98,off:6,def:3,dir:SITE+"book4/p",name:"English for Today, Class Four"},"Class 5":{n:118,off:6,def:3,dir:SITE+"book5/p",name:"English for Today, Class Five"},"Class 6":{n:115,off:5,def:3,dir:SITE+"book6/p",name:"English for Today, Class Six"},"Class 7":{n:122,off:5,def:3,dir:SITE+"book7/p",name:"English for Today, Class Seven"},"Class 8":{n:162,off:5,def:3,dir:SITE+"book8/p",name:"English for Today, Class Eight"},"Class 9":{n:214,off:5,def:3,dir:SITE+"book9/p",name:"English for Today, Classes Nine and Ten"},"Class 10":{n:214,off:5,def:3,dir:SITE+"book9/p",name:"English for Today, Classes Nine and Ten"},"Class 9 Grammar":{n:322,off:5,def:3,sfx:"-g",dir:SITE+"book9g/p",name:"English Grammar and Composition, Classes Nine and Ten"},"Class 10 Grammar":{n:322,off:5,def:3,sfx:"-g",dir:SITE+"book9g/p",name:"English Grammar and Composition, Classes Nine and Ten"},"Class 8 Grammar":{n:250,off:5,def:3,sfx:"-g",dir:SITE+"book8g/p",name:"English Grammar and Composition, Class Eight"},"Class 7 Grammar":{n:210,off:5,def:3,sfx:"-g",dir:SITE+"book7g/p",name:"English Grammar and Composition, Class Seven"},"Class 6 Grammar":{n:122,off:5,def:3,sfx:"-g",dir:SITE+"book6g/p",name:"English Grammar and Composition, Class Six"}}; /* off = সামনের ৫টা পাতা (মলাট/সূচি) আগে থেকেই খোলা; Plan/Control-এর সংখ্যা = বইয়ের নিচের ★ পাতার নম্বর */
-const MYNOTES=[]; /* {c:"Class 1", t:"নোটের নাম", u:"https://…pdf"} — c না দিলে সবার জন্য */
-const MYPROPS=[]; /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
 const MYPRAC=[];  /* {c:"", t:"শিরোনাম", u:"লিংক", d:"ছোট বিবরণ"} */
 const SHEET_KEY = "g365-201f7a34066f";
 const $ = id => document.getElementById(id);
@@ -572,14 +591,14 @@ function examBox(r){
   const face=(live,sub,go)=>el(go?"button":"div",{class:"oex"+(live?" live":""),style:"box-sizing:border-box",...(go?{type:"button",onclick:go}:{})},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1;min-width:0"},el("b",{},"Online Exam"),el("small",{},sub)),go?el("div",{style:"font-size:22px","aria-hidden":"true"},"⌄"):null);
   const idle=t=>root.replaceChildren(face(false,t||"এখন কোনো পরীক্ষা চালু নেই। পরীক্ষা শুরু হলে এখানেই পাবে।"),idCard(r));
   const step=(n,t,...k)=>el("li",{},el("i",{"aria-hidden":"true"},bnD(n)),el("div",{},el("b",{},t),...k));
-  const start=x=>{ const a=el("a",{class:"exgo",href:x.u,target:"_blank",rel:"noopener"},"▶ পরীক্ষা শুরু করো"), b=el("div",{class:"exone"},x.n?el("div",{class:"note"},x.n):null,a);
+  const start=x=>{ const a=el("a",{class:"exgo",href:x.u,target:"_blank",rel:"noopener",onclick:()=>exMark(r.id,x.u)},"▶ পরীক্ষা শুরু করো"), b=el("div",{class:"exone"},x.n?el("div",{class:"note"},x.n):null,a);
     if(x.t){ const n=el("b",{}); b.append(el("div",{class:"exleft"},"⏳ আর ",n," বাকি")); setTimeout(()=>examTick(n,x.t,load),0); } return b; };
-  const paint=L=>{ if(!L.length){ idle(); return; }
+  const paint=L=>{ root.list=L; nbPaint(); if(root.onlist) root.onlist(); if(!L.length){ idle(); return; }
     const box=el("div",{class:"exbox"},el("ol",{},step(1,"তোমার স্টুডেন্ট আইডি কপি করো",idRow(r)),step(2,"পরীক্ষা খোলো",...L.map(start)),step(3,"নামের ঘরে শুধু আইডি দাও",el("div",{class:"note"},"“Your player identifier” লেখা ঘরে আইডিটা পেস্ট করে “OK, go!” চাপো।"),el("div",{class:"exwarn"},"⚠️ নাম লিখবে না, শুধু স্টুডেন্ট আইডি"))));
     root.replaceChildren(el("div",{class:"exlive"},face(true,"🟢 পরীক্ষা চালু আছে। নিচের ৩ ধাপ দেখো",()=>box.querySelector(".exgo").scrollIntoView({behavior:"smooth",block:"center"})),box)); };
   function load(){ const k=++no; last=Date.now(); liveList(cls).then(L=>{ if(k===no) paint(L); }).catch(()=>{ if(k===no&&!root.querySelector(".live")) idle(); }); }
   idle("পরীক্ষার তথ্য দেখা হচ্ছে…"); load();
-  root.pick=c=>{ if(c===cls) return; cls=c; idle("পরীক্ষার তথ্য দেখা হচ্ছে…"); load(); };
+  root.pick=c=>{ if(c===cls) return; cls=c; root.list=[]; idle("পরীক্ষার তথ্য দেখা হচ্ছে…"); load(); };
   root.fresh=()=>{ if(Date.now()-last>20000) load(); };
   document.addEventListener("visibilitychange",function v(){ if(!root.isConnected){ document.removeEventListener("visibilitychange",v); return; } if(!document.hidden) root.fresh(); });
   return root;
@@ -627,7 +646,8 @@ const bkSeenKey=(bk,sid)=>bkDoneKey(bk,sid).replace("sbkd:","sbks:");
 function bkSeen(bk,sid,i){ const s=new Set(lsArr(bkSeenKey(bk,sid))); if(!s.has(i)){ s.add(i); try{ localStorage.setItem(bkSeenKey(bk,sid),JSON.stringify([...s])); }catch(_){} } nbPaint(); }
 function bkHeard(bk,sid){ const h=bk+" | পাতা "; return Object.keys(pcGet(sid)).filter(k=>k.startsWith(h)).map(k=>parseInt(k.slice(h.length),10)); }
 const sntKey=(prog,sid)=>"g365:snt:"+sid+"-"+prog;
-function todoBook(bk,sid,a,b){ const B=MYBOOKS[bk]; if(!B) return 0; const d=new Set([...lsArr(bkDoneKey(bk,sid)),...lsArr(bkSeenKey(bk,sid)),...bkHeard(bk,sid)]), to=Math.min(b||B.n,ctlLim(bk,B.n)); let n=0; for(let i=Math.max(a||1,(B.off||0)+1);i<=to;i++) if(!d.has(i)) n++; return n; }
+const bkDoneSet=(bk,sid)=>new Set([...lsArr(bkDoneKey(bk,sid)),...lsArr(bkSeenKey(bk,sid)),...bkHeard(bk,sid)]);
+function todoBook(bk,sid,a,b){ const B=MYBOOKS[bk]; if(!B) return 0; const d=bkDoneSet(bk,sid), to=Math.min(b||B.n,ctlLim(bk,B.n)); let n=0; for(let i=Math.max(a||1,(B.off||0)+1);i<=to;i++) if(!d.has(i)) n++; return n; }
 function sntOpen(prog){ if(prog!=="Class 1") return 0; const x=CTL&&CTL.d?CTL.d["class 1"]:null, N=u1Days().length; return x&&!x.man?Math.max(0,Math.min(N,x.n)):N; }
 function todoSnt(prog,sid){ const d=new Set(lsArr(sntKey(prog,sid))); let n=0; for(let i=1;i<=sntOpen(prog);i++) if(!d.has(i)) n++; return n; }
 function todoPaper(prog,sid,paper){ return paper===2?todoBook(prog+" Grammar",sid):todoBook(prog,sid)+todoSnt(prog,sid); }
@@ -636,6 +656,84 @@ function nbSet(e){ const n=e.nbf(); e.hidden=!n; e.textContent=n>99?"৯৯+":bn
 function nb(f){ const e=el("i",{class:"nb"}); e.nbf=f; nbSet(e); return e; }
 function nbPaint(){ document.querySelectorAll(".nb").forEach(e=>{ if(e.nbf) nbSet(e); }); }
 
+/* ===== 📋 My Work ও 🏆 Achievement: সব হিসাব শিক্ষার্থীর নিজের কাজ থেকে ===== */
+const lsObj=k=>{ try{ const o=JSON.parse(localStorage.getItem(k)||"{}"); return o&&typeof o==="object"&&!Array.isArray(o)?o:{}; }catch(_){ return {}; } };
+const lsPut=(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(_){} };
+const dhDay=n=>new Date(Date.now()+(6+24*(n||0))*3600e3).toISOString().slice(0,10);
+const rdKey=(bk,sid)=>bkDoneKey(bk,sid).replace("sbkd:","rdc:"), qzKey=(bk,sid)=>bkDoneKey(bk,sid).replace("sbkd:","qzs:");
+/* কতবার পড়েছে: n = মোট বার, d = আলাদা কত দিন, l = শেষ দিন */
+function rdAdd(bk,sid,i){ const o=lsObj(rdKey(bk,sid)), x=o[i]||{n:0,d:0,l:""}, t=dhDay(); x.n++; if(x.l!==t){ x.d++; x.l=t; } o[i]=x; lsPut(rdKey(bk,sid),o); }
+function qzAdd(bk,sid,i,t,b,n){ const o=lsObj(qzKey(bk,sid)), k=t+i, x=o[k]||{b:0,n}; x.b=Math.max(x.b,b); x.n=n; o[k]=x; lsPut(qzKey(bk,sid),o); }
+function pgName(bk,i){ const u=(BOOK_UNITS[bk]||[]).find(x=>i>=x.a&&i<=x.b); if(!u) return ""; const l=(u.ls||[]).filter(x=>x[1]<=i).pop(); return u.t+(l?" · "+l[0]:""); }
+const papersOf=prog=>MYBOOKS[prog+" Grammar"]?[1,2]:[1], bkOf=(prog,n)=>n===2?prog+" Grammar":prog;
+const exOpened=sid=>new Set(lsArr("g365:exo:"+sid));
+function exMark(sid,u){ const s=exOpened(sid); s.add(u); lsPut("g365:exo:"+sid,[...s].slice(-60)); nbPaint(); }
+/* সব কাজের তালিকা: শেষ আর বাকি */
+function workOf(prog,sid){
+  const todo=[], done=[], two=papersOf(prog).length>1, heard=pcGet(sid);
+  papersOf(prog).forEach(n=>{ const bk=bkOf(prog,n), B=MYBOOKS[bk]; if(!B) return; const off=B.off||0, lim=ctlLim(bk,B.n), d=bkDoneSet(bk,sid), rc=lsObj(rdKey(bk,sid));
+    for(let i=off+1;i<=lim;i++){ const h=bk+" | পাতা "+i+" |", x={k:"pg",paper:n,bk,i,no:i-off,t:"বইয়ের পাতা "+bnD(i-off),s:(two?(n===2?"2nd Paper · ":"1st Paper · "):"")+pgName(bk,i),rd:(rc[i]||{}).n||0,dy:(rc[i]||{}).d||0,ls:Object.keys(heard).filter(k=>k.startsWith(h)).reduce((a,k)=>a+heard[k],0)};
+      (d.has(i)?done:todo).push(x); } });
+  const sd=new Set(lsArr(sntKey(prog,sid))), D=u1Days(); for(let i=1;i<=sntOpen(prog);i++) (sd.has(i)?done:todo).push({k:"snt",paper:1,i,t:"Sentence · Day "+bnD(i),s:D[i-1].items.join(" ")});
+  return {todo,done};
+}
+/* পয়েন্ট: পাতা ৫ · সেট ৫ · অন্য দিনে আবার পড়া ২ (পাতায় সর্বোচ্চ ১০) · 🔊 শোনা ১ (পাতায় সর্বোচ্চ ৫) · Quiz ৫ বা যত নম্বর পায় */
+function ptsOf(prog,sid,W){
+  const pg=W.done.filter(x=>x.k==="pg"), sn=W.done.filter(x=>x.k==="snt"), all=pg.concat(W.todo.filter(x=>x.k==="pg")); let qn=0,qp=0;
+  papersOf(prog).forEach(n=>{ const o=lsObj(qzKey(bkOf(prog,n),sid)); Object.keys(o).forEach(k=>{ qn++; qp+=o[k].b; }); });
+  const re=all.reduce((a,x)=>a+Math.max(0,x.dy-1),0), L=[["📖","পাতা পড়া",bnD(pg.length)+"টি পাতা",pg.length*5],["🔁","অন্য দিনে আবার পড়া",bnD(re)+" বার",all.reduce((a,x)=>a+Math.min(10,Math.max(0,x.dy-1)*2),0)],["🎧","🔊 শুনে শুনে পড়া",bnD(all.reduce((a,x)=>a+x.ls,0))+" বার",all.reduce((a,x)=>a+Math.min(5,x.ls),0)],["📝","Quiz",bnD(qn)+"টি",qp]];
+  if(sntOpen(prog)) L.push(["💬","Sentence",bnD(sn.length)+"টি সেট",sn.length*5]);
+  return {L,sum:L.reduce((a,x)=>a+x[3],0)};
+}
+function remark(p,any){
+  if(!any) return ["n","Not started","এখনো কাজ শুরু হয়নি। আজই শুরু করো!"];
+  return p>=90?["a","Excellent","অসাধারণ! সব কাজ সময়মতো হচ্ছে।"]:p>=70?["a","Very Good","খুব ভালো! আর একটু করলেই সেরা।"]:p>=50?["a","Good","ভালো হচ্ছে। বাকি কাজগুলোও শেষ করো।"]:p>=25?["b","Need Improvement","আরও মনোযোগ দাও, কাজ জমে যাচ্ছে।"]:["c","Bad","অনেক কাজ বাকি। প্রতিদিন একটু একটু করে শেষ করো।"];
+}
+const wkSec=(t,s)=>el("div",{class:"wkS"},el("b",{},t),s?el("span",{},s):null);
+const wkRow=(ic,c,t,s,end,ec,go)=>el(go?"button":"div",{class:"wkR",...(go?{type:"button",onclick:go}:{})},el("div",{class:"i "+c,"aria-hidden":"true"},ic),el("div",{class:"m"},el("b",{},t),s?el("small",{},s):null),end?el("div",{class:"e "+(ec||"")},end):null);
+/* লম্বা তালিকা: প্রথম কয়টা, বাকিটা বাটনে */
+function wkList(rows,n){ const b=el("div",{class:"wkL"},rows.slice(0,n)); if(rows.length>n){ const m=el("button",{type:"button",class:"wkM",onclick:()=>{ m.remove(); b.append(...rows.slice(n)); }},"আরও "+bnD(rows.length-n)+"টি দেখো ▾"); b.append(m); } return b; }
+const ringEl=(p,t,s)=>el("div",{class:"ring",style:"--p:"+p},el("div",{},el("div",{},el("b",{},t),el("small",{},s))));
+function nextWork(prog){
+  const out=[]; let when="";
+  const day=t=>t===dhDay()?"আজ সকাল ৬টায়":t===dhDay(1)?"আগামীকাল সকাল ৬টায়":fmtD(t)+" সকাল ৬টায়";
+  papersOf(prog).forEach(n=>{ const bk=bkOf(prog,n), B=MYBOOKS[bk], d=CTL&&CTL.d?CTL.d[bk.toLowerCase()]:null; if(!B||!d||d.man||!d.t||!d.tp) return; when=when||day(d.t);
+    const off=B.off||0, now=ctlLim(bk,B.n)-off, pp=papersOf(prog).length>1?(n===2?"2nd Paper · ":"1st Paper · "):"", nm=pgName(bk,d.tp+off);
+    if(d.tp>now) out.push(["📖","বইয়ের পাতা "+(d.tp-now>1?bnD(now+1)+" থেকে "+bnD(d.tp):bnD(d.tp)),pp+nm,"নতুন"]); else out.push(["📖","বইয়ের পাতা "+bnD(d.tp)+" ভালো করে পড়া",pp+nm,"পড়া"]);
+    if(bk==="Class 1"){ const D=u1Days(); if(d.n<D.length) out.push(["💬","Sentence · Day "+bnD(d.n+1),D[d.n].items.join(" "),"নতুন"]); } });
+  return {out,when};
+}
+function workPane(r,cls,lv,goTo,goExam){
+  const root=el("div",{hidden:""});
+  root.draw=()=>{ const prog=cls(), W=workOf(prog,r.id), op=exOpened(r.id), ex=lv.list||[], exT=ex.filter(x=>!op.has(x.u)), exD=ex.filter(x=>op.has(x.u));
+    const nT=W.todo.length+exT.length, nD=W.done.length+exD.length, p=nT+nD?Math.round(100*nD/(nT+nD)):0, N=nextWork(prog);
+    const T=exT.map(x=>wkRow("🎯","y","Online Exam",(x.n||"")+(x.t?" · আর "+leftTxt(examLeft(x.t)).split(" মিনিট")[0]+" মিনিট":""),"পরীক্ষা","go",goExam)).concat(W.todo.map(x=>wkRow(x.k==="pg"?"📖":"💬","",x.t,x.s,"খোলো","go",()=>goTo(x))));
+    const F=exD.map(x=>wkRow("🎯","g","Online Exam",(x.n||"")+" · পরীক্ষা খোলা হয়েছে","✓","p")).concat(W.done.slice().reverse().map(x=>wkRow("✅","g",x.t,[x.s,x.rd?bnD(x.rd)+" বার পড়েছে":"",x.ls?"🎧 "+bnD(x.ls)+" বার":""].filter(Boolean).join(" · "),"✓","p",()=>goTo(x))));
+    root.replaceChildren(el("div",{class:"wkH"},ringEl(p,bnD(p)+"%","শেষ"),el("div",{class:"t"},el("h2",{},"My Work"),el("p",{},!(nT+nD)?"কাজ খুললে এখানে দেখা যাবে।":nT?"আরও "+bnD(nT)+"টি কাজ বাকি। নিচের কাজে চাপ দিলে সরাসরি খুলবে।":"🎉 সব কাজ শেষ! খুব ভালো করেছ।"))),
+      el("div",{class:"wk3"},el("div",{class:"r"},el("b",{},bnD(nT)),"বাকি"),el("div",{class:"g"},el("b",{},bnD(nD)),"শেষ"),el("div",{class:"y"},el("b",{},bnD(N.out.length)),"এরপর")),
+      wkSec("🔴 বাকি কাজ",nT?bnD(nT)+"টি":""),nT?wkList(T,8):el("div",{class:"wkL wkE"},el("b",{},"🎉 কোনো কাজ বাকি নেই"),"নতুন কাজ এলে এখানে দেখাবে।"),
+      wkSec("📅 এরপরের কাজ",N.when),N.out.length?wkList(N.out.map(x=>wkRow(x[0],"y",x[1],x[2],x[3])),8):el("div",{class:"wkL wkE"},"শিক্ষক নতুন কাজ দিলে এখানে দেখাবে।"),
+      wkSec("✅ শেষ হয়েছে",nD?bnD(nD)+"টি":""),nD?wkList(F,6):el("div",{class:"wkL wkE"},"একটা কাজ শেষ করলেই এখানে জমা হবে।")); };
+  return root;
+}
+function achvPane(r,cls){
+  const root=el("div",{hidden:""}), subs=el("div",{}); let asked=0;
+  const medal=n=>n===1?"🥇":n===2?"🥈":n===3?"🥉":"🎯";
+  function loadSubs(){ if(!SHEET_URL||Date.now()-asked<60000) return; asked=Date.now();
+    fetch(SHEET_URL+"?sub=1&id="+encodeURIComponent(r.id)+"&ph="+encodeURIComponent(window.G365PH||"")+"&t="+Date.now()).then(x=>x.json()).then(a=>{ a=Array.isArray(a)?a:[]; if(!a.length){ subs.replaceChildren(); return; }
+      subs.replaceChildren(wkSec("✍️ হাতের লেখার নম্বর",bnD(a.length)+"টি জমা"),wkList(a.map(x=>wkRow("✍️","y",x.ty||"হাতের লেখা",[x.t,x.c].filter(Boolean).join(" · "),x.m!==""&&x.m!=null?String(x.m):"দেখা হয়নি",x.m?"p":"")),5)); }).catch(()=>{ asked=0; }); }
+  root.draw=()=>{ const prog=cls(), W=workOf(prog,r.id), P=ptsOf(prog,r.id,W), tot=W.todo.length+W.done.length, p=tot?Math.round(100*W.done.length/tot):0, R=remark(p,W.done.length);
+    const E=(r.ex||[]), T=E.filter(e=>!e.a), sum=T.reduce((a,e)=>a+(Number(e.s)||0),0), ok=T.reduce((a,e)=>a+(e.c||0),0), qs=T.reduce((a,e)=>a+(e.c||0)+(e.i||0),0), best=T.length?Math.min(...T.map(e=>Number(e.r)||999)):0;
+    const pgs=W.done.concat(W.todo).filter(x=>x.k==="pg"&&(x.rd||x.ls)).sort((a,b)=>b.rd-a.rd||b.ls-a.ls);
+    root.replaceChildren(el("div",{class:"wkH"},ringEl(p,bnD(P.sum),"পয়েন্ট"),el("div",{class:"t"},el("h2",{},"Achievement"),el("span",{class:"rmk "+R[0]},R[1]),el("p",{},R[2]))),
+      wkSec("🎯 পরীক্ষার ফল",T.length?bnD(T.length)+"টি পরীক্ষা":""),
+      T.length?el("div",{class:"wk3",style:"margin-bottom:8px"},el("div",{class:"y"},el("b",{},bnD(Math.round(sum))),"মোট মার্কস"),el("div",{class:"g"},el("b",{},qs?bnD(ok)+"/"+bnD(qs):"–"),"সঠিক উত্তর"),el("div",{},el("b",{},bnD(best)),"সেরা পজিশন")):"",
+      E.length?wkList(E.slice().reverse().map(e=>{ if(e.a) return wkRow("➖","",e.t,fmtD(e.d),"অনুপস্থিত"); const q=pct(e); return wkRow(medal(Number(e.r)),"y",e.t,fmtD(e.d)+" · "+bnD(Math.round(e.s||0))+" মার্কস"+(e.c!=null?" · সঠিক "+bnD(e.c)+"/"+bnD((e.c||0)+(e.i||0)):"")+(q!=null?" · "+remark(q,1)[1]:""),bnD(e.r)+"/"+bnD(e.of),"p"); }),6):el("div",{class:"wkL wkE"},el("b",{},"এখনো রেজাল্ট আসেনি"),"পরীক্ষার পর শিক্ষক রেজাল্ট দিলে মার্কস ও পজিশন এখানে দেখাবে।"),
+      wkSec("⭐ My Classroom-এর পয়েন্ট","মোট "+bnD(P.sum)),wkList(P.L.map(x=>wkRow(x[0],"g",x[1],x[2],"+"+bnD(x[3]),"p")),9),
+      wkSec("📖 বই কতবার পড়েছে",pgs.length?"মোট "+bnD(pgs.reduce((a,x)=>a+x.rd,0))+" বার":""),pgs.length?wkList(pgs.map(x=>wkRow("📖","y",x.t,x.s,[bnD(x.rd)+" বার",x.ls?"🎧 "+bnD(x.ls):""].filter(Boolean).join(" · "))),5):el("div",{class:"wkL wkE"},"বইয়ের পাতা খুলে পড়লে এখানে গোনা হবে।"),
+      subs,el("p",{class:"note",style:"margin:14px 2px"},"পয়েন্টের নিয়ম: পাতা বা সেট শেষ করলে ৫, অন্য দিনে আবার পড়লে ২, 🔊 শুনলে ১, Quiz-এ সর্বোচ্চ ১০। ক্লাসরুমের পয়েন্ট এই ফোনে জমা থাকে।")); loadSubs(); };
+  return root;
+}
 /* ===== My Class: শিক্ষকের ড্যাশবোর্ডের মতো ফোল্ডার ===== */
 const U1SETS=[
  ["Lesson 1: Good Morning (1)",["Good morning.","How are you?","I am fine.","Thank you."]],
@@ -664,6 +762,7 @@ function classPane(prog,sid,onBack){
   chooser.append(rHead(prog,onBack),el("div",{class:"note",style:"margin:6px 0 10px"},"Two classrooms: choose one."),tile(1,"📖","#6b5a1d","English for Today"),tile(2,"📘","#1d4f6b","English Grammar and Composition"));
   root.append(chooser,host); ctx(prog);
   root.goLast=()=>{ if(cur&&cur.goLast) cur.goLast(); };
+  root.openTo=(n,w,i)=>{ openPaper(n); cur.openTo(n,w,i); };
   return root;
 }
 /* ডেমো আইডি: সব ক্লাস বদলে দেখা যায় */
@@ -679,6 +778,7 @@ function demoPane(prog,sid){
   list.forEach(k=>{ btns[k]=el("button",{type:"button","aria-label":k,style:"min-height:44px;padding:0;border:0;border-radius:12px;font-weight:700;font-size:17px;cursor:pointer",onclick:()=>{ pick(k); if(root.onpick) root.onpick(k); }},k.slice(6)); row.append(btns[k]); });
   pick(list.includes(prog)?prog:list[0]);
   root.goLast=()=>{ if(cur&&cur.goLast) cur.goLast(); };
+  root.openTo=(n,w,i)=>cur.openTo(n,w,i);
   return root;
 }
 function classPaneP(prog,sid,paper,onBack){
@@ -717,6 +817,7 @@ function classPaneP(prog,sid,paper,onBack){
   grid.append(rHead(ttl,onBack),g);
   root.append(grid,view); ctx(ttl);
   root.goLast=()=>{ if(!view.hidden&&bookEl&&view.contains(bookEl)) bookEl.goLast(); };
+  root.openTo=(n,w,i)=>{ anStop(); if(w==="snt"){ open("Sentence"); return; } openBook(); bookEl.goTo(i); };
   return root;
 }
 function dayNote(prog,LIM0){ const B0=MYBOOKS[prog], LIM=LIM0-((B0&&B0.off)||0);
@@ -832,7 +933,7 @@ function gqOpen(cfg){
     card.append(fb);
   }
   function end(){
-    card.replaceChildren(head()); const n=order.length, p=score/n;
+    card.replaceChildren(head()); const n=order.length, p=score/n; if(cfg.onend) cfg.onend(score,n);
     const em=p===1?"🏆":p>=.8?"🌟":p>=.5?"👍":"💪";
     card.append(E("div","font-size:64px;text-align:center;margin-top:8px",em),E("div","font-size:26px;font-weight:800;text-align:center;margin:6px 0",bn(score)+" / "+bn(n)),
       E("div","font-size:17px;text-align:center;margin-bottom:12px",p===1?"Perfect! You know What's, name's and I'm now.":p>=.8?"Very good! A little more practice and you will get all right.":p>=.5?"Good try! Play again to do even better.":"No problem! Play again and you will learn it."));
@@ -1004,7 +1105,7 @@ function bookPane(prog,sid){
   inp.addEventListener("change",jmp); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") inp.blur(); });
   const bar=el("div",{class:"bkBar"},mk("◀",()=>step(-1),"Previous page","go"),inp,el("span",{class:"tot"},"/ "+(N-OFF)),mk("▶",()=>step(1),"Next page","go"),mk("🔍",()=>{ zoom=!zoom; fit(); },"Zoom"),mk("🔒",()=>unmarkDlg(p,p),"পড়া হয়নি করো"));
   const swB=el("button",{type:"button",class:"bkSw",role:"switch","aria-label":"Mark page done",onclick:()=>tog(p)},el("span",{class:"tr"},el("span",{class:"kn"})),el("span",{class:"tx"},"Not done"));
-  const qz=(c,cls,t)=>el("button",{type:"button",class:"bkQz "+c,hidden:"",onclick:()=>{ const b=boxes[p-1].querySelector(cls); if(b){ b.click(); bkSeen(prog,sid,p); } }},t);
+  const qz=(c,cls,t)=>el("button",{type:"button",class:"bkQz "+c,hidden:"",onclick:()=>{ const b=boxes[p-1].querySelector(cls); if(b){ const g=c==="g", pg=p; if(g) GQ_DATA[prog][pg].onend=(s,n)=>qzAdd(prog,sid,pg,"g",s,n); else qzAdd(prog,sid,pg,"v",5,5); b.click(); readOnce(); bkSeen(prog,sid,p); } }},t);
   const qzB=qz("",".vqBtn","✨ Quiz"), qzG=qz("g",".gqBtn","🧩 Quiz");
   /* 🔊 কথোপকথন: ভয়েসওয়ালা পাতায় বাজায়, অন্য পাতায় থাকলে সেই পাতায় নিয়ে যায় */
   const vp=boxes.map((x,i)=>x.querySelector(".hs")?i+1:0).filter(Boolean);
@@ -1022,8 +1123,10 @@ function bookPane(prog,sid){
   function snap(){ wrap.scrollTop=0; if(!document.documentElement.classList.contains("rdr")) window.scrollTo(0,Math.max(0,root.getBoundingClientRect().top+scrollY-hh())); }
   /* শেষ খোলা পাতার পরে গেলে 🔒 কার্ড */
   function step(d){ if(end){ end=false; if(d<0){ go(p); return; } end=true; return; } if(d>0&&p>=LIM&&LIM<N){ end=true; anStop(); vis(); return; } go(p+d); }
-  let rdT=0;
-  function readWatch(){ clearInterval(rdT); if(vp.includes(p)||p<=OFF) return; let s=0; rdT=setInterval(()=>{ if(!root.isConnected){ clearInterval(rdT); return; } if(document.hidden||!wrap.clientWidth||locked||end) return; if(++s>=10){ clearInterval(rdT); bkSeen(prog,sid,p); } },1000); }
+  let rdT=0, rdC=false;
+  function readOnce(){ if(rdC||p<=OFF) return; rdC=true; rdAdd(prog,sid,p); }
+  list.addEventListener("click",e=>{ if(e.target.closest(".hs")) readOnce(); },true);
+  function readWatch(){ clearInterval(rdT); rdC=false; if(p<=OFF) return; let s=0; rdT=setInterval(()=>{ if(!root.isConnected){ clearInterval(rdT); return; } if(document.hidden||!wrap.clientWidth||locked||end) return; if(++s>=10){ clearInterval(rdT); readOnce(); if(!vp.includes(p)) bkSeen(prog,sid,p); } },1000); }
   function go(i){ end=false; i=Math.max(ra,Math.min(rb,Math.round(i)||ra)); if(i!==p) anStop(); setP(i); readWatch(); vis(); fit(); snap(); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); }
   const tabs=el("div",{class:"bkTabs"});
   function drawTabs(){
@@ -1036,7 +1139,7 @@ function bookPane(prog,sid){
   function selUnit(k,to){ const u=UN[k]; lsOpen=(k===ut&&to===undefined)?!lsOpen:false; ut=k; end=false; locked=u.a>LIM; ra=u.a; rb=Math.min(LIM,u.b);
     if(locked){ drawTabs(); anStop(); vis(); window.scrollTo(0,0); return; }
     try{ localStorage.setItem(ukey,String(k)); }catch(_){} drawTabs(); go(to||((p<ra||p>rb)?ra:p)); }
-  const root=el("div",{},tabs,tb,wrap,lockCard,bar); root.cnt=cnt;
+  const root=el("div",{},tabs,tb,wrap,lockCard,bar); root.cnt=cnt; root.goTo=i=>selUnit(0,i);
   if(p<ra||p>rb) p=ra;
   boxes.forEach((_,i)=>paint(i+1)); upCnt(); drawTabs(); setP(p); vis();
   window.addEventListener("resize",()=>{ if(root.isConnected) fit(); });
@@ -1113,13 +1216,16 @@ function renderPortal(r){
   home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("শিক্ষার্থী: "+r.n+"\nস্টুডেন্ট আইডি: "+r.id+"\n\nএই শিক্ষার্থী সম্পর্কে একটি প্রশ্ন ছিল।"+APPTXT),"_blank")},"💬 শিক্ষককে WhatsApp করো"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); } $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px",onclick:()=>showTab("A")},"📝 আরেকজনকে ভর্তি করুন"));
-  const panes={home,cls:el("div",{hidden:""},(r.id===DEMO_ID?demoPane:classPane)(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ো। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"),subPane(r))};
-  v.append(panes.home,panes.cls,panes.note,panes.prop,panes.prac);
+  let navCls=r.p;
+  const goTo=x=>{ sel("cls"); panes.cls.firstChild.openTo(x.paper,x.k,x.i); };
+  lv.onlist=()=>{ if(!panes.work.hidden) panes.work.draw(); };
+  const panes={home,cls:el("div",{hidden:""},(r.id===DEMO_ID?demoPane:classPane)(r.p,r.id)),work:workPane(r,()=>navCls,lv,x=>goTo(x),()=>{ sel("home"); setTimeout(()=>lv.scrollIntoView({block:"start"}),50); }),achv:achvPane(r,()=>navCls),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"),subPane(r))};
+  v.append(panes.home,panes.cls,panes.work,panes.achv,panes.prac);
   const old=document.getElementById("snav"); if(old) old.remove();
-  const items=[["home","🏠","Home"],["cls","📁","Class"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
-  let navCls=r.p; const nav=el("nav",{class:"snav",id:"snav"}); const btns={};
-  const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); if(k==="home") lv.fresh(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
-  items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t,k==="cls"?nb(()=>todoClass(navCls,r.id)):null); nav.append(btns[k]); });
+  const items=[["home","🏠","Home"],["cls","📁","Class"],["work","📋","My Work"],["achv","🏆","Achievement"],["prac","🧪","Offline Practical"]];
+  const nav=el("nav",{class:"snav",id:"snav"}); const btns={};
+  const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); if(k==="home") lv.fresh(); if(panes[k].draw) panes[k].draw(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
+  items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t,k==="cls"?nb(()=>todoClass(navCls,r.id)):k==="work"?nb(()=>todoClass(navCls,r.id)+(lv.list||[]).filter(x=>!exOpened(r.id).has(x.u)).length):null); nav.append(btns[k]); });
   document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
   { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ navCls=k; nbPaint(); lv.pick(k); sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
   sel("home");
