@@ -217,6 +217,14 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .bkTabs button.on{border-color:transparent;background:linear-gradient(135deg,#2563eb,#7c3aed);color:#fff}
 .bkTabs button.lk{opacity:.6}
 html,body{overscroll-behavior-y:none}
+/* 🔴 বাকি কাজের সংখ্যা (নোটিফিকেশন) */
+.nb{font-style:normal;background:#dc2626;color:#fff;font-weight:700;font-size:13px;line-height:22px;min-width:22px;height:22px;padding:0 6px;border-radius:99px;text-align:center;box-sizing:border-box;text-shadow:none}
+.nb[hidden]{display:none}
+.cgrid button,.snav button,.bigc{position:relative}
+.cgrid .nb,.bigc .nb{position:absolute;top:7px;right:7px;box-shadow:0 0 0 2px #fff}
+.snav .nb{position:absolute;top:2px;left:calc(50% + 6px);box-shadow:0 0 0 2px var(--head)}
+.bkTabs .nb{display:inline-block;margin-left:6px;font-size:12px;line-height:18px;min-width:18px;height:18px;padding:0 5px;vertical-align:middle}
+.bkTabs .nb[hidden]{display:none}
 html.rdr,html.rdr body{overflow:hidden}
 html.rdr main{padding-top:0;padding-bottom:0}
 .bkWrap{overflow:hidden;touch-action:none;-webkit-overflow-scrolling:touch}.bkWrap.zm{overflow:auto;touch-action:auto;overscroll-behavior:contain}
@@ -611,6 +619,19 @@ async function loadCtl(id){
   return CTL;
 }
 
+/* ===== 🔴 নোটিফিকেশন: খোলা হয়েছে কিন্তু এখনো করা হয়নি এমন কাজের সংখ্যা। কাজ শেষ করলে সংখ্যা কমে, সব শেষ হলে চলে যায় ===== */
+const lsArr=k=>{ try{ const a=JSON.parse(localStorage.getItem(k)||"[]"); return Array.isArray(a)?a:[]; }catch(_){ return []; } };
+const bkDoneKey=(bk,sid)=>"g365:sbkd:"+(sid===DEMO_ID?sid+"-"+bk:sid+((MYBOOKS[bk]&&MYBOOKS[bk].sfx)||""));
+const sntKey=(prog,sid)=>"g365:snt:"+sid+"-"+prog;
+function todoBook(bk,sid,a,b){ const B=MYBOOKS[bk]; if(!B) return 0; const d=new Set(lsArr(bkDoneKey(bk,sid))), to=Math.min(b||B.n,ctlLim(bk,B.n)); let n=0; for(let i=Math.max(a||1,(B.off||0)+1);i<=to;i++) if(!d.has(i)) n++; return n; }
+function sntOpen(prog){ if(prog!=="Class 1") return 0; const x=CTL&&CTL.d?CTL.d["class 1"]:null, N=u1Days().length; return x&&!x.man?Math.max(0,Math.min(N,x.n)):N; }
+function todoSnt(prog,sid){ const d=new Set(lsArr(sntKey(prog,sid))); let n=0; for(let i=1;i<=sntOpen(prog);i++) if(!d.has(i)) n++; return n; }
+function todoPaper(prog,sid,paper){ return paper===2?todoBook(prog+" Grammar",sid):todoBook(prog,sid)+todoSnt(prog,sid); }
+function todoClass(prog,sid){ return todoPaper(prog,sid,1)+todoPaper(prog,sid,2); }
+function nbSet(e){ const n=e.nbf(); e.hidden=!n; e.textContent=n>99?"৯৯+":bnD(n); e.setAttribute("aria-label",bnD(n)+"টি কাজ বাকি"); }
+function nb(f){ const e=el("i",{class:"nb"}); e.nbf=f; nbSet(e); return e; }
+function nbPaint(){ document.querySelectorAll(".nb").forEach(e=>{ if(e.nbf) nbSet(e); }); }
+
 /* ===== My Class: শিক্ষকের ড্যাশবোর্ডের মতো ফোল্ডার ===== */
 const U1SETS=[
  ["Lesson 1: Good Morning (1)",["Good morning.","How are you?","I am fine.","Thank you."]],
@@ -635,7 +656,7 @@ function classPane(prog,sid,onBack){
   let cur=null;
   function showChooser(){ host.hidden=true; chooser.hidden=false; host.replaceChildren(); cur=null; ctx(prog); window.scrollTo(0,0); }
   function openPaper(n){ cur=classPaneP(prog,sid,n,showChooser); host.replaceChildren(cur); chooser.hidden=true; host.hidden=false; window.scrollTo(0,0); }
-  const tile=(n,ic,bg,sub)=>el("button",{type:"button",class:"bigc",style:"background:"+bg,onclick:()=>openPaper(n)},el("div",{style:"flex:none;font-size:38px"},ic),el("div",{style:"min-width:0"},el("div",{class:"a"},prog),el("div",{class:"b"},PAPN(n)),el("div",{class:"c"},sub+" ›")));
+  const tile=(n,ic,bg,sub)=>el("button",{type:"button",class:"bigc",style:"background:"+bg,onclick:()=>openPaper(n)},el("div",{style:"flex:none;font-size:38px"},ic),el("div",{style:"min-width:0"},el("div",{class:"a"},prog),el("div",{class:"b"},PAPN(n)),el("div",{class:"c"},sub+" ›")),nb(()=>todoPaper(prog,sid,n)));
   chooser.append(rHead(prog,onBack),el("div",{class:"note",style:"margin:6px 0 10px"},"Two classrooms: choose one."),tile(1,"📖","#6b5a1d","English for Today"),tile(2,"📘","#1d4f6b","English Grammar and Composition"));
   root.append(chooser,host); ctx(prog);
   root.goLast=()=>{ if(cur&&cur.goLast) cur.goLast(); };
@@ -670,23 +691,25 @@ function classPaneP(prog,sid,paper,onBack){
     const nm=B.name.split(",")[0]; grid.hidden=true; view.hidden=false; bookEl.onback=()=>{ anStop(); open("Books"); }; view.replaceChildren(bookEl); ctx(ttl+" › "+nm); window.scrollTo(0,0);
     setTimeout(()=>bookEl.goLast(),30);
   }
+  function sntBtn(day){ const k=sntKey(prog,sid), b=el("button",{type:"button",class:"btn",style:"margin-top:10px",onclick:()=>{ const s=new Set(lsArr(k)); if(s.has(day)) s.delete(day); else s.add(day); try{ localStorage.setItem(k,JSON.stringify([...s])); }catch(_){} pt(); nbPaint(); }});
+    const pt=()=>{ const on=lsArr(k).includes(day); b.className="btn "+(on?"green":"ghost"); b.textContent=on?"✓ পড়া শেষ":"পড়া শেষ হলে এখানে চাপো"; b.setAttribute("aria-pressed",String(on)); }; pt(); return b; }
   function open(name){
     grid.hidden=true; view.hidden=false; view.replaceChildren(rHead(ttl+" › "+name,showGrid)); ctx(ttl+" › "+name); window.scrollTo(0,0);
     if(name==="Books"){
       view.append(el("button",{type:"button",class:"bigc bk",style:"background:"+(paper===2?"#1d4f6b":"#6b5a1d"),onclick:openBook},el("img",{alt:"Cover",src:B.dir+"001.webp"}),
-        el("div",{style:"min-width:0"},el("div",{class:"a"},"National Curriculum Textbook"),el("div",{class:"b"},B.name),el("div",{class:"c"},(paper===2?"Second Paper":"First Paper")+" · Open ›"))),bookEl.cnt); return; }
+        el("div",{style:"min-width:0"},el("div",{class:"a"},"National Curriculum Textbook"),el("div",{class:"b"},B.name),el("div",{class:"c"},(paper===2?"Second Paper":"First Paper")+" · Open ›")),nb(()=>todoBook(bkKey,sid))),bookEl.cnt); return; }
     if(name==="Sentence"){
       const days=u1Days(), cur=dInfo&&!dInfo.man?dInfo.n:days.length;
       const dt=dInfo&&dInfo.t?String(dInfo.t).split("-"):null, nxt=dt&&dt.length===3?bnD(Number(dt[2]))+" "+MON[Number(dt[1])-1]:"";
       view.append(el("p",{class:"note",style:"margin:0 0 8px"},cur<1?"ক্লাস চলমান। প্রতিদিন একটা করে সেট খুলবে।":"আজ পর্যন্ত খোলা সেট: Day "+bnD(Math.min(cur,days.length))+"। আগের সব সেট আবার পড়তে পারবে।"));
-      days.forEach((d,i)=>{ if(i<cur) view.append(el("div",{class:"card",style:"margin:8px 0"},el("div",{class:"note"},"Day "+bnD(i+1)+" · "+d.t),el("div",{style:"font-size:18px;line-height:1.6;margin-top:4px"},d.items.map(x=>el("div",{},"• "+x))))); });
+      days.forEach((d,i)=>{ if(i<cur) view.append(el("div",{class:"card",style:"margin:8px 0"},el("div",{class:"note"},"Day "+bnD(i+1)+" · "+d.t),el("div",{style:"font-size:18px;line-height:1.6;margin-top:4px"},d.items.map(x=>el("div",{},"• "+x))),sntBtn(i+1))); });
       if(cur<days.length) view.append(el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309"},el("div",{style:"font-size:30px"},"🔒"),el("b",{},"পরের সেটগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},nxt?"পরের সেট খুলবে "+nxt+" সকাল ৬টায়।":"প্রতিদিন নতুন সেট খুলবে।")));
       return;
     }
     view.append(emptyCard("🔒",name+" — শিগগিরই আসছে","এই ফোল্ডারের কাজ সাজানো হচ্ছে। শিক্ষক চালু করলে এখানে দেখা যাবে।"));
   }
   const g=el("div",{class:"cgrid"});
-  folders.forEach(([nm,ic,on],i)=>g.append(el("button",{type:"button",class:on?"":"soon",style:"background:"+hue(i),onclick:()=>open(nm)},el("span",{},el("span",{class:"ic"},ic),nm),el("small",{},on?"Open":"Soon"))));
+  folders.forEach(([nm,ic,on],i)=>g.append(el("button",{type:"button",class:on?"":"soon",style:"background:"+hue(i),onclick:()=>open(nm)},el("span",{},el("span",{class:"ic"},ic),nm),el("small",{},on?"Open":"Soon"),nm==="Books"&&B?nb(()=>todoBook(bkKey,sid)):nm==="Sentence"&&paper!==2&&on?nb(()=>todoSnt(prog,sid)):null)));
   grid.append(rHead(ttl,onBack),g);
   root.append(grid,view); ctx(ttl);
   root.goLast=()=>{ if(!view.hidden&&bookEl&&view.contains(bookEl)) bookEl.goLast(); };
@@ -917,7 +940,7 @@ function bookPane(prog,sid){
   const upCnt=()=>{ cnt.textContent=B.name+" · Done "+[...done].filter(x=>x>OFF).length+"/"+(N-OFF)+" pages"+(LIM<N?" · open up to page "+(LIM-OFF):"")+" · switch on = ✓ Done"; };
   const boxes=[];
   function paint(i){ const x=boxes[i-1], d=done.has(i); x.style.borderColor=d?"#16a34a":""; x.style.borderWidth=d?"3px":"1px"; x.querySelector(".ov").style.display=d?"block":"none"; if(i===p) tbUp(); }
-  function save(){ try{ localStorage.setItem(dkey,JSON.stringify([...done])); }catch(_){} }
+  function save(){ try{ localStorage.setItem(dkey,JSON.stringify([...done])); }catch(_){} nbPaint(); }
   function tog(i){ if(done.has(i)){ unmarkDlg(i,i); return; } done.add(i); save(); paint(i); upCnt(); }
   function unmarkDlg(a,b){
     const MASTER="2339"; /* শিক্ষকের মাস্টার পিন: শুধু ভুলে যাওয়া পিন নতুন করতে */
@@ -999,7 +1022,7 @@ function bookPane(prog,sid){
   const tabs=el("div",{class:"bkTabs"});
   function drawTabs(){
     const r1=el("div",{},el("button",{type:"button",class:"bk",onclick:()=>root.onback&&root.onback()},"← Back")); let on=null;
-    UN.forEach((u,k)=>{ const lk=u.a>LIM, b=el("button",{type:"button",class:(k===ut?"on ":"")+(lk?"lk":""),onclick:()=>selUnit(k)},(lk?"🔒 ":"")+u.t+(k===ut&&u.ls&&!lk?(lsOpen?" ▴":" ▾"):"")); if(k===ut) on=b; r1.append(b); });
+    UN.forEach((u,k)=>{ const lk=u.a>LIM, b=el("button",{type:"button",class:(k===ut?"on ":"")+(lk?"lk":""),onclick:()=>selUnit(k)},(lk?"🔒 ":"")+u.t+(k===ut&&u.ls&&!lk?(lsOpen?" ▴":" ▾"):""),lk||u.b<=OFF?null:nb(()=>todoBook(prog,sid,u.a,u.b))); if(k===ut) on=b; r1.append(b); });
     tabs.replaceChildren(r1); const u=UN[ut];
     if(lsOpen&&u.ls) tabs.append(el("div",{class:"l2"},u.ls.map((l,k)=>el("button",{type:"button",class:l[1]>LIM?"lk":"",onclick:()=>{ if(l[1]>LIM) return; lsOpen=false; drawTabs(); go(l[1]); }},(l[1]>LIM?"🔒 ":"")+"L"+(k+1)+" · "+l[0]))));
     if(on) r1.scrollLeft=Math.max(0,on.offsetLeft-r1.offsetLeft-105);
@@ -1088,11 +1111,11 @@ function renderPortal(r){
   v.append(panes.home,panes.cls,panes.note,panes.prop,panes.prac);
   const old=document.getElementById("snav"); if(old) old.remove();
   const items=[["home","🏠","Home"],["cls","📁","Class"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
-  const nav=el("nav",{class:"snav",id:"snav"}); const btns={};
+  let navCls=r.p; const nav=el("nav",{class:"snav",id:"snav"}); const btns={};
   const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); if(k==="home") lv.fresh(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
-  items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t); nav.append(btns[k]); });
+  items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t,k==="cls"?nb(()=>todoClass(navCls,r.id)):null); nav.append(btns[k]); });
   document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
-  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ lv.pick(k); sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
+  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ navCls=k; nbPaint(); lv.pick(k); sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
   sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
