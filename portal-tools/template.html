@@ -235,6 +235,16 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .bkTabs button.lk{opacity:.6}
 html,body{overscroll-behavior-y:none}
 /* ===== My Work ও Achievement ===== */
+.wk4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:0 0 14px}
+.wk4 button{min-height:74px;padding:9px 2px 7px;border:1px solid var(--line);border-top:4px solid var(--c);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-size:13px;cursor:pointer}.wk4 b{display:block;font-size:25px;line-height:1.2}
+.wkX{margin:0 0 16px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 6px 18px #16254f1a;scroll-margin-top:60px}
+.wkX>.h{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--g);color:#fff}.wkX>.h i{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#ffffff2e;font-style:normal;font-size:22px}
+.wkX>.h div{flex:1;min-width:0}.wkX>.h h3{margin:0;font-size:19px;line-height:1.3}.wkX>.h small{display:block;font-size:13px;line-height:1.4}.wkX>.h em{flex:none;font-style:normal;font-weight:700;font-size:15px;background:#fff;color:#16254f;border-radius:99px;padding:3px 12px}
+.wkX.t{--g:linear-gradient(120deg,#4338ca,#6d28d9)}.wkX.n{--g:linear-gradient(120deg,#16254f,#24397a)}.wkX.n{border:2px solid var(--gold)}.wkX.l{--g:linear-gradient(120deg,#991b1b,#c81e1e)}.wkX.d{--g:linear-gradient(120deg,#14532d,#15803d)}
+.wkX .wkL{border:0;border-radius:0;box-shadow:none}.wkX .wkR .i{background:#4338ca1f}.wkX.n .wkR .i{background:#f2b70533}.wkX.l .wkR .i{background:#dc26261f}.wkX.d .wkR .i{background:#16a34a22}
+.wkX .wkR .e.go{background:var(--head)}.wkX.n .wkR .e.go{background:var(--gold);color:#241a00}.wkX.l .wkR .e.go{background:#b91c1c}
+.wkX .sub{padding:9px 14px 0;font-weight:700;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}.wkX .pre{padding:10px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.wk4 button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 /* কোর্স ভালো লাগে না */
 .rfB{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
 .rfB i{font-style:normal;font-size:26px}.rfB span{flex:1}.rfB b{display:block;font-size:16px}.rfB small{display:block;font-size:13px;color:var(--muted)}
@@ -675,14 +685,17 @@ function bkSeen(bk,sid,i){ const s=new Set(lsArr(bkSeenKey(bk,sid))); if(!s.has(
 function bkHeard(bk,sid){ const h=bk+" | পাতা "; return Object.keys(pcGet(sid)).filter(k=>k.startsWith(h)).map(k=>parseInt(k.slice(h.length),10)); }
 const sntKey=(prog,sid)=>"g365:snt:"+sid+"-"+prog;
 const bkDoneSet=(bk,sid)=>new Set([...lsArr(bkDoneKey(bk,sid)),...lsArr(bkSeenKey(bk,sid)),...bkHeard(bk,sid)]);
-function todoBook(bk,sid,a,b){ const B=MYBOOKS[bk]; if(!B) return 0; const d=bkDoneSet(bk,sid), to=Math.min(b||B.n,ctlLim(bk,B.n)); let n=0; for(let i=Math.max(a||1,(B.off||0)+1);i<=to;i++) if(!d.has(i)) n++; return n; }
+/* কাজের সীমা: ভর্তির দিনের পাতা থেকে আজকের পাতা পর্যন্ত। আগে দেখার জন্য খোলা পাতা (Day আসেনি) বাকি ধরা হয় না */
+function lesWin(bk,sid){ const B=MYBOOKS[bk], off=B.off||0, P=lesPlan(bk.replace(/ Grammar$/,"")), b=P&&P.B.find(z=>z.k===bk); return b?{lo:off+(lesFrom(sid,P.N)-1)*b.per+1,hi:Math.min(B.n,off+b.o)}:{lo:off+1,hi:ctlLim(bk,B.n)}; }
+function todoBook(bk,sid,a,b){ const B=MYBOOKS[bk]; if(!B) return 0; const d=bkDoneSet(bk,sid), w=lesWin(bk,sid), to=Math.min(b||B.n,w.hi); let n=0; for(let i=Math.max(a||1,w.lo);i<=to;i++) if(!d.has(i)) n++; return n; }
 function sntOpen(prog){ if(prog!=="Class 1") return 0; const x=CTL&&CTL.d?CTL.d["class 1"]:null, N=u1Days().length; return x&&!x.man?Math.max(0,Math.min(N,x.n)):N; }
-function todoSnt(prog,sid){ const d=new Set(lsArr(sntKey(prog,sid))); let n=0; for(let i=1;i<=sntOpen(prog);i++) if(!d.has(i)) n++; return n; }
+const sntFrom=(prog,sid)=>{ const P=lesPlan(prog); return P?lesFrom(sid,P.N):1; };
+function todoSnt(prog,sid){ const d=new Set(lsArr(sntKey(prog,sid))); let n=0; for(let i=sntFrom(prog,sid);i<=sntOpen(prog);i++) if(!d.has(i)) n++; return n; }
 function todoPaper(prog,sid,paper){ return paper===2?todoBook(prog+" Grammar",sid):todoBook(prog,sid)+todoSnt(prog,sid); }
 function todoClass(prog,sid){ return todoPaper(prog,sid,1)+todoPaper(prog,sid,2); }
 function nbSet(e){ const n=e.nbf(); e.hidden=!n; e.textContent=n>99?"৯৯+":bnD(n); e.setAttribute("aria-label",bnD(n)+"টি কাজ বাকি"); }
 function nb(f){ const e=el("i",{class:"nb"}); e.nbf=f; nbSet(e); return e; }
-function nbPaint(){ document.querySelectorAll(".nb").forEach(e=>{ if(e.nbf) nbSet(e); }); }
+function nbPaint(){ document.querySelectorAll(".nb").forEach(e=>{ if(e.nbf) nbSet(e); }); lesPaint(); }
 
 /* ===== 📋 My Work ও 🏆 Achievement: সব হিসাব শিক্ষার্থীর নিজের কাজ থেকে ===== */
 const lsObj=k=>{ try{ const o=JSON.parse(localStorage.getItem(k)||"{}"); return o&&typeof o==="object"&&!Array.isArray(o)?o:{}; }catch(_){ return {}; } };
@@ -696,14 +709,16 @@ function pgName(bk,i){ const u=(BOOK_UNITS[bk]||[]).find(x=>i>=x.a&&i<=x.b); if(
 const papersOf=prog=>MYBOOKS[prog+" Grammar"]?[1,2]:[1], bkOf=(prog,n)=>n===2?prog+" Grammar":prog;
 const exOpened=sid=>new Set(lsArr("g365:exo:"+sid));
 function exMark(sid,u){ const s=exOpened(sid); s.add(u); lsPut("g365:exo:"+sid,[...s].slice(-60)); nbPaint(); }
-/* সব কাজের তালিকা: শেষ আর বাকি */
+/* সব কাজের তালিকা: আজকের, আগের দিনের বাকি, শেষ। pre = ভর্তির আগের না-পড়া পাতা */
 function workOf(prog,sid){
-  const todo=[], done=[], two=papersOf(prog).length>1, heard=pcGet(sid);
-  papersOf(prog).forEach(n=>{ const bk=bkOf(prog,n), B=MYBOOKS[bk]; if(!B) return; const off=B.off||0, lim=ctlLim(bk,B.n), d=bkDoneSet(bk,sid), rc=lsObj(rdKey(bk,sid));
-    for(let i=off+1;i<=lim;i++){ const h=bk+" | পাতা "+i+" |", x={k:"pg",paper:n,bk,i,no:i-off,t:"বইয়ের পাতা "+bnD(i-off),s:(two?(n===2?"2nd Paper · ":"1st Paper · "):"")+pgName(bk,i),rd:(rc[i]||{}).n||0,dy:(rc[i]||{}).d||0,ls:Object.keys(heard).filter(k=>k.startsWith(h)).reduce((a,k)=>a+heard[k],0)};
-      (d.has(i)?done:todo).push(x); } });
-  const sd=new Set(lsArr(sntKey(prog,sid))), D=u1Days(); for(let i=1;i<=sntOpen(prog);i++) (sd.has(i)?done:todo).push({k:"snt",paper:1,i,t:"Sentence · Day "+bnD(i),s:D[i-1].items.join(" ")});
-  return {todo,done};
+  const today=[], late=[], done=[], two=papersOf(prog).length>1, heard=pcGet(sid), P=lesPlan(prog), from=P?lesFrom(sid,P.N):1, fri=lesFri(); let pre=0;
+  const put=(x,ok)=>{ if(ok) done.push(x); else if(P&&x.day&&x.day<from) pre++; else (P&&x.day===P.N&&!fri?today:late).push(x); };
+  papersOf(prog).forEach(n=>{ const bk=bkOf(prog,n), B=MYBOOKS[bk]; if(!B) return; const off=B.off||0, b=P&&P.B.find(z=>z.k===bk), lim=Math.max(ctlLim(bk,B.n),b?Math.min(B.n,off+b.o):0), d=bkDoneSet(bk,sid), rc=lsObj(rdKey(bk,sid));
+    for(let i=off+1;i<=lim;i++){ if(b&&i-off>b.o&&!d.has(i)) continue; const day=b?Math.ceil((i-off)/b.per):0, h=bk+" | পাতা "+i+" |", x={k:"pg",paper:n,bk,i,day,no:i-off,t:"বইয়ের পাতা "+bnD(i-off),s:(two?(n===2?"2nd Paper · ":"1st Paper · "):"")+pgName(bk,i),rd:(rc[i]||{}).n||0,dy:(rc[i]||{}).d||0,ls:Object.keys(heard).filter(k=>k.startsWith(h)).reduce((a,k)=>a+heard[k],0)};
+      put(x,d.has(i)); } });
+  const sd=new Set(lsArr(sntKey(prog,sid))), D=u1Days(); for(let i=1;i<=sntOpen(prog);i++) put({k:"snt",paper:1,i,day:P?i:0,t:"Sentence · Day "+bnD(i),s:D[i-1].items.join(" ")},sd.has(i));
+  late.sort((a,b)=>a.day-b.day); done.sort((a,b)=>a.day-b.day);
+  return {today,late,done,pre,todo:today.concat(late),days:new Set(late.map(x=>x.day).filter(Boolean)).size};
 }
 /* পয়েন্ট: পাতা ৫ · সেট ৫ · অন্য দিনে আবার পড়া ২ (পাতায় সর্বোচ্চ ১০) · 🔊 শোনা ১ (পাতায় সর্বোচ্চ ৫) · Quiz ৫ বা যত নম্বর পায় */
 function ptsOf(prog,sid,W){
@@ -722,26 +737,32 @@ const wkRow=(ic,c,t,s,end,ec,go)=>el(go?"button":"div",{class:"wkR",...(go?{type
 /* লম্বা তালিকা: প্রথম কয়টা, বাকিটা বাটনে */
 function wkList(rows,n){ const b=el("div",{class:"wkL"},rows.slice(0,n)); if(rows.length>n){ const m=el("button",{type:"button",class:"wkM",onclick:()=>{ m.remove(); b.append(...rows.slice(n)); }},"আরও "+bnD(rows.length-n)+"টি দেখো ▾"); b.append(m); } return b; }
 const ringEl=(p,t,s)=>el("div",{class:"ring",style:"--p:"+p},el("div",{},el("div",{},el("b",{},t),el("small",{},s))));
+/* পরের সকাল ৬টায় যা খুলবে। tom = সেটা আগামী পাঠের দিনেই, নাকি মাঝে শুক্রবার বা ছুটি আছে */
+const WKD=["রবিবার","সোমবার","মঙ্গলবার","বুধবার","বৃহস্পতিবার","শুক্রবার","শনিবার"];
 function nextWork(prog){
-  const out=[]; let when="";
-  const day=t=>t===dhDay()?"আজ সকাল ৬টায়":t===dhDay(1)?"আগামীকাল সকাল ৬টায়":fmtD(t)+" সকাল ৬টায়";
-  papersOf(prog).forEach(n=>{ const bk=bkOf(prog,n), B=MYBOOKS[bk], d=CTL&&CTL.d?CTL.d[bk.toLowerCase()]:null; if(!B||!d||d.man||!d.t||!d.tp) return; when=when||day(d.t);
-    const off=B.off||0, now=ctlLim(bk,B.n)-off, pp=papersOf(prog).length>1?(n===2?"2nd Paper · ":"1st Paper · "):"", nm=pgName(bk,d.tp+off);
-    if(d.tp>now) out.push(["📖","বইয়ের পাতা "+(d.tp-now>1?bnD(now+1)+" থেকে "+bnD(d.tp):bnD(d.tp)),pp+nm,"নতুন"]); else out.push(["📖","বইয়ের পাতা "+bnD(d.tp)+" ভালো করে পড়া",pp+nm,"পড়া"]);
-    if(bk==="Class 1"){ const D=u1Days(); if(d.n<D.length) out.push(["💬","Sentence · Day "+bnD(d.n+1),D[d.n].items.join(" "),"নতুন"]); } });
-  return {out,when};
+  const out=[], P=lesPlan(prog), nx=new Date(Date.now()+864e5), two=papersOf(prog).length>1; let t="";
+  if(P&&P.t) papersOf(prog).forEach(n=>{ const bk=bkOf(prog,n), d=lesInfo(bk), b=P.B.find(z=>z.k===bk); if(!b||!d.tp||d.t!==P.t) return; t=P.t; const off=MYBOOKS[bk].off||0;
+    out.push(["📖","বইয়ের পাতা "+(d.tp-b.o>1?bnD(b.o+1)+"–"+bnD(d.tp):bnD(d.tp)),(two?(n===2?"2nd Paper · ":"1st Paper · "):"")+pgName(bk,b.o+1+off)]);
+    if(bk==="Class 1"){ const D=u1Days(); if(b.n<D.length) out.push(["💬","Sentence · Day "+bnD(b.n+1),D[b.n].items.join(" ")]); } });
+  return {out,N:P?P.N+1:0,tom:!!t&&t<=nx.toISOString().slice(0,10),fri:nx.getUTCDay()===5,day:t?WKD[new Date(t+"T00:00:00Z").getUTCDay()]:"",early:new Date(Date.now()+6*3600e3).getUTCHours()<6};
 }
 function workPane(r,cls,lv,goTo,goExam){
   const root=el("div",{hidden:""});
-  root.draw=()=>{ const prog=cls(), W=workOf(prog,r.id), op=exOpened(r.id), ex=lv.list||[], exT=ex.filter(x=>!op.has(x.u)), exD=ex.filter(x=>op.has(x.u));
-    const nT=W.todo.length+exT.length, nD=W.done.length+exD.length, p=nT+nD?Math.round(100*nD/(nT+nD)):0, N=nextWork(prog);
-    const T=exT.map(x=>wkRow("🎯","y","Online Exam",(x.n||"")+(x.t?" · আর "+leftTxt(examLeft(x.t)).split(" মিনিট")[0]+" মিনিট":""),"পরীক্ষা","go",goExam)).concat(W.todo.map(x=>wkRow(x.k==="pg"?"📖":"💬","",x.t,x.s,"খোলো","go",()=>goTo(x))));
-    const F=exD.map(x=>wkRow("🎯","g","Online Exam",(x.n||"")+" · পরীক্ষা খোলা হয়েছে","✓","p")).concat(W.done.slice().reverse().map(x=>wkRow("✅","g",x.t,[x.s,x.rd?bnD(x.rd)+" বার পড়েছে":"",x.ls?"🎧 "+bnD(x.ls)+" বার":""].filter(Boolean).join(" · "),"✓","p",()=>goTo(x))));
-    root.replaceChildren(el("div",{class:"wkH"},ringEl(p,bnD(p)+"%","শেষ"),el("div",{class:"t"},el("h2",{},"My Work"),el("p",{},!(nT+nD)?"কাজ খুললে এখানে দেখা যাবে।":nT?"আরও "+bnD(nT)+"টি কাজ বাকি। নিচের কাজে চাপ দিলে সরাসরি খুলবে।":"🎉 সব কাজ শেষ! খুব ভালো করেছ।"))),
-      el("div",{class:"wk3"},el("div",{class:"r"},el("b",{},bnD(nT)),"বাকি"),el("div",{class:"g"},el("b",{},bnD(nD)),"শেষ"),el("div",{class:"y"},el("b",{},bnD(N.out.length)),"এরপর")),
-      wkSec("🔴 বাকি কাজ",nT?bnD(nT)+"টি":""),nT?wkList(T,8):el("div",{class:"wkL wkE"},el("b",{},"🎉 কোনো কাজ বাকি নেই"),"নতুন কাজ এলে এখানে দেখাবে।"),
-      wkSec("📅 এরপরের কাজ",N.when),N.out.length?wkList(N.out.map(x=>wkRow(x[0],"y",x[1],x[2],x[3])),8):el("div",{class:"wkL wkE"},"শিক্ষক নতুন কাজ দিলে এখানে দেখাবে।"),
-      wkSec("✅ শেষ হয়েছে",nD?bnD(nD)+"টি":""),nD?wkList(F,6):el("div",{class:"wkL wkE"},"একটা কাজ শেষ করলেই এখানে জমা হবে।")); };
+  const box=(c,ic,t,sub,n,...k)=>el("section",{class:"wkX "+c},el("div",{class:"h"},el("i",{"aria-hidden":"true"},ic),el("div",{},el("h3",{},t),sub?el("small",{},sub):null),n?el("em",{},bnD(n)+"টি"):null),...k.filter(Boolean));
+  const none=(b,t)=>el("div",{class:"wkE"},el("b",{},b),t);
+  root.draw=()=>{ const prog=cls(), W=workOf(prog,r.id), op=exOpened(r.id), ex=lv.list||[], exT=ex.filter(x=>!op.has(x.u)), exD=ex.filter(x=>op.has(x.u)), N=nextWork(prog), fri=lesFri();
+    const nA=W.today.length+exT.length, nL=W.late.length, nD=W.done.length+exD.length, all=nA+nL+nD, p=all?Math.round(100*nD/all):0, nN=N.tom?N.out.length:0;
+    const row=x=>wkRow(x.k==="pg"?"📖":"💬","",x.t,(x.day&&x.k==="pg"?"Day "+bnD(x.day)+" · ":"")+x.s,"খোলো","go",()=>goTo(x)), next=N.out.map(x=>wkRow(x[0],"",x[1],x[2],"নতুন"));
+    const A=exT.map(x=>wkRow("🎯","","Online Exam",(x.n||"")+(x.t?" · আর "+leftTxt(examLeft(x.t)).split(" মিনিট")[0]+" মিনিট":""),"পরীক্ষা","go",goExam)).concat(W.today.map(row));
+    const F=exD.map(x=>wkRow("🎯","","Online Exam",(x.n||"")+" · পরীক্ষা খোলা হয়েছে","✓","p")).concat(W.done.slice().reverse().map(x=>wkRow("✅","",x.t,[x.s,x.rd?bnD(x.rd)+" বার পড়েছে":"",x.ls?"🎧 "+bnD(x.ls)+" বার":""].filter(Boolean).join(" · "),"✓","p",()=>goTo(x))));
+    const pre=W.pre?el("div",{class:"pre"},"তোমার ভর্তির আগের "+bnD(W.pre)+"টি কাজ এখানে ধরা হয়নি। সময় পেলে Class থেকে পড়ে নাও।"):null;
+    const S=[box("t","🌅","আগামীকালের কাজ",N.tom?"Day "+bnD(N.N)+" · "+(N.early?"আজ":"আগামীকাল")+" সকাল ৬টায় খুলবে":N.out.length?(N.fri?"শুক্রবার, নতুন পাতা নেই":"ছুটি, নতুন পাতা নেই"):"",nN,
+        N.tom?wkList(next,8):N.out.length?el("div",{},wkList([wkRow("🔁","","পুরোনো পড়া আবার পড়া","সপ্তাহের পাতা আর Quiz","Revision")],1),el("div",{class:"sub"},N.day+" সকাল ৬টায় আসবে"),wkList(next,8)):none("নতুন কাজ এখনো ঠিক হয়নি","শিক্ষক নতুন কাজ দিলে এখানে দেখাবে।")),
+      box("n","📖","আজকের কাজ",fri?"শুক্রবার, Revision-এর দিন":N.N?"Day "+bnD(N.N-1)+" · আজই শেষ করো":"",nA,A.length?wkList(A,8):fri?none("🔁 আজ Revision","নতুন পাতা নেই। সপ্তাহের পাতা আর Quiz আবার পড়ো।"):none("🎉 আজকের কাজ শেষ","খুব ভালো করেছ!")),
+      box("l","⏰","বাকি কাজ",W.days?bnD(W.days)+" দিনের পড়া জমে আছে":nL?"":"আগের কোনো পড়া জমে নেই",nL,nL?wkList(W.late.map(row),6):none("👏 কোনো কাজ বাকি নেই","প্রতিদিনের কাজ প্রতিদিন করছ।"),pre),
+      box("d","✅","শেষ হওয়া কাজ",nD?"চাপ দিয়ে আবার পড়তে পারো":"",nD,nD?wkList(F,5):none("এখনো কাজ শেষ হয়নি","একটা কাজ শেষ করলেই এখানে জমা হবে।"))];
+    const cnt=[["আগামীকাল",nN,"#6d28d9"],["আজ",nA,"#f2b705"],["বাকি",nL,"#dc2626"],["শেষ",nD,"#16a34a"]].map((x,i)=>el("button",{type:"button",style:"--c:"+x[2],onclick:()=>S[i].scrollIntoView({behavior:"smooth",block:"start"})},el("b",{},bnD(x[1])),x[0]));
+    root.replaceChildren(el("div",{class:"wkH"},ringEl(p,bnD(p)+"%","শেষ"),el("div",{class:"t"},el("h2",{},"My Work"),el("p",{},nL?(W.days?bnD(W.days)+" দিনের ":"")+bnD(nL)+"টি কাজ জমে আছে। "+(nA?"আজকের কাজের সাথে এগুলোও শেষ করো।":"এখনই শেষ করে ফেলো।"):nA?"আজ "+bnD(nA)+"টি কাজ আছে। কাজে চাপ দিলে সরাসরি খুলবে।":nD?"🎉 সব কাজ শেষ! খুব ভালো করেছ।":"কাজ খুললে এখানে দেখা যাবে।"))),el("div",{class:"wk4"},cnt),...S); };
   return root;
 }
 function achvPane(r,cls){
@@ -799,6 +820,10 @@ function refundOpen(r,cls){
 const lesToday=()=>new Date().toISOString().slice(0,10), lesFri=()=>new Date().getUTCDay()===5;
 const lesInfo=k=>CTL&&CTL.d?CTL.d[String(k).toLowerCase().replace(/\s+/g," ").trim()]:null;
 let LESUP=[];
+/* ভর্তির তারিখ থেকে প্রথম কোন Day-র পড়া তার নিজের। শুক্রবার বাদে দিন গুনে বের করে; তারিখ না থাকলে Day ১ */
+const LESJ={};
+function lesJoin(j){ j=toEn(j||"").trim(); if(/^\d{4}-\d{2}-\d{2}/.test(j)) return j.slice(0,10); const m=j.split(/\s+/), i=MON.indexOf(m[1]); return i>=0&&+m[0]&&+m[2]?m[2]+"-"+String(i+1).padStart(2,"0")+"-"+String(+m[0]).padStart(2,"0"):""; }
+function lesFrom(sid,N){ const j=LESJ[sid], t=lesToday(); if(!j||sid===DEMO_ID) return 1; let m=0; for(let x=Date.parse(t+"T00:00:00Z"), e=Date.parse(j+"T00:00:00Z");x>=e&&m<N;x-=864e5) if(new Date(x).getUTCDay()!==5) m++; return Math.max(1,N-m+1); }
 function lesPlan(prog){
   const B=[prog,prog+" Grammar"].filter(k=>MYBOOKS[k]).map(k=>{ const d=lesInfo(k), o=CTL&&CTL.o?Number(CTL.o[k.toLowerCase()]):0; return d&&!d.man&&d.n>0&&o>0?{k,n:d.n,o,per:Math.max(1,Math.ceil(o/d.n)),t:d.t||""}:null; }).filter(Boolean);
   if(!B.length) return null;
@@ -811,25 +836,25 @@ function lesLoad(prog,sid,N){ const k="g365:les:"+lesKid(prog,sid); let d=null; 
 function lesSave(prog,sid,d){ try{ localStorage.setItem("g365:les:"+lesKid(prog,sid),JSON.stringify(d)); }catch(_){} }
 function lesState(prog,sid){
   const P=lesPlan(prog); if(!P) return null; const d=lesLoad(prog,sid,P.N);
-  const dn={}; P.B.forEach(b=>{ dn[b.k]=bkDoneSet(b.k,sid); });
-  const left=(b,x)=>lesPages(b,x).filter(i=>!(d.op[b.k]||[]).includes(i)&&!dn[b.k].has(i+((MYBOOKS[b.k]||{}).off||0)));
-  const day=x=>({x,B:P.B.map(b=>({k:b.k,all:lesPages(b,x),left:left(b,x)})).filter(b=>b.all.length)});
-  /* শুক্রবার নতুন পাঠ নেই, তাই বৃহস্পতিবারের পাঠও তখন আগের দিনের */
-  const E=lesFri()?P.N:P.N-1, late=[]; for(let x=d.s;x<=E;x++){ const q=day(x); if(q.B.some(b=>b.left.length)) late.push(q); }
+  const dn={}, from=lesFrom(sid,P.N), snt=new Set(lsArr(sntKey(prog,sid))); P.B.forEach(b=>{ dn[b.k]=bkDoneSet(b.k,sid); });
+  const left=(b,x)=>lesPages(b,x).filter(i=>!dn[b.k].has(i+((MYBOOKS[b.k]||{}).off||0)));
+  const day=x=>({x,B:P.B.map(b=>({k:b.k,all:lesPages(b,x),left:left(b,x)})).filter(b=>b.all.length),snt:x<=sntOpen(prog)&&!snt.has(x)});
+  /* শুক্রবার নতুন পাঠ নেই, তাই বৃহস্পতিবারের পাঠও তখন আগের দিনের। বাকি = My Work-এর "বাকি কাজ"-এর দিন */
+  const E=lesFri()?P.N:P.N-1, late=[]; for(let x=from;x<=E;x++){ const q=day(x); if(q.snt||q.B.some(b=>b.left.length)) late.push(q); }
   const now=day(P.N), last=Math.max(d.s-1,...d.sat); let run=0; for(let x=d.sat.includes(P.N)?P.N:E;d.sat.includes(x);x--) run++;
-  return {P,d,late,now,ok:E===P.N||!now.B.some(b=>b.left.length),gone:Math.max(0,E-last),run};
+  const seen=b=>!b.left.length||b.all.every(i=>(d.op[b.k]||[]).includes(i));
+  return {P,d,from,late,now,seen,fin:E===P.N||!now.B.some(b=>b.left.length),ok:E===P.N||now.B.every(seen),gone:Math.max(0,E-last),run};
 }
 const lesPg=a=>"পাতা "+bnD(a[0])+(a.length>1?"–"+bnD(a[a.length-1]):"");
 const lesBk=(k,prog)=>MYBOOKS[prog+" Grammar"]?PAPN(/ Grammar$/.test(k)?2:1):"English for Today";
 /* বইয়ের পাতা চোখের সামনে এলে ডাকা হয় (i = ★ নম্বর) */
 function lesSeen(bk,sid,i){
   const prog=bk.replace(/ Grammar$/,""), P=lesPlan(prog); if(!P||i<1) return; const b=P.B.find(z=>z.k===bk); if(!b||i>b.o) return;
-  const d=lesLoad(prog,sid,P.N), x=Math.ceil(i/b.per), op=d.op[bk]=d.op[bk]||[]; if(x<d.s||op.includes(i)) return;
+  const d=lesLoad(prog,sid,P.N), x=Math.ceil(i/b.per), op=d.op[bk]=d.op[bk]||[]; if(op.includes(i)) return;
   const first=!lesPages(b,x).some(q=>op.includes(q)), was=lesState(prog,sid).gone;
   op.push(i); if(!d.sat.includes(P.N)) d.sat.push(P.N); lesSave(prog,sid,d); lesPaint();
   const S=lesState(prog,sid);
   if(x===P.N&&!lesFri()){ if(first) lesCheer(S,lesBk(bk,prog)+" · "+lesPg(lesPages(b,x)),was); }
-  else if(!S.late.some(q=>q.x===x)) lesToast(S.late.length?"👏 Day "+bnD(x)+"-এর পড়া ধরেছ। আর "+bnD(S.late.length)+" দিনের পড়া বাকি।":"🏆 দারুণ! আগের সব পড়া ধরে ফেলেছ।");
 }
 function lesPaint(){ LESUP=LESUP.filter(f=>f()!==false); }
 function lesToast(t,go){ document.querySelectorAll(".lesM").forEach(x=>x.remove()); const m=el(go?"button":"div",{class:"lesM"+(go?" nw":""),role:"status",...(go?{type:"button",onclick:()=>{ m.remove(); go(); }}:{})},t); document.body.append(m); if(!go) setTimeout(()=>m.remove(),4200); }
@@ -844,21 +869,23 @@ function lesCheer(S,what,was){
 }
 /* Home-এর কার্ড। open(বই, ★পাতা) বইটা ওই পাতায় খোলে */
 function lesCard(prog,sid,open){
-  const root=el("div",{id:"lesBox"}); let cls=prog, tm=null;
-  const row=(b,pg)=>{ const dn=!b.left.length; return el("button",{type:"button",class:"lesR"+(dn?" dn":""),onclick:()=>open(b.k,dn?b.all[0]:b.left[0])},el("div",{},el("b",{},lesPg(b.all)),el("small",{},lesBk(b.k,cls))),el("em",{},dn?"✓ খুলেছ":"পাতা খোলো ›")); };
+  const root=el("div",{id:"lesBox"}); let cls=prog, tm=null, was=null;
+  const row=(b,S)=>{ const dn=!b.left.length; return el("button",{type:"button",class:"lesR"+(dn?" dn":""),onclick:()=>open(b.k,dn?b.all[0]:b.left[0])},el("div",{},el("b",{},lesPg(b.all)),el("small",{},lesBk(b.k,cls))),el("em",{},dn?"✓ শেষ":S.seen(b)?"পড়া চলছে ›":"পাতা খোলো ›")); };
   function paint(){
     clearInterval(tm); const S=lesState(cls,sid); if(!S){ root.replaceChildren(); return; }
-    const n=S.late.length, fri=lesFri(), c=n?"late":S.ok?"ok":"";
+    const n=S.late.length, fri=lesFri(), c=n?"late":S.fin?"ok":"";
+    if(was&&was.c===cls&&was.N===S.P.N&&n<was.n) lesToast(n?"👏 এক দিনের বাকি পড়া শেষ! আর "+bnD(n)+" দিনের বাকি।":"🏆 দারুণ! আগের সব পড়া ধরে ফেলেছ।"); was={c:cls,N:S.P.N,n};
     const head=n?[S.gone?"⏰":"📌",S.gone?"তুমি "+bnD(S.gone)+" দিন পড়তে বসোনি":bnD(n)+" দিনের পড়া বাকি আছে",S.gone?bnD(n)+" দিনের পড়া বাকি। এখনই পড়তে বসো!":"আগের পড়াটুকু শেষ করে ফেলো।"]
-      :S.ok?["✅",fri?"আজ শুক্রবার, Revision-এর দিন":"আজকের পাঠ খুলেছ",S.run>1?"🔥 টানা "+bnD(S.run)+" দিন নিয়মিত পড়ছ। অভিনন্দন!":fri?"নতুন পাতা নেই, আগের পাতা আবার পড়ো।":"খুব ভালো! পাতাটা ৩ বার জোরে পড়ো।"]
+      :S.fin?["✅",fri?"আজ শুক্রবার, Revision-এর দিন":"আজকের পাঠ শেষ",S.run>1?"🔥 টানা "+bnD(S.run)+" দিন নিয়মিত পড়ছ। অভিনন্দন!":fri?"নতুন পাতা নেই, আগের পাতা আবার পড়ো।":"খুব ভালো! সময় পেলে আবার জোরে পড়ো।"]
+      :S.ok?["📖","আজকের পাঠ খুলেছ","এবার ৩ বার জোরে পড়ো, 🔊 চেপে শোনো"]
       :["📖","আজকের নতুন পাঠ এসেছে","Day "+bnD(S.P.N)+" · পড়তে বসো"];
     const body=el("div",{class:"lesB"});
     if(n){ body.append(el("div",{class:"lesT"},"বাকি পড়া (চাপ দিয়ে খোলো)")); const L=el("div",{class:"lesL"});
-      S.late.slice(0,6).forEach(q=>{ const b=q.B.find(z=>z.left.length); L.append(el("button",{type:"button",onclick:()=>open(b.k,b.left[0])},"Day "+bnD(q.x)+" · "+lesPg(b.all))); });
+      S.late.slice(0,6).forEach(q=>{ const b=q.B.find(z=>z.left.length); L.append(el("button",{type:"button",onclick:()=>b?open(b.k,b.left[0]):open("snt",q.x)},"Day "+bnD(q.x)+" · "+(b?lesPg(b.all):"Sentence"))); });
       if(n>6) L.append(el("span",{},"আরও "+bnD(n-6)+" দিন")); body.append(L); }
-    if(!fri||!n) body.append(el("div",{class:"lesT"},(fri?"সবশেষ পাঠ":"আজকের পাঠ")+" · Day "+bnD(S.P.N)),...S.now.B.map(b=>row(b)));
+    if(!fri||!n) body.append(el("div",{class:"lesT"},(fri?"সবশেষ পাঠ":"আজকের পাঠ")+" · Day "+bnD(S.P.N)),...S.now.B.map(b=>row(b,S)));
     if(fri) body.append(el("div",{class:"note",style:"margin-top:10px"},"আজ শুক্রবার, নতুন পাতা নেই। সপ্তাহের পাতা আর Quiz আবার পড়ো।"));
-    const W=el("div",{class:"lesW"}); for(let x=Math.max(S.d.s,S.P.N-5);x<=S.P.N;x++){ const l=S.late.some(q=>q.x===x), t=x===S.P.N&&!fri, y=t?S.ok:!l; W.append(el("div",{class:(y?"y":l?"n":"")+(t?" t":"")},el("i",{},y?"✓":l?"!":"•"),t?"আজ":"Day "+bnD(x))); }
+    const W=el("div",{class:"lesW"}); for(let x=Math.max(S.from,S.P.N-5);x<=S.P.N;x++){ const l=S.late.some(q=>q.x===x), t=x===S.P.N&&!fri, y=t?S.fin:!l; W.append(el("div",{class:(y?"y":l?"n":"")+(t?" t":"")},el("i",{},y?"✓":l?"!":"•"),t?"আজ":"Day "+bnD(x))); }
     if(W.children.length>1) body.append(W);
     if(S.P.t){ const end=Date.parse(S.P.t+"T00:00:00Z"), v=el("b",{}), f=()=>{ const m=Math.max(0,Math.ceil((end-Date.now())/60000)), h=Math.floor(m/60); v.textContent=m?(h?bnD(h)+" ঘণ্টা ":"")+bnD(m%60)+" মিনিট":"এখনই"; }; f(); tm=setInterval(()=>{ if(root.isConnected) f(); else clearInterval(tm); },20000);
       body.append(el("div",{class:"lesF"},"🌅 পরের নতুন পাতা "+(end-Date.now()>24*3600e3?bnD(Number(S.P.t.slice(8)))+" "+MON[Number(S.P.t.slice(5,7))-1]+" ":"")+"ভোর ৬টায়। বাকি ",v)); }
@@ -1337,7 +1364,7 @@ function renderPortal(r){
     if(G365KIDS.length>1){ hero.append(el("button",{type:"button",class:"btn ghost",style:"margin-top:10px;padding:6px 14px;min-height:36px;font-size:14px",onclick:()=>showKidPicker(G365KIDS,window.G365PH,true)},"🔄 অন্য সন্তান ("+bnD(G365KIDS.length)+" জন)")); }
     top.push(hero); }
   const lv=examBox(r);
-  LESUP=[]; const ls=lesCard(r.p,r.id,(k,i)=>{ sel("cls"); panes.cls.firstChild.openLesson(k,i); });
+  LESUP=[]; LESJ[r.id]=lesJoin(r.j); const ls=lesCard(r.p,r.id,(k,i)=>{ if(k==="snt"){ goTo({paper:1,k,i}); return; } sel("cls"); panes.cls.firstChild.openLesson(k,i); });
   const home=el("div",{id:"stHome"},top,ls,lv);
   if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); home.append(c); }
   if(last){
