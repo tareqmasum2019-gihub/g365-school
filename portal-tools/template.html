@@ -622,8 +622,12 @@ async function loadCtl(id){
 /* ===== 🔴 নোটিফিকেশন: খোলা হয়েছে কিন্তু এখনো করা হয়নি এমন কাজের সংখ্যা। কাজ শেষ করলে সংখ্যা কমে, সব শেষ হলে চলে যায় ===== */
 const lsArr=k=>{ try{ const a=JSON.parse(localStorage.getItem(k)||"[]"); return Array.isArray(a)?a:[]; }catch(_){ return []; } };
 const bkDoneKey=(bk,sid)=>"g365:sbkd:"+(sid===DEMO_ID?sid+"-"+bk:sid+((MYBOOKS[bk]&&MYBOOKS[bk].sfx)||""));
+/* পাতা "করা" ধরা হয়: Done দিলে, 🔊 চাপলে, Quiz খুললে, আর 🔊 ছাড়া পাতা ১০ সেকেন্ড খুলে পড়লে */
+const bkSeenKey=(bk,sid)=>bkDoneKey(bk,sid).replace("sbkd:","sbks:");
+function bkSeen(bk,sid,i){ const s=new Set(lsArr(bkSeenKey(bk,sid))); if(!s.has(i)){ s.add(i); try{ localStorage.setItem(bkSeenKey(bk,sid),JSON.stringify([...s])); }catch(_){} } nbPaint(); }
+function bkHeard(bk,sid){ const h=bk+" | পাতা "; return Object.keys(pcGet(sid)).filter(k=>k.startsWith(h)).map(k=>parseInt(k.slice(h.length),10)); }
 const sntKey=(prog,sid)=>"g365:snt:"+sid+"-"+prog;
-function todoBook(bk,sid,a,b){ const B=MYBOOKS[bk]; if(!B) return 0; const d=new Set(lsArr(bkDoneKey(bk,sid))), to=Math.min(b||B.n,ctlLim(bk,B.n)); let n=0; for(let i=Math.max(a||1,(B.off||0)+1);i<=to;i++) if(!d.has(i)) n++; return n; }
+function todoBook(bk,sid,a,b){ const B=MYBOOKS[bk]; if(!B) return 0; const d=new Set([...lsArr(bkDoneKey(bk,sid)),...lsArr(bkSeenKey(bk,sid)),...bkHeard(bk,sid)]), to=Math.min(b||B.n,ctlLim(bk,B.n)); let n=0; for(let i=Math.max(a||1,(B.off||0)+1);i<=to;i++) if(!d.has(i)) n++; return n; }
 function sntOpen(prog){ if(prog!=="Class 1") return 0; const x=CTL&&CTL.d?CTL.d["class 1"]:null, N=u1Days().length; return x&&!x.man?Math.max(0,Math.min(N,x.n)):N; }
 function todoSnt(prog,sid){ const d=new Set(lsArr(sntKey(prog,sid))); let n=0; for(let i=1;i<=sntOpen(prog);i++) if(!d.has(i)) n++; return n; }
 function todoPaper(prog,sid,paper){ return paper===2?todoBook(prog+" Grammar",sid):todoBook(prog,sid)+todoSnt(prog,sid); }
@@ -922,7 +926,7 @@ function attachAnim(boxes,src,LIM,prog,sid){
   Object.keys(AN_CFG).forEach(pg=>{ pg=Number(pg); if(pg>LIM||!boxes[pg-1]) return; const bx=boxes[pg-1], C=AN_CFG[pg]; bx.style.isolation="isolate";
     Object.keys(C.mv).forEach(id=>{ const r=C.mv[id]; const d=el("div",{class:"anMv "+r.a,style:"left:"+pc(r.x,AN_PW)+";top:"+pc(r.y,AN_PH)+";width:"+pc(r.w,AN_PW)+";height:"+pc(r.h,AN_PH)+(r.cp?";clip-path:polygon("+r.cp.map(q=>pc(q[0],r.w)+" "+pc(q[1],r.h)).join(",")+")":"")}); d.append(el("img",{alt:"",src:src(pg),style:"width:"+(AN_PW/r.w*100)+"%;left:-"+(r.x/r.w*100)+"%;top:-"+(r.y/r.h*100)+"%"})); bx.append(d); AN[id]=[d]; });
     Object.keys(C.hl).forEach(id=>{ const r=C.hl[id], st="left:"+pc(r.x,AN_PW)+";top:"+pc(r.y,AN_PH)+";width:"+pc(r.w,AN_PW)+";height:"+pc(r.h,AN_PH); const a=el("div",{class:"anHr",style:st+(r.k==="bub"?";border-radius:16%/40%":"")}), b=el("div",{class:"anHy"+(r.k==="bub"?" p":""),style:st}); bx.append(a,b); AN[id]=[a,b]; });
-    (AN_HOT[pg]||[]).forEach((r,hi)=>{ const key=prog+" | পাতা "+pg+" | অংশ "+(hi+1), badge=el("span",{class:"hsn",hidden:true}), bt=el("button",{type:"button",class:"hs hsa","aria-label":"শোনো",style:"left:"+r.x*100+"%;top:"+r.y*100+"%;width:"+r.w*100+"%;height:"+r.h*100+"%"},el("span",{},"🔊"),badge); const n0=(pcGet(sid)[key]||0); if(n0>0){ badge.textContent="🎧 "+bnD(n0); badge.hidden=false; } bt.addEventListener("click",e=>{ e.stopPropagation(); const was=AN_CUR&&AN_CUR.btn===bt; anSay(r.s,bt,AN); if(!was){ const n=pcAdd(sid,key); badge.textContent="🎧 "+bnD(n); badge.hidden=false; badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop"); showReward(n); logPlay(key,badge,sid,prog); } }); bx.append(bt); });
+    (AN_HOT[pg]||[]).forEach((r,hi)=>{ const key=prog+" | পাতা "+pg+" | অংশ "+(hi+1), badge=el("span",{class:"hsn",hidden:true}), bt=el("button",{type:"button",class:"hs hsa","aria-label":"শোনো",style:"left:"+r.x*100+"%;top:"+r.y*100+"%;width:"+r.w*100+"%;height:"+r.h*100+"%"},el("span",{},"🔊"),badge); const n0=(pcGet(sid)[key]||0); if(n0>0){ badge.textContent="🎧 "+bnD(n0); badge.hidden=false; } bt.addEventListener("click",e=>{ e.stopPropagation(); const was=AN_CUR&&AN_CUR.btn===bt; anSay(r.s,bt,AN); if(!was){ const n=pcAdd(sid,key); badge.textContent="🎧 "+bnD(n); badge.hidden=false; badge.classList.remove("pop"); void badge.offsetWidth; badge.classList.add("pop"); showReward(n); nbPaint(); logPlay(key,badge,sid,prog); } }); bx.append(bt); });
   });
 }
 document.addEventListener("visibilitychange",()=>{ if(document.hidden) anStop(); });
@@ -1000,7 +1004,7 @@ function bookPane(prog,sid){
   inp.addEventListener("change",jmp); inp.addEventListener("keydown",e=>{ if(e.key==="Enter") inp.blur(); });
   const bar=el("div",{class:"bkBar"},mk("◀",()=>step(-1),"Previous page","go"),inp,el("span",{class:"tot"},"/ "+(N-OFF)),mk("▶",()=>step(1),"Next page","go"),mk("🔍",()=>{ zoom=!zoom; fit(); },"Zoom"),mk("🔒",()=>unmarkDlg(p,p),"পড়া হয়নি করো"));
   const swB=el("button",{type:"button",class:"bkSw",role:"switch","aria-label":"Mark page done",onclick:()=>tog(p)},el("span",{class:"tr"},el("span",{class:"kn"})),el("span",{class:"tx"},"Not done"));
-  const qz=(c,cls,t)=>el("button",{type:"button",class:"bkQz "+c,hidden:"",onclick:()=>{ const b=boxes[p-1].querySelector(cls); if(b) b.click(); }},t);
+  const qz=(c,cls,t)=>el("button",{type:"button",class:"bkQz "+c,hidden:"",onclick:()=>{ const b=boxes[p-1].querySelector(cls); if(b){ b.click(); bkSeen(prog,sid,p); } }},t);
   const qzB=qz("",".vqBtn","✨ Quiz"), qzG=qz("g",".gqBtn","🧩 Quiz");
   /* 🔊 কথোপকথন: ভয়েসওয়ালা পাতায় বাজায়, অন্য পাতায় থাকলে সেই পাতায় নিয়ে যায় */
   const vp=boxes.map((x,i)=>x.querySelector(".hs")?i+1:0).filter(Boolean);
@@ -1018,7 +1022,9 @@ function bookPane(prog,sid){
   function snap(){ wrap.scrollTop=0; if(!document.documentElement.classList.contains("rdr")) window.scrollTo(0,Math.max(0,root.getBoundingClientRect().top+scrollY-hh())); }
   /* শেষ খোলা পাতার পরে গেলে 🔒 কার্ড */
   function step(d){ if(end){ end=false; if(d<0){ go(p); return; } end=true; return; } if(d>0&&p>=LIM&&LIM<N){ end=true; anStop(); vis(); return; } go(p+d); }
-  function go(i){ end=false; i=Math.max(ra,Math.min(rb,Math.round(i)||ra)); if(i!==p) anStop(); setP(i); vis(); fit(); snap(); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); }
+  let rdT=0;
+  function readWatch(){ clearInterval(rdT); if(vp.includes(p)||p<=OFF) return; let s=0; rdT=setInterval(()=>{ if(!root.isConnected){ clearInterval(rdT); return; } if(document.hidden||!wrap.clientWidth||locked||end) return; if(++s>=10){ clearInterval(rdT); bkSeen(prog,sid,p); } },1000); }
+  function go(i){ end=false; i=Math.max(ra,Math.min(rb,Math.round(i)||ra)); if(i!==p) anStop(); setP(i); readWatch(); vis(); fit(); snap(); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); }
   const tabs=el("div",{class:"bkTabs"});
   function drawTabs(){
     const r1=el("div",{},el("button",{type:"button",class:"bk",onclick:()=>root.onback&&root.onback()},"← Back")); let on=null;
