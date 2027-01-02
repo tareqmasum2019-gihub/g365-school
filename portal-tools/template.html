@@ -218,6 +218,17 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .bkTabs button.lk{opacity:.6}
 html,body{overscroll-behavior-y:none}
 /* ===== My Work ও Achievement ===== */
+/* কোর্স ভালো লাগে না */
+.rfB{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;margin:10px 0;padding:10px 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.rfB i{font-style:normal;font-size:26px}.rfB span{flex:1}.rfB b{display:block;font-size:16px}.rfB small{display:block;font-size:13px;color:var(--muted)}
+.rfO{position:fixed;inset:0;z-index:120;background:#0a1230b8;display:flex;align-items:flex-end;justify-content:center}
+.rfS{width:100%;max-width:520px;max-height:92vh;overflow:auto;background:var(--bg);border-radius:22px 22px 0 0;padding:14px 14px calc(18px + env(safe-area-inset-bottom))}
+.rfS h2{margin:0;font-size:20px;flex:1}.rfS .hd{display:flex;align-items:center;gap:10px;margin-bottom:10px}.rfS .hd button{width:44px;height:44px;border:0;border-radius:50%;background:var(--line);color:var(--ink);font-size:18px;cursor:pointer}
+.rfF{border:0;margin:14px 0 0;padding:0;min-width:0}.rfF:disabled{opacity:.45}.rfF legend,.rfS label{font-weight:700;font-size:15px;padding:0;margin:14px 0 6px;display:block}
+.rfG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rfG.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rfG button{min-height:52px;border:2px solid var(--line);border-radius:14px;background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:16px;cursor:pointer}.rfG button[aria-pressed=true]{border-color:var(--c,#16254f);background:var(--c,#16254f);color:#fff}
+.rfF:disabled button{cursor:not-allowed}.rfB:focus-visible,.rfS button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rfN{border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.5;margin-top:10px}.rfN.ok{background:#dcfce7;color:#14532d}.rfN.no{background:#fee2e2;color:#7f1d1d}
 .snav button{flex:1 1 auto;padding:0;font-size:11.5px}
 .wkH{background:linear-gradient(150deg,#24397a,#16254f 55%,#0e1938);color:#fff;border-radius:18px;padding:16px;display:flex;gap:16px;align-items:center;margin:0 0 14px;box-shadow:0 8px 22px #16254f33}
 .wkH .t{min-width:0;flex:1}.wkH h2{margin:0;font-size:22px;line-height:1.25}.wkH p{margin:3px 0 0;font-size:14px;color:#dbe3f7;line-height:1.45}
@@ -734,6 +745,37 @@ function achvPane(r,cls){
       subs,el("p",{class:"note",style:"margin:14px 2px"},"পয়েন্টের নিয়ম: পাতা বা সেট শেষ করলে ৫, অন্য দিনে আবার পড়লে ২, 🔊 শুনলে ১, Quiz-এ সর্বোচ্চ ১০। ক্লাসরুমের পয়েন্ট এই ফোনে জমা থাকে।")); loadSubs(); };
   return root;
 }
+/* ===== 💔 কোর্স ভালো লাগে না: ফি পরিশোধ থাকলে ফেরতের আবেদন শিক্ষকের WhatsApp-এ যায়। মেয়াদের হিসাব শিক্ষকের ড্যাশবোর্ডের মতোই ===== */
+function feeState(r){
+  const START="2027-01-01", FEE=100, today=dhDay(), paid=r.fee||{}, m=toEn(r.j||"").trim().split(/\s+/), mi=MON.indexOf(m[1]);
+  const jn=mi>=0&&+m[0]&&+m[2]?m[2]+"-"+String(mi+1).padStart(2,"0")+"-"+String(+m[0]).padStart(2,"0"):"", base=jn>START?jn:START;
+  const add=(n,less)=>{ const [y,mo,d]=base.split("-").map(Number), t=y*12+mo-1+n, Y=Math.floor(t/12), M=t%12, last=new Date(Date.UTC(Y,M+1,0)).getUTCDate(); return new Date(Date.UTC(Y,M,Math.min(d,last))-(less?864e5:0)).toISOString().slice(0,10); };
+  const keys=Object.keys(paid).filter(k=>paid[k]).sort(), early=keys.filter(k=>k<base.slice(0,7)); let src=null, i=0;
+  for(;i<600;i++){ const k=add(i).slice(0,7); src=paid[k]?k:(early.length?early.shift():null); if(add(i+1)>today) break; }
+  const v=src?paid[src]:null, amt=v?(typeof v==="object"&&v.a!=null?Number(v.a)||0:FEE):0;
+  return {ok:amt>0,amt,mon:add(i).slice(0,7),from:add(i),to:add(i+1,true),days:Math.max(0,Math.round((Date.parse(today)-Date.parse(base))/864e5)+1)};
+}
+function refundOpen(r,cls){
+  const F=feeState(r), demo=r.id===DEMO_ID, can=F.ok&&!demo, old=document.getElementById("rfO"); if(old) old.remove();
+  let way="", typ=""; const WAYS=[["বিকাশ","bKash","#c2185b"],["নগদ","Nagad","#c2410c"],["রকেট","Rocket","#7b1fa2"]], back=document.activeElement;
+  const ov=el("div",{class:"rfO",id:"rfO",onclick:e=>{ if(e.target===ov) close(); }}), close=()=>{ ov.remove(); document.removeEventListener("keydown",esc); if(back&&back.focus) back.focus(); }, esc=e=>{ if(e.key==="Escape") close(); };
+  const err=el("div",{class:"err",role:"alert",hidden:""}), fs=el("fieldset",{class:"rfF"}); fs.disabled=!can;
+  const group=(L,two,set)=>{ const g=el("div",{class:"rfG"+(two?" two":"")}); L.forEach(x=>g.append(el("button",{type:"button","aria-pressed":"false",style:x[2]?"--c:"+x[2]:"",onclick:e=>{ [...g.children].forEach(b=>b.setAttribute("aria-pressed",String(b===e.currentTarget))); set(x); err.hidden=true; }},x[0]))); return g; };
+  const num=el("input",{type:"tel",inputmode:"numeric",id:"rfNum",maxlength:"16",placeholder:"01XXXXXXXXX",autocomplete:"off"}), why=el("input",{type:"text",id:"rfWhy",maxlength:"150",placeholder:"যেমন: সময় পাচ্ছি না",autocomplete:"off"});
+  const bad=(t,f)=>{ err.textContent=t; err.hidden=false; if(f) f.focus(); };
+  const send=()=>{ const n=toEn(num.value).replace(/\D/g,"").replace(/^88(?=01)/,"");
+    if(!way) return bad("বিকাশ, নগদ না রকেট, সেটা বেছে নিন।"); if(!typ) return bad("নম্বরটা পার্সোনাল না এজেন্ট, সেটা বেছে নিন।");
+    if(!(/^01[3-9]\d{8}$/.test(n)||(way[1]==="Rocket"&&/^01[3-9]\d{9}$/.test(n)))) return bad("সঠিক "+way[0]+" নম্বর লিখুন (১১ অঙ্ক"+(way[1]==="Rocket"?", রকেট হলে ১২ অঙ্কও চলবে":"")+")।",num);
+    const w=why.value.trim();
+    window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("আসসালামু আলাইকুম।\n\nএই কোর্সটা আমার পছন্দ হয়নি, আমি আর চালাতে চাচ্ছি না। অনুগ্রহ করে আমার পরিশোধ করা ফি ফেরত দিন।\n\n👤 শিক্ষার্থী: "+r.n+"\n🆔 স্টুডেন্ট আইডি: "+r.id+"\n📚 ক্লাস: "+cls()+"\n🗓 কোর্স চলেছে: "+bnD(F.days)+" দিন"+(w?"\n📝 কারণ: "+w:"")+"\n\n💰 *ফেরত: "+bnD(F.amt)+" টাকা* ("+MON[+F.mon.slice(5)-1]+" মাসের ফি)\n💳 *"+way[0]+" ("+typ[0]+")*\n\n"+n+"\n\nধন্যবাদ।"),"_blank");
+    fs.replaceChildren(el("div",{class:"rfN ok"},el("b",{},"WhatsApp খোলা হয়েছে।"),el("div",{},"সেখানে Send চাপলে আবেদনটা শিক্ষকের কাছে যাবে। তিনি দেখে "+way[0]+" নম্বর "+n+"-এ টাকা পাঠাবেন।")),el("button",{type:"button",class:"btn ghost",style:"margin-top:12px",onclick:close},"ঠিক আছে")); };
+  fs.append(el("legend",{},"টাকা কোথায় নেবেন?"),group(WAYS,false,x=>{ way=x; num.placeholder=x[1]==="Rocket"?"01XXXXXXXXX (১১ বা ১২ অঙ্ক)":"01XXXXXXXXX"; }),el("label",{},"নম্বরের ধরন"),group([["পার্সোনাল"],["এজেন্ট"]],true,x=>{ typ=x; }),el("label",{for:"rfNum"},"নম্বর"),num,el("label",{for:"rfWhy"},"কেন ভালো লাগেনি? (ঐচ্ছিক)"),why,err,
+    el("button",{type:"button",class:"btn green",style:"margin-top:14px;min-height:54px",onclick:send},"💬 WhatsApp-এ আবেদন পাঠান"));
+  const box=el("div",{class:"rfS",role:"dialog","aria-modal":"true","aria-labelledby":"rfT"},el("div",{class:"hd"},el("h2",{id:"rfT"},"কোর্স ভালো লাগে না"),el("button",{type:"button","aria-label":"বন্ধ করো",onclick:close},"✕")),
+    el("div",{class:"wk3"},el("div",{class:F.ok?"g":"r"},el("b",{},"৳"+bnD(F.amt)),F.ok?"ফি পরিশোধ":"পরিশোধ হয়নি"),el("div",{},el("b",{},bnD(F.days)),"দিন চলছে"),el("div",{class:"y"},el("b",{},"৳"+bnD(F.amt)),"ফেরত পাবেন")),
+    demo?el("div",{class:"rfN no"},"এটা ডেমো আইডি, এখান থেকে আবেদন করা যায় না।"):F.ok?el("div",{class:"rfN ok"},"পছন্দ না হলে সমস্যা নেই। "+MON[+F.mon.slice(5)-1]+" মাসের ফি পুরোটা ফেরত পাবেন। নিচে নম্বর দিন।"):el("div",{class:"rfN no"},el("b",{},"এই মাসের ফি এখনো পরিশোধ হয়নি।")," তাই ফেরতের আবেদন করা যাবে না। ফি দিয়ে থাকলে শিক্ষককে জানান, হিসাবে উঠলে আবেদন খুলে যাবে।"),fs);
+  ov.append(box); document.body.append(ov); document.addEventListener("keydown",esc); box.querySelector(".hd button").focus();
+}
 /* ===== My Class: শিক্ষকের ড্যাশবোর্ডের মতো ফোল্ডার ===== */
 const U1SETS=[
  ["Lesson 1: Good Morning (1)",["Good morning.","How are you?","I am fine.","Thank you."]],
@@ -1211,6 +1253,7 @@ function renderPortal(r){
   }
   if(r.fee){ const keys=Object.keys(r.fee).sort().slice(-4).reverse(); const c=el("div",{class:"card"},el("b",{},"💳 মাসিক ফি"));
     keys.forEach(k=>{ const [y,m]=k.split("-"); c.append(el("div",{style:"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"},el("span",{},MON[+m-1]+" "+bnD(y)),el("span",{class:"pill2 "+(r.fee[k]?"ok":"no")},r.fee[k]?"পরিশোধিত ✓":"বাকি"))); }); home.append(c); }
+  home.append(el("button",{type:"button",class:"rfB",onclick:()=>refundOpen(r,()=>navCls)},el("i",{"aria-hidden":"true"},"💔"),el("span",{},el("b",{},"কোর্স ভালো লাগে না"),el("small",{},"ফি ফেরতের আবেদন করুন")),el("div",{"aria-hidden":"true"},"›")));
   home.append(el("div",{class:"note",style:"text-align:center;margin:14px 0;font-style:italic"},"“Whoever follows a path in pursuit of knowledge, Allah will make easy for him the path to Paradise.” — Prophet Muhammad (PBUH)"));
   home.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
   home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("শিক্ষার্থী: "+r.n+"\nস্টুডেন্ট আইডি: "+r.id+"\n\nএই শিক্ষার্থী সম্পর্কে একটি প্রশ্ন ছিল।"+APPTXT),"_blank")},"💬 শিক্ষককে WhatsApp করো"));
