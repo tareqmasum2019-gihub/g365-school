@@ -74,7 +74,7 @@ input.bad,select.bad,textarea.bad{border-color:var(--bad);border-width:2px}
 .num{font-weight:700;font-size:20px;letter-spacing:.5px}
 .note{font-size:14px;color:var(--muted)}
 
-.apkbar{max-width:620px;margin:10px auto 0;padding:0 14px}.apkbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;background:#e8f3ec;color:#0e5a2d;border:1.5px solid #1f7d47;font-weight:700;text-decoration:none;font-size:.92rem}.apkbar small{display:block;text-align:center;color:#5b6b60;font-size:.72rem;margin-top:4px}
+.inapp #doneApk{display:none}.apkbar{max-width:620px;margin:10px auto 0;padding:0 14px}.apkbar a{display:flex;align-items:center;justify-content:center;gap:8px;padding:11px 14px;border-radius:14px;background:#e8f3ec;color:#0e5a2d;border:1.5px solid #1f7d47;font-weight:700;text-decoration:none;font-size:.92rem}.apkbar small{display:block;text-align:center;color:#5b6b60;font-size:.72rem;margin-top:4px}
 .tabs2{display:flex;gap:8px;max-width:620px;margin:0 auto;padding:12px 14px 0}
 .tab2{flex:1;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:99px;min-height:48px;font-weight:700;font-size:15px;cursor:pointer}
 .tab2.on{background:var(--head);color:#fff;border-color:var(--gold);box-shadow:0 3px 0 var(--gold)}
@@ -117,7 +117,7 @@ body.hasnav main{padding-bottom:104px}
 .pgx{position:relative;background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-bottom:10px;aspect-ratio:914/1200}
 .pgx img{display:block;width:100%;height:100%;object-fit:contain}
 .pgx span{position:absolute;right:8px;bottom:6px;background:#0008;color:#fff;font-size:12px;padding:1px 8px;border-radius:99px}.pgx span.dn{color:#fff;border-radius:99px}
-.hsn{position:absolute;right:6px;top:4px;background:#0f172a;color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;pointer-events:none;line-height:1.3}.hsn.pop{animation:hsnPop .45s ease}@keyframes hsnPop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}.rwd{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:9999;width:min(86vw,340px);background:linear-gradient(160deg,#fff7ed,#fde68a);border:3px solid #f59e0b;border-radius:24px;padding:18px 16px 16px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3);animation:rwIn .5s cubic-bezier(.2,1.4,.4,1);overflow:hidden}.rwd.out{opacity:0;transition:opacity .5s}.rwE{font-size:60px;line-height:1.1;animation:rwBounce 1s ease infinite}.rwN{font-size:15px;font-weight:800;color:#b45309;margin-top:2px}.rwT{font-size:21px;font-weight:800;color:#7c2d12;margin-top:6px;line-height:1.25}.rwB{font-size:15px;color:#78350f;margin-top:6px;font-weight:600}.rwC{position:absolute;top:-24px;font-size:22px;animation:rwFall 3.2s linear infinite}@keyframes rwIn{0%{transform:translateX(-50%) scale(.3);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}@keyframes rwBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes rwFall{to{transform:translateY(360px) rotate(240deg)}}.hsn[hidden]{display:none}.hs{position:absolute;border:2px dashed #f59e0b;border-radius:12px;background:rgba(245,158,11,.10);cursor:pointer;padding:0;z-index:2}.hs.on{background:rgba(245,158,11,.38);border-style:solid}.hs.hsa.on{background:transparent;border-style:solid}.anHy,.anHr,.anMv{position:absolute;pointer-events:none;display:none}.anHy.on,.anHr.on,.anMv.on{display:block}.anHr{background:#e11d1d;mix-blend-mode:lighten}.anHy.p{background:#ffd5d5}.anHy{background:#fff2a0;mix-blend-mode:multiply;border-radius:4px}.anMv{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent),linear-gradient(to bottom,transparent,#000 16px,#000 calc(100% - 16px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent),linear-gradient(to bottom,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-composite:intersect}.anMv img{position:absolute;max-width:none;transform-origin:50% 100%}.anMv.on.t img{animation:anT .62s ease-in-out infinite}.anMv.on.k img{animation:anK .42s ease-in-out infinite}@keyframes anT{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-2px) rotate(-.9deg) scale(1.02)}50%{transform:translateY(0) rotate(0) scale(1.008)}75%{transform:translateY(-2px) rotate(.9deg) scale(1.02)}}@keyframes anK{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.008)}}.hs span{position:absolute;right:3px;bottom:3px;background:#f59e0b;color:#fff;border-radius:99px;font-size:14px;line-height:1;padding:4px 6px}
+.hsn{position:absolute;right:6px;top:4px;background:#0f172a;color:#fff;font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;pointer-events:none;line-height:1.3}.hsn.pop{animation:hsnPop .45s ease}@keyframes hsnPop{0%{transform:scale(1)}40%{transform:scale(1.5)}100%{transform:scale(1)}}.rwd{position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:9999;width:min(86vw,340px);background:linear-gradient(160deg,#fff7ed,#fde68a);border:3px solid #f59e0b;border-radius:24px;padding:18px 16px 16px;text-align:center;box-shadow:0 16px 40px rgba(0,0,0,.3);animation:rwIn .5s cubic-bezier(.2,1.4,.4,1);overflow:hidden}.rwd.out{opacity:0;transition:opacity .5s}.rwE{font-size:60px;line-height:1.1;animation:rwBounce 1s ease infinite}.rwN{font-size:15px;font-weight:800;color:#b45309;margin-top:2px}.rwT{font-size:21px;font-weight:800;color:#7c2d12;margin-top:6px;line-height:1.25}.rwB{font-size:15px;color:#78350f;margin-top:6px;font-weight:600}.rwC{position:absolute;top:-24px;font-size:22px;animation:rwFall 3.2s linear infinite}@keyframes rwIn{0%{transform:translateX(-50%) scale(.3);opacity:0}100%{transform:translateX(-50%) scale(1);opacity:1}}@keyframes rwBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}@keyframes rwFall{to{transform:translateY(360px) rotate(240deg)}}.hsn[hidden]{display:none}.hs{position:absolute;border:2px dashed #f59e0b;border-radius:12px;background:rgba(245,158,11,.10);cursor:pointer;padding:0;z-index:2}.hs.on{background:rgba(245,158,11,.38);border-style:solid}.hs.hsa.on{background:transparent;border-style:solid}.anHy,.anHr,.anMv{position:absolute;pointer-events:none;display:none}.anHy.on,.anHr.on,.anMv.on{display:block}.anHr{background:#e11d1d;mix-blend-mode:lighten}.anHy.p{background:#ffd5d5}.anHy{background:#fff2a0;mix-blend-mode:multiply;border-radius:4px}.anMv{overflow:hidden;-webkit-mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent),linear-gradient(to bottom,transparent,#000 16px,#000 calc(100% - 16px),transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent),linear-gradient(to bottom,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-composite:intersect}.anMv img{position:absolute;max-width:none;height:auto!important;object-fit:fill;transform-origin:50% 100%}.anMv.on.t img{animation:anT .62s ease-in-out infinite}.anMv.on.k img{animation:anK .42s ease-in-out infinite}@keyframes anT{0%,100%{transform:translateY(0) rotate(0) scale(1)}25%{transform:translateY(-2px) rotate(-.9deg) scale(1.02)}50%{transform:translateY(0) rotate(0) scale(1.008)}75%{transform:translateY(-2px) rotate(.9deg) scale(1.02)}}@keyframes anK{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-3px) scale(1.008)}}.hs span{position:absolute;right:3px;bottom:3px;background:#f59e0b;color:#fff;border-radius:99px;font-size:14px;line-height:1;padding:4px 6px}
 .fl{display:flex;align-items:center;gap:12px;padding:12px;margin:8px 0;border-radius:14px;background:var(--card);box-shadow:0 5px 14px #16254f1f;text-decoration:none;color:var(--ink)}
 .fl .fi{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,#ffe07a,#f2b705)}
 .fl b{display:block}.fl small{color:var(--muted)}
@@ -183,6 +183,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .oex,.oex.live{border-radius:14px;padding:12px 14px;margin:10px 0;min-height:64px;box-shadow:none}
 .oex{background:var(--head)}.oex.live{background:#16a34a}
 .oex .oi{background:none;width:auto;height:auto;font-size:30px;line-height:1}.oex b{font-size:18px}
+.exlive{margin:10px 0;border-radius:16px;overflow:hidden;border:2px solid #16a34a;background:var(--card)}.exlive .oex.live{margin:0;border-radius:0;animation:none}
+.exbox{padding:14px}.exbox ol{list-style:none;margin:0;padding:0}.exbox li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}.exbox li:first-child{border-top:0;padding-top:0}.exbox li:last-child{padding-bottom:0}
+.exbox li>i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#15803d;color:#fff;font-weight:700;display:grid;place-items:center}.exbox li>div>b{display:block;font-size:17px;line-height:1.4;padding-top:4px}
+.exone{margin-top:8px}.exgo{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#15803d;color:#fff;font-size:19px;font-weight:700;text-decoration:none;margin-top:6px}.exgo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.exleft{text-align:center;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}.exwarn{margin-top:8px;border-radius:12px;padding:10px 12px;background:#fef3c7;color:#713f12;font-weight:700}
 .pickbtn{border:1px solid var(--line);background:var(--card);box-shadow:none;min-height:46px;border-radius:10px}
 .step .n{background:var(--gold);box-shadow:none}
 .rhead{display:flex;gap:8px;align-items:center;margin:4px 0 10px}.rhead .btn{flex:none}.rhead b{flex:1;min-width:0;font-size:20px;line-height:1.25}
@@ -232,7 +237,7 @@ html.rdr main{padding-top:0;padding-bottom:0}
 </header>
 
 <div class="apkbar" id="apkbar" hidden><a href="https://github.com/tareqmasum2019-gihub/g365-school/raw/main/android/G365-School.apk">📱 Android অ্যাপ ডাউনলোড করুন</a><small>ইনস্টলের সময় "অজানা উৎস" জিজ্ঞেস করলে Allow দিন</small></div>
-<script>(function(){try{var u=navigator.userAgent||"";if(/Android/i.test(u)&&!/; wv\)/.test(u)&&!/Version\/[\d.]+ Chrome/.test(u))document.getElementById("apkbar").hidden=false}catch(e){}})()</script>
+<script>(function(){try{var u=navigator.userAgent||"";if(/Android/i.test(u)&&!/; wv\)/.test(u)&&!/Version\/[\d.]+ Chrome/.test(u))document.getElementById("apkbar").hidden=false;if(/; wv\)/.test(u))document.documentElement.classList.add("inapp")}catch(e){}})()</script>
 <div class="tabs2"><button class="tab2 on" id="tAdm" type="button">📝 Admission</button><button class="tab2" id="tPor" type="button">🎓 My Classroom</button></div>
 
 <main>
@@ -240,11 +245,11 @@ html.rdr main{padding-top:0;padding-bottom:0}
   <section id="formView">
     <h1>ভর্তি ফর্ম</h1>
     <p class="lead">অনলাইনে ইংরেজি শেখার কোর্স। অভিভাবক ফর্মটি পূরণ করুন।</p>
-    <div class="cd" id="cdCard" hidden><div class="cdh">⏳ ক্লাস শুরু হতে বাকি</div><div class="cdg"><div><b id="cdD">০</b><span>দিন</span></div><div><b id="cdH">০</b><span>ঘণ্টা</span></div><div><b id="cdM">০</b><span>মিনিট</span></div><div><b id="cdS">০</b><span>সেকেন্ড</span></div></div><div class="cdf">ক্লাস শুরু: ১ জানুয়ারি ২০২৭, সকাল ৯টা</div></div>
+    <div class="cd" id="cdCard"><div class="cdh">🟢 ক্লাস চলমান</div><div class="cdf">Class 1–10 এর ক্লাস এখন চলছে। ভর্তি হলেই ক্লাস করা যাবে, ফি পরে সুবিধামতো দিন।</div></div>
     <div class="card" style="margin-top:0">
       <div class="info">
-        <div><b>কোর্স শুরু</b>১ জানুয়ারি ২০২৭</div>
-        <div><b>মাসিক ফি</b>১০০ টাকা</div>
+        <div><b>ক্লাসের অবস্থা</b>ক্লাস চলমান</div>
+        <div><b>মাসিক ফি</b>১০০ টাকা, সুবিধামতো দিন</div>
         <div><b>ক্লাস</b>অনলাইন</div>
         <div><b>গ্যারান্টি</b>ভালো না লাগলে ১০০ টাকা ফেরত</div>
       </div>
@@ -301,13 +306,20 @@ html.rdr main{padding-top:0;padding-bottom:0}
     <div class="info" id="sendState" hidden style="margin-bottom:10px"></div>
     <p class="lead" id="doneLead"></p>
 
+    <div class="card" id="waitCard" style="background:#eefaf2;border:2px solid #1f7d47">
+      <b style="font-size:1.12rem;color:#0e5a2d">⏳ আপনার ভর্তি প্রক্রিয়া চলমান</b>
+      <p style="margin:6px 0 0;font-weight:700">১ ঘণ্টা পর অ্যাপে লগইন করতে পারবেন।</p>
+      <div class="note">স্টুডেন্ট আইডি (Student ID) WhatsApp-এ জানানো হবে। লগইন করতে লাগবে এই আইডি আর আপনার WhatsApp নম্বর। আইডি পেয়েও ঢুকতে না পারলে ১ ঘণ্টা পর আবার চেষ্টা করুন।</div>
+      <a class="btn green" id="doneApk" href="https://github.com/tareqmasum2019-gihub/g365-school/raw/main/android/G365-School.apk">📱 এখনই অ্যাপ ডাউনলোড করে রাখুন</a>
+    </div>
+
     <div class="card">
-      <div class="step"><div class="n">১</div><div class="t"><b>বিকাশে ১০০ টাকা পাঠান</b>
-        <span class="num" id="bk"></span><div class="note">Send Money করুন। কোর্স ভালো না লাগলে সাথে সাথে ১০০ টাকা ফেরত।</div></div></div>
-      <div class="step"><div class="n">২</div><div class="t"><b>নিচের বার্তাটি WhatsApp-এ পাঠান</b>
+      <div class="step"><div class="n">১</div><div class="t"><b>নিচের বার্তাটি WhatsApp-এ পাঠান</b>
         <div class="note">বার্তাটি ব্যক্তিগতভাবে পাঠান, গ্রুপে নয়, কারণ এতে আপনার মোবাইল নম্বর ও ঠিকানা আছে।</div></div></div>
-      <div class="step"><div class="n">৩</div><div class="t"><b>ক্লাসের WhatsApp গ্রুপে যোগ দিন</b>
-        <div class="note">ভর্তি নিশ্চিত হলে শিক্ষার্থীকে ID ও ক্লাসরুমের পাসওয়ার্ড দেওয়া হবে।</div></div></div>
+      <div class="step"><div class="n">২</div><div class="t"><b>ক্লাসের WhatsApp গ্রুপে যোগ দিন</b>
+        <div class="note">ভর্তি হলেই শিক্ষার্থী ক্লাস করতে পারবে।</div></div></div>
+      <div class="step"><div class="n">৩</div><div class="t"><b>ফি ১০০ টাকা, সুবিধামতো সময়ে বিকাশে দিন</b>
+        <span class="num" id="bk"></span><div class="note">আগে ক্লাস শুরু করুন, ফি পরে দিলেও চলবে। Send Money করুন। কোর্স ভালো না লাগলে সাথে সাথে ১০০ টাকা ফেরত।</div></div></div>
     </div>
 
     <div class="card">
@@ -329,7 +341,7 @@ html.rdr main{padding-top:0;padding-bottom:0}
     <div class="card" style="margin-top:0">
       <label id="pIdL">১. ক্লাসে চাপো</label>
       <div class="idp" id="pCls" role="group" aria-labelledby="pIdL"></div>
-      <div id="pNoW" hidden><label for="pNo">২. নিজের ID বেছে নাও</label><select id="pNo"></select></div>
+      <div id="pNoW" hidden><label for="pNo">২. নিজের স্টুডেন্ট আইডি (Student ID) বেছে নাও</label><select id="pNo"></select></div>
       <input id="pId" type="hidden">
       <label for="pPh">৩. অভিভাবকের WhatsApp নম্বর *</label>
       <input id="pPh" name="tel" type="tel" placeholder="ভর্তির সময় যে নম্বর দিয়েছেন (01XXXXXXXXX)" autocomplete="tel">
@@ -337,10 +349,11 @@ html.rdr main{padding-top:0;padding-bottom:0}
       <div class="err" id="pErr" hidden></div>
       <div id="kidPick" hidden style="margin-top:10px"></div>
       <button class="btn gold" id="pGo" type="button" style="margin-top:12px;width:100%">আপডেট দেখো</button>
-      <button class="btn green" id="pForgot" type="button" style="margin-top:10px;width:100%">💬 ID ভুলে গেছেন? শিক্ষককে মেসেজ দিন</button>
+      <button class="btn green" id="pForgot" type="button" style="margin-top:10px;width:100%">💬 স্টুডেন্ট আইডি ভুলে গেছেন? শিক্ষককে মেসেজ দিন</button>
       <button class="btn ghost" id="pDemo" type="button" style="margin-top:10px;width:100%">👀 ডেমো দেখো (নমুনা শিক্ষার্থী)</button>
     </div>
-    <p class="note">ID মনে না থাকলে ID না বেছে শুধু নম্বর দিলেও হবে। নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক ID ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
+    <p class="note"><b>⏳ নতুন ভর্তি হয়েছ?</b> ভর্তি প্রক্রিয়া চলমান, ১ ঘণ্টা পর লগইন করতে পারবে।</p>
+    <p class="note">স্টুডেন্ট আইডি মনে না থাকলে আইডি না বেছে শুধু নম্বর দিলেও হবে। নম্বর পাল্টে থাকলে শিক্ষককে WhatsApp করো। শুধু সঠিক স্টুডেন্ট আইডি ও নম্বর দিলেই নিজের সন্তানের তথ্য খুলবে।</p>
   </div>
   <div id="pView" hidden></div>
 </section>
@@ -353,7 +366,6 @@ html.rdr main{padding-top:0;padding-bottom:0}
 const BKASH = "01752958832";       /* বিকাশ নম্বর */
 const TEACHER_WA = "8801752958832"; /* বার্তা পাঠানোর WhatsApp নম্বর (দেশের কোডসহ) */
 const FEE = "১০০ টাকা";
-const START_TEXT = "১ জানুয়ারি ২০২৭";
 const Q = "?s=cl&p=a&mlu=4&ilr=4";
 const G = "https://chat.whatsapp.com/";
 const PROGRAMS = [
@@ -428,6 +440,8 @@ $("bk").textContent = BKASH;
 
 function flag(id, bad){ $(id).classList.toggle("bad", bad); if(id==="prog"){ const pb=$("progBtn"); if(pb) pb.classList.toggle("bad",bad); } const e=$("e_"+id); if(e) e.hidden = !bad; return bad; }
 
+/* সাইট থেকে যাওয়া সব WhatsApp মেসেজের শেষে বসে */
+const APPTXT="\n\n📱 অ্যাপ ডাউনলোড করুন (Android):\nhttps://github.com/tareqmasum2019-gihub/g365-school/raw/main/android/G365-School.apk";
 const ENNAME=v=>/^[A-Za-z][A-Za-z .,'’\-]*$/.test(v)&&(v.match(/[A-Za-z]/g)||[]).length>=2;
 $("f").addEventListener("submit", ev=>{
   ev.preventDefault();
@@ -452,7 +466,7 @@ $("f").addEventListener("submit", ev=>{
     $("trx").value.trim() ? "বিকাশ TrxID: "+$("trx").value.trim() : "বিকাশ TrxID: (পরে দেব)",
     $("paynum").value.trim() ? "যে নম্বর থেকে বিকাশ: "+$("paynum").value.trim() : null
   ].filter(Boolean);
-  const text = lines.join("\n");
+  const text = lines.join("\n")+"\n\n⏳ ভর্তি প্রক্রিয়া চলমান, ১ ঘণ্টা পর অ্যাপে লগইন করা যাবে।"+APPTXT;
   $("msg").value = text;
   $("doneLead").textContent = name+" এর ("+prog[0]+") ভর্তির জন্য নিচের ধাপগুলো সম্পন্ন করুন।";
   $("waBtn").onclick = ()=>{ window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(text), "_blank"); };
@@ -485,12 +499,6 @@ $("again").addEventListener("click", ()=>{
 <script>
 /* ===== অভিভাবক পোর্টাল ===== */
 const bnD = n => String(n).replace(/\d/g, d => "০১২৩৪৫৬৭৮৯"[d]);
-/* ⏳ ক্লাস শুরুর কাউন্টডাউন: ১ জানুয়ারি ২০২৭, সকাল ৯টা (ঢাকা) = 03:00 UTC */
-(function(){ const T=Date.UTC(2027,0,1,3,0,0), card=document.getElementById("cdCard"); if(!card) return;
-  function tick(){ let ms=T-Date.now(); if(ms<=0){ card.innerHTML='<div class="cdh">🎉 ক্লাস শুরু হয়েছে!</div>'; card.hidden=false; clearInterval(iv); return; }
-    const s=Math.floor(ms/1000), d=Math.floor(s/86400), h=Math.floor(s%86400/3600), m=Math.floor(s%3600/60), x=s%60;
-    document.getElementById("cdD").textContent=bnD(d); document.getElementById("cdH").textContent=bnD(h); document.getElementById("cdM").textContent=bnD(m); document.getElementById("cdS").textContent=bnD(x); card.hidden=false; }
-  const iv=setInterval(tick,1000); tick(); })();
 const MON = ["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
 const fmtD = d => { const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(d||""); return m? bnD(+m[3])+" "+MON[+m[2]-1]+" "+bnD(m[1]) : (d||""); };
 let GD=null; try{ GD=JSON.parse($("gdata").textContent); }catch(_){ GD=null; }
@@ -550,24 +558,20 @@ function liveList(prog){
   return fetch(SHEET_URL+"?live=1&t="+Date.now()).then(x=>x.json()).then(list=>!Array.isArray(list)?[]:list.filter(x=>/^https:\/\//.test(x.u||"") && (!x.c || /^(সব|all)/i.test(x.c) || x.c.toLowerCase()===String(prog).toLowerCase()))
     .map(x=>({...x,t:examTime(x.w)})).filter(x=>!x.t||examLeft(x.t)>0).slice(-3).reverse());
 }
-function examCard(x,done){
-  const c=el("div",{class:"card",style:"border:2px solid #15803d"},el("b",{},"🎯 "+(x.n||"Online Exam")));
-  if(x.t){ const n=el("b",{style:"color:#15803d;font-variant-numeric:tabular-nums"}); c.append(el("div",{class:"note",style:"margin-top:4px"},"পরীক্ষা দেওয়া যাবে "+x.t.h+" ঘন্টা। আর ",n," বাকি।")); setTimeout(()=>examTick(n,x.t,()=>{ c.remove(); if(done) done(); }),0); }
-  else if(x.w) c.append(el("div",{class:"note",style:"margin-top:4px"},"🕒 "+x.w));
-  c.append(el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ পরীক্ষা দাও")); return c;
-}
-/* Home-এর Online Exam বক্স: লিংক এলে বক্সেই কাউন্টডাউন, চাপ দিলে পরীক্ষা খোলে */
-function examBox(prog){
-  const root=el("div",{id:"liveBox"}); let cls=prog, no=0, last=0;
-  const face=(live,sub,extra,url)=>{ const a={class:"oex"+(live?" live":""),style:"text-decoration:none;color:#fff;box-sizing:border-box"}; if(url){ a.href=url; a.target="_blank"; a.rel="noopener"; }
-    return el(url?"a":"div",a,el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1;min-width:0"},el("b",{},"Online Exam"),el("small",{},sub),extra||null),url?el("div",{style:"font-size:22px"},"›"):null); };
-  const idle=()=>root.replaceChildren(face(false,"এখন কোনো পরীক্ষা চালু নেই। লিংক এলে এখান থেকেই পরীক্ষা দেওয়া যাবে 24 ঘন্টা।"));
-  const paint=L=>{ if(!L.length){ idle(); return; } const x=L[0]; let extra=null;
-    if(x.t){ const n=el("b",{style:"display:inline;font-size:18px;font-variant-numeric:tabular-nums"}); extra=el("div",{style:"margin-top:4px;font-size:14px;line-height:1.45"},"⏳ ",n," পরীক্ষা দাও"); setTimeout(()=>examTick(n,x.t,load,"ের মধ্যে"),0); }
-    root.replaceChildren(face(true,(x.n?x.n+" · ":"")+(x.t?"পরীক্ষা দেওয়া যাবে "+x.t.h+" ঘন্টা":(x.w||"এখন চালু আছে")),extra,x.u)); L.slice(1).forEach(y=>root.append(examCard(y))); };
+/* Home-এর Online Exam বক্স। পরীক্ষা চালু থাকলে একই বক্সে তিন ধাপ: আইডি কপি, পরীক্ষা খোলা, নামের ঘরে আইডি। না থাকলে নিচে শুধু আইডির কার্ড। */
+function examBox(r){
+  const root=el("div",{id:"liveBox"}); let cls=r.p, no=0, last=0;
+  const face=(live,sub,go)=>el(go?"button":"div",{class:"oex"+(live?" live":""),style:"box-sizing:border-box",...(go?{type:"button",onclick:go}:{})},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1;min-width:0"},el("b",{},"Online Exam"),el("small",{},sub)),go?el("div",{style:"font-size:22px","aria-hidden":"true"},"⌄"):null);
+  const idle=t=>root.replaceChildren(face(false,t||"এখন কোনো পরীক্ষা চালু নেই। পরীক্ষা শুরু হলে এখানেই পাবে।"),idCard(r));
+  const step=(n,t,...k)=>el("li",{},el("i",{"aria-hidden":"true"},bnD(n)),el("div",{},el("b",{},t),...k));
+  const start=x=>{ const a=el("a",{class:"exgo",href:x.u,target:"_blank",rel:"noopener"},"▶ পরীক্ষা শুরু করো"), b=el("div",{class:"exone"},x.n?el("div",{class:"note"},x.n):null,a);
+    if(x.t){ const n=el("b",{}); b.append(el("div",{class:"exleft"},"⏳ আর ",n," বাকি")); setTimeout(()=>examTick(n,x.t,load),0); } return b; };
+  const paint=L=>{ if(!L.length){ idle(); return; }
+    const box=el("div",{class:"exbox"},el("ol",{},step(1,"তোমার স্টুডেন্ট আইডি কপি করো",idRow(r)),step(2,"পরীক্ষা খোলো",...L.map(start)),step(3,"নামের ঘরে শুধু আইডি দাও",el("div",{class:"note"},"“Your player identifier” লেখা ঘরে আইডিটা পেস্ট করে “OK, go!” চাপো।"),el("div",{class:"exwarn"},"⚠️ নাম লিখবে না, শুধু স্টুডেন্ট আইডি"))));
+    root.replaceChildren(el("div",{class:"exlive"},face(true,"🟢 পরীক্ষা চালু আছে। নিচের ৩ ধাপ দেখো",()=>box.querySelector(".exgo").scrollIntoView({behavior:"smooth",block:"center"})),box)); };
   function load(){ const k=++no; last=Date.now(); liveList(cls).then(L=>{ if(k===no) paint(L); }).catch(()=>{ if(k===no&&!root.querySelector(".live")) idle(); }); }
-  root.replaceChildren(face(false,"পরীক্ষার তথ্য দেখা হচ্ছে…")); load();
-  root.pick=c=>{ if(c===cls) return; cls=c; root.replaceChildren(face(false,"পরীক্ষার তথ্য দেখা হচ্ছে…")); load(); };
+  idle("পরীক্ষার তথ্য দেখা হচ্ছে…"); load();
+  root.pick=c=>{ if(c===cls) return; cls=c; idle("পরীক্ষার তথ্য দেখা হচ্ছে…"); load(); };
   root.fresh=()=>{ if(Date.now()-last>20000) load(); };
   document.addEventListener("visibilitychange",function v(){ if(!root.isConnected){ document.removeEventListener("visibilitychange",v); return; } if(!document.hidden) root.fresh(); });
   return root;
@@ -577,12 +581,14 @@ function examBox(prog){
 function kahootId(r){ return String(r.id||"").trim(); }
 async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(_){}
   const a=el("textarea",{readonly:"",style:"position:fixed;top:0;left:0;opacity:0"}); a.value=t; document.body.append(a); a.select(); a.setSelectionRange(0,t.length); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} a.remove(); return ok; }
-function idCard(r){
+function idRow(r){
   const t=kahootId(r), nm=el("div",{style:"flex:1;min-width:0;font-weight:700;font-size:17px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"},t);
   const b=el("button",{type:"button",class:"btn",style:"flex:none;width:auto;margin:0;min-height:46px;padding:8px 16px",onclick:async()=>{ const ok=await copyText(t); b.textContent=ok?"কপি হয়েছে ✓":"আইডিটা চেপে ধরে কপি করো"; clearTimeout(b.tm); b.tm=setTimeout(()=>{ b.textContent="কপি করো"; },4000); }},"কপি করো");
-  return el("div",{class:"card",id:"kidCard"},el("b",{},"🏷️ Kahoot-এ তোমার আইডি"),
-    el("div",{style:"display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 8px 8px 12px;border:2px dashed var(--gold);border-radius:12px"},nm,b),
-    el("div",{class:"note"},"আগে আইডিটা কপি করো, তারপর পরীক্ষা খোলো। “Your player identifier” লেখা ঘরে আইডিটা পেস্ট করে “OK, go!” চাপো। প্রতিবার এই আইডিটাই দেবে।"));
+  return el("div",{style:"display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 8px 8px 12px;border:2px dashed var(--gold);border-radius:12px"},nm,b);
+}
+function idCard(r){
+  return el("div",{class:"card",id:"kidCard"},el("b",{},"🏷️ তোমার স্টুডেন্ট আইডি (Student ID)"),idRow(r),
+    el("div",{class:"note"},"Kahoot পরীক্ষায় নামের ঘরে নাম নয়, শুধু এই আইডি দেবে।"));
 }
 function stuClsOk(it,prog){ return !it.c || String(it.c).toLowerCase()===String(prog).toLowerCase() || /^(সব|all)/i.test(it.c); }
 function emptyCard(icon,title,txt){ return el("div",{class:"card emp"},el("div",{class:"ei"},icon),el("b",{},title),el("div",{class:"note"},txt)); }
@@ -672,7 +678,7 @@ function classPaneP(prog,sid,paper,onBack){
     if(name==="Sentence"){
       const days=u1Days(), cur=dInfo&&!dInfo.man?dInfo.n:days.length;
       const dt=dInfo&&dInfo.t?String(dInfo.t).split("-"):null, nxt=dt&&dt.length===3?bnD(Number(dt[2]))+" "+MON[Number(dt[1])-1]:"";
-      view.append(el("p",{class:"note",style:"margin:0 0 8px"},cur<1?"ক্লাস শুরু হলে প্রতিদিন একটা করে সেট খুলবে।":"আজ পর্যন্ত খোলা সেট: Day "+bnD(Math.min(cur,days.length))+"। আগের সব সেট আবার পড়তে পারবে।"));
+      view.append(el("p",{class:"note",style:"margin:0 0 8px"},cur<1?"ক্লাস চলমান। প্রতিদিন একটা করে সেট খুলবে।":"আজ পর্যন্ত খোলা সেট: Day "+bnD(Math.min(cur,days.length))+"। আগের সব সেট আবার পড়তে পারবে।"));
       days.forEach((d,i)=>{ if(i<cur) view.append(el("div",{class:"card",style:"margin:8px 0"},el("div",{class:"note"},"Day "+bnD(i+1)+" · "+d.t),el("div",{style:"font-size:18px;line-height:1.6;margin-top:4px"},d.items.map(x=>el("div",{},"• "+x))))); });
       if(cur<days.length) view.append(el("div",{class:"card",style:"text-align:center;border:2px dashed #b45309"},el("div",{style:"font-size:30px"},"🔒"),el("b",{},"পরের সেটগুলো এখনো বন্ধ"),el("div",{class:"note",style:"margin-top:4px"},nxt?"পরের সেট খুলবে "+nxt+" সকাল ৬টায়।":"প্রতিদিন নতুন সেট খুলবে।")));
       return;
@@ -691,7 +697,7 @@ function dayNote(prog,LIM0){ const B0=MYBOOKS[prog], LIM=LIM0-((B0&&B0.off)||0);
   const MB=["জানুয়ারি","ফেব্রুয়ারি","মার্চ","এপ্রিল","মে","জুন","জুলাই","আগস্ট","সেপ্টেম্বর","অক্টোবর","নভেম্বর","ডিসেম্বর"];
   let t=d&&d.t?String(d.t).split("-"):null; const dt=t&&t.length===3?bnD(Number(t[2]))+" "+MB[Number(t[1])-1]:"";
   if(d&&!d.man){
-    if(!d.n) return "নমুনা: বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। ২ ও ৩ নম্বর পাতায় 🔊 বাটন চাপলে শুনতে পাবে আর ছবি নড়বে। ক্লাস শুরু হলে"+(dt?" ("+dt+")":"")+" প্রতিদিন একটু একটু করে নতুন পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করো।";
+    if(!d.n) return "নমুনা: বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। ২ ও ৩ নম্বর পাতায় 🔊 বাটন চাপলে শুনতে পাবে আর ছবি নড়বে। ক্লাস চলমান, প্রতিদিন একটু একটু করে নতুন পাতা খুলবে, তাই রোজ রোজ পড়া শেষ করো।";
     return "আজ Day "+bnD(d.n)+" · বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। "+(dt?"পরের পাতা খুলবে "+dt+" সকাল ৬টায়। ":"")+"আগের সব পাতা আবার পড়তে পারবে।";
   }
   return "আজ বইয়ের "+bnD(LIM)+" নম্বর পাতা পর্যন্ত খোলা আছে। শিক্ষক নতুন পাতা খুলে দেবেন। আগের সব পাতা আবার পড়তে পারবে।";
@@ -712,9 +718,9 @@ const AN_PW=907, AN_PH=1188, AN_HOT={
         sD:{x:440,y:398,w:335,h:274,a:"k",cp:[[0,0],[65,0],[65,49],[130,49],[130,0],[250,0],[250,32],[295,32],[295,0],[335,0],[335,274],[0,274]]},
         gE:{x:205,y:870,w:130,h:235,a:"t",cp:[[0,0],[95,0],[95,27],[130,27],[130,235],[0,235]]},
         bE:{x:600,y:845,w:145,h:260,a:"t",cp:[[55,0],[145,0],[145,260],[0,260],[0,65],[55,65]]}}}};
-const AN_ALL={"Class 1":{hot:AN_HOT,cfg:AN_CFG},"Class 2":{hot:{7:[{x:.135,y:.705,w:.675,h:.216,s:[{a:"c2p1_f0_v2",hl:["F1"],mv:["gG"]},{a:"c2p1_a0_v2",hl:["A1"],mv:["bB"]},{a:"c2p1_f1_v2",hl:["F2"],mv:["gG"]},{a:"c2p1_a1_v2",hl:["A2a","A2b"],mv:["bB"]},{a:"c2p1_f2_v2",hl:["F3"],mv:["gG"]},{a:"c2p1_a2_v2",hl:["A3"],mv:["bB"]}]}]},cfg:{7:{
+const AN_ALL={"Class 1":{hot:AN_HOT,cfg:AN_CFG},"Class 2":{hot:{7:[{x:.135,y:.705,w:.675,h:.216,s:[{a:"c2p1_f0_v2",hl:["F1"],mv:["gG"]},{a:"c2p1_a0_v2",hl:["A1"],mv:["bB"]},{a:"c2p1_f1_v2",hl:["F2"],mv:["gG"]},{a:"c2p1_a1_v2",hl:["A2a","A2b"],mv:["bB"]},{a:"c2p1_f2_v2",hl:["F3"],mv:["gG"]},{a:"c2p1_a2_v2",hl:["A3"],mv:["bB"]}]}],"8":[{"x":0.125,"y":0.155,"w":0.79,"h":0.435,"s":[{"a":"c2p2_a0_v2","hl":["p8A0"],"mv":["p8b"]},{"a":"c2p2_b0_v2","hl":["p8A1"],"mv":["p8g"]},{"a":"c2p2_a1_v2","hl":["p8A2"],"mv":["p8b"]},{"a":"c2p2_b1_v2","hl":["p8A3"],"mv":["p8g"]},{"a":"c2p2_a2_v2","hl":["p8A4"],"mv":["p8b"]},{"a":"c2p2_b2_v2","hl":["p8A5"],"mv":["p8g"]}]},{"x":0.135,"y":0.672,"w":0.6,"h":0.178,"s":[{"a":"c2p2_c0_v2","hl":["p8B0"],"mv":["p8b"]},{"a":"c2p2_d0_v2","hl":["p8B1"],"mv":["p8g"]},{"a":"c2p2_c1_v2","hl":["p8B2"],"mv":["p8b"]},{"a":"c2p2_b2_v2","hl":["p8B3"],"mv":["p8g"]}]}],"9":[{"x":0.13,"y":0.155,"w":0.58,"h":0.275,"s":[{"a":"c2p3_f0_v2","hl":["p9A0"],"mv":["p9g"]},{"a":"c2p3_a0_v2","hl":["p9A1"],"mv":["p9b"]},{"a":"c2p3_f1_v2","hl":["p9A2"],"mv":["p9g"]},{"a":"c2p3_a1_v2","hl":["p9A3"],"mv":["p9b"]},{"a":"c2p3_f2_v2","hl":["p9A4"],"mv":["p9g"]},{"a":"c2p3_a2_v2","hl":["p9A5"],"mv":["p9b"]},{"a":"c2p3_f3_v2","hl":["p9A6"],"mv":["p9g"]}]},{"x":0.13,"y":0.508,"w":0.79,"h":0.302,"s":[{"a":"c2p3_f0_v2","hl":["p9B0"],"mv":["p9g"]},{"a":"c2p3_a0_v2","hl":["p9B1"],"mv":["p9b"]},{"a":"c2p3_g1_v2","hl":["p9B2"],"mv":["p9g"]},{"a":"c2p3_a1_v2","hl":["p9B3"],"mv":["p9b"]},{"a":"c2p3_f2_v2","hl":["p9B4"],"mv":["p9g"]},{"a":"c2p3_a2_v2","hl":["p9B5","p9B6"],"mv":["p9b"]},{"a":"c2p3_g3_v2","hl":["p9B7"],"mv":["p9g"]}]}],"10":[{"x":0.13,"y":0.155,"w":0.6,"h":0.31,"s":[{"a":"c2p4_a0_v2","hl":["p10A0"],"mv":[]},{"a":"c2p4_h0_v2","hl":["p10A1"],"mv":[]},{"a":"c2p4_a1_v2","hl":["p10A2"],"mv":[]},{"a":"c2p4_h1_v2","hl":["p10A3"],"mv":[]},{"a":"c2p4_a2_v2","hl":["p10A4"],"mv":[]},{"a":"c2p4_h2_v2","hl":["p10A5"],"mv":[]},{"a":"c2p4_a3_v2","hl":["p10A6"],"mv":[]},{"a":"c2p4_h3_v2","hl":["p10A7"],"mv":[]}]},{"x":0.13,"y":0.555,"w":0.61,"h":0.27,"s":[{"a":"c2p4_a0_v2","hl":["p10B0"],"mv":[]},{"a":"c2p4_c0_v2","hl":["p10B1"],"mv":[]},{"a":"c2p4_b1_v2","hl":["p10B2"],"mv":[]},{"a":"c2p4_c1_v2","hl":["p10B3"],"mv":[]},{"a":"c2p4_a2_v2","hl":["p10B4"],"mv":[]},{"a":"c2p4_c2_v2","hl":["p10B5"],"mv":[]},{"a":"c2p4_b3_v2","hl":["p10B6"],"mv":[]}]}]},cfg:{7:{
     hl:{F1:{k:"line",x:128,y:843,w:605,h:32},A1:{k:"line",x:128,y:879,w:517,h:32},F2:{k:"line",x:128,y:915,w:555,h:32},A2a:{k:"line",x:128,y:952,w:392,h:32},A2b:{k:"line",x:218,y:988,w:212,h:32},F3:{k:"line",x:128,y:1024,w:290,h:32},A3:{k:"line",x:128,y:1060,w:412,h:32}},
-    mv:{gG:{x:688,y:948,w:150,h:152,a:"t"},bB:{x:546,y:942,w:144,h:166,a:"t"}}}}},"Class 3":{hot:{7:[{x:.07,y:.695,w:.63,h:.2,s:[{a:"c3p1_f0_v2",hl:["F1"],mv:["gS"]},{a:"c3p1_a0_v2",hl:["A1"],mv:["bS"]},{a:"c3p1_f1_v2",hl:["F2"],mv:["gS"]},{a:"c3p1_a1_v2",hl:["A2"],mv:["bS"]},{a:"c3p1_f2_v2",hl:["F3"],mv:["gS"]}]}]},cfg:{7:{
+    mv:{gG:{x:688,y:948,w:150,h:152,a:"t"},bB:{x:546,y:942,w:144,h:166,a:"t"}}},"8":{"hl":{"p8A0":{"k":"line","x":126,"y":196,"w":108,"h":35},"p8A1":{"k":"line","x":126,"y":246,"w":104,"h":35},"p8A2":{"k":"line","x":126,"y":297,"w":437,"h":35},"p8A3":{"k":"line","x":126,"y":346,"w":265,"h":35},"p8A4":{"k":"line","x":126,"y":397,"w":272,"h":35},"p8A5":{"k":"line","x":126,"y":447,"w":217,"h":35},"p8B0":{"k":"line","x":135,"y":811,"w":463,"h":35},"p8B1":{"k":"line","x":135,"y":861,"w":516,"h":35},"p8B2":{"k":"line","x":135,"y":911,"w":507,"h":35},"p8B3":{"k":"line","x":135,"y":961,"w":244,"h":35}},"mv":{"p8b":{"x":468,"y":320,"w":200,"h":408,"a":"t","cp":[[0,0],[200,0],[200,168],[172,168],[172,408],[0,408]]},"p8g":{"x":640,"y":312,"w":184,"h":392,"a":"t","cp":[[35,0],[184,0],[184,392],[35,392],[35,240],[4,240],[4,176],[35,176]]}}},"9":{"hl":{"p9A0":{"k":"line","x":129,"y":192,"w":494,"h":35},"p9A1":{"k":"line","x":129,"y":238,"w":467,"h":35},"p9A2":{"k":"line","x":129,"y":283,"w":340,"h":35},"p9A3":{"k":"line","x":129,"y":329,"w":237,"h":35},"p9A4":{"k":"line","x":129,"y":374,"w":304,"h":35},"p9A5":{"k":"line","x":129,"y":420,"w":422,"h":35},"p9A6":{"k":"line","x":129,"y":465,"w":232,"h":35},"p9B0":{"k":"line","x":129,"y":604,"w":401,"h":35},"p9B1":{"k":"line","x":129,"y":649,"w":404,"h":35},"p9B2":{"k":"line","x":129,"y":695,"w":195,"h":35},"p9B3":{"k":"line","x":129,"y":740,"w":181,"h":35},"p9B4":{"k":"line","x":129,"y":786,"w":248,"h":35},"p9B5":{"k":"line","x":129,"y":831,"w":287,"h":35},"p9B6":{"k":"line","x":129,"y":876,"w":239,"h":35},"p9B7":{"k":"line","x":129,"y":923,"w":230,"h":35}},"mv":{"p9g":{"x":532,"y":652,"w":154,"h":392,"a":"t","cp":[[0,0],[154,0],[154,392],[16,392],[16,330],[0,330]]},"p9b":{"x":686,"y":644,"w":146,"h":404,"a":"t"}}},"10":{"hl":{"p10A0":{"k":"line","x":126,"y":193,"w":400,"h":35},"p10A1":{"k":"line","x":126,"y":238,"w":334,"h":35},"p10A2":{"k":"line","x":126,"y":283,"w":515,"h":35},"p10A3":{"k":"line","x":126,"y":329,"w":163,"h":35},"p10A4":{"k":"line","x":126,"y":374,"w":446,"h":35},"p10A5":{"k":"line","x":126,"y":419,"w":302,"h":35},"p10A6":{"k":"line","x":126,"y":464,"w":296,"h":35},"p10A7":{"k":"line","x":126,"y":509,"w":320,"h":35},"p10B0":{"k":"line","x":126,"y":664,"w":436,"h":35},"p10B1":{"k":"line","x":126,"y":709,"w":531,"h":35},"p10B2":{"k":"line","x":126,"y":755,"w":448,"h":35},"p10B3":{"k":"line","x":126,"y":800,"w":163,"h":35},"p10B4":{"k":"line","x":126,"y":844,"w":419,"h":35},"p10B5":{"k":"line","x":126,"y":890,"w":229,"h":35},"p10B6":{"k":"line","x":126,"y":935,"w":337,"h":35}},"mv":{}}}},"Class 3":{hot:{7:[{x:.07,y:.695,w:.63,h:.2,s:[{a:"c3p1_f0_v2",hl:["F1"],mv:["gS"]},{a:"c3p1_a0_v2",hl:["A1"],mv:["bS"]},{a:"c3p1_f1_v2",hl:["F2"],mv:["gS"]},{a:"c3p1_a1_v2",hl:["A2"],mv:["bS"]},{a:"c3p1_f2_v2",hl:["F3"],mv:["gS"]}]}]},cfg:{7:{
     hl:{F1:{k:"line",x:74,y:829,w:550,h:36},A1:{k:"line",x:74,y:877,w:547,h:36},F2:{k:"line",x:74,y:925,w:275,h:36},A2:{k:"line",x:74,y:973,w:472,h:36},F3:{k:"line",x:74,y:1024,w:287,h:36}},
     mv:{gS:{x:310,y:388,w:127,h:392,a:"t",cp:[[43,2],[83,0],[98,25],[102,59],[109,85],[110,125],[113,152],[117,219],[125,285],[127,325],[127,392],[25,392],[29,352],[33,325],[9,302],[0,172],[2,132],[15,105],[22,59],[17,25]]},
         bS:{x:505,y:370,w:182,h:423,a:"t",cp:[[68,10],[102,0],[145,7],[148,50],[128,77],[155,93],[165,150],[182,190],[182,277],[162,290],[155,317],[148,370],[145,423],[55,423],[65,390],[92,377],[88,290],[74,283],[74,200],[68,170],[42,160],[18,133],[5,113],[0,85],[28,93],[48,113],[74,127],[68,70],[70,43]]}}}}}};
@@ -1047,11 +1053,11 @@ function renderPortal(r){
   const v=$("pView"), top=[]; v.replaceChildren();
   const taken=(r.ex||[]).filter(e=>!e.a);
   const last=taken[taken.length-1], prev=taken[taken.length-2];
-  { const hero=el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:"")));
+  { const hero=el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},"Student ID: "+r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:"")));
     if(G365KIDS.length>1){ hero.append(el("button",{type:"button",class:"btn ghost",style:"margin-top:10px;padding:6px 14px;min-height:36px;font-size:14px",onclick:()=>showKidPicker(G365KIDS,window.G365PH,true)},"🔄 অন্য সন্তান ("+bnD(G365KIDS.length)+" জন)")); }
     top.push(hero); }
-  const lv=examBox(r.p);
-  const home=el("div",{id:"stHome"},top,idCard(r),lv);
+  const lv=examBox(r);
+  const home=el("div",{id:"stHome"},top,lv);
   if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); home.append(c); }
   if(last){
     let imp=null;
@@ -1075,7 +1081,7 @@ function renderPortal(r){
     keys.forEach(k=>{ const [y,m]=k.split("-"); c.append(el("div",{style:"display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line)"},el("span",{},MON[+m-1]+" "+bnD(y)),el("span",{class:"pill2 "+(r.fee[k]?"ok":"no")},r.fee[k]?"পরিশোধিত ✓":"বাকি"))); }); home.append(c); }
   home.append(el("div",{class:"note",style:"text-align:center;margin:14px 0;font-style:italic"},"“Whoever follows a path in pursuit of knowledge, Allah will make easy for him the path to Paradise.” — Prophet Muhammad (PBUH)"));
   home.append(el("div",{class:"note",style:"text-align:center;margin:10px 0"},"সর্বশেষ হালনাগাদ: "+fmtD(GD&&GD.gen)));
-  home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent(r.n+" ("+r.id+") সম্পর্কে একটি প্রশ্ন ছিল।"),"_blank")},"💬 শিক্ষককে WhatsApp করো"));
+  home.append(el("button",{class:"btn green",type:"button",onclick:()=>window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("শিক্ষার্থী: "+r.n+"\nস্টুডেন্ট আইডি: "+r.id+"\n\nএই শিক্ষার্থী সম্পর্কে একটি প্রশ্ন ছিল।"+APPTXT),"_blank")},"💬 শিক্ষককে WhatsApp করো"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px;width:100%",onclick:()=>{ try{localStorage.removeItem("g365:guardian");}catch(_){} v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); } $("pLogin").hidden=false; $("pPh").value=""; window.scrollTo(0,0); }},"বের হন"));
   home.append(el("button",{class:"btn ghost",type:"button",style:"margin-top:8px",onclick:()=>showTab("A")},"📝 আরেকজনকে ভর্তি করুন"));
   const panes={home,cls:el("div",{hidden:""},(r.id===DEMO_ID?demoPane:classPane)(r.p,r.id)),note:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"📝 My Note"),el("p",{class:"note",style:"margin:0 0 8px"},"PDF ডাউনলোড করে পড়ো। শিক্ষক নোট তৈরি করে এখানে দেবেন।"),fileList(MYNOTES,r.p,"📄","📝","এখনো কোনো নোট নেই","শিক্ষক নোট যোগ করলে এখানে PDF ডাউনলোড করে পড়তে পারবে।")),prop:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🏆 My Property"),el("p",{class:"note",style:"margin:0 0 8px"},"এই অংশে থাকবে এমন কিছু যা সারাজীবন কাজে লাগবে।"),fileList(MYPROPS,r.p,"💎","🏆","শিগগিরই আসছে","সারাজীবনের কাজে লাগার মতো জিনিস এখানে জমা হবে।")),prac:el("div",{hidden:""},el("h2",{style:"margin:6px 0"},"🧪 Offline Practical"),el("p",{class:"note",style:"margin:0 0 8px"},"অফলাইনে অনুশীলনের কাজ।"),fileList(MYPRAC,r.p,"✍️","🧪","শিগগিরই আসছে","অফলাইন অনুশীলনের কাজ শিক্ষক এখানে দেবেন।"),subPane(r))};
@@ -1086,13 +1092,13 @@ function renderPortal(r){
   const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); if(k==="home") lv.fresh(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
   items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t); nav.append(btns[k]); });
   document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
-  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ lv.pick(k); sm.textContent=r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
+  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ lv.pick(k); sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
   sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
 async function enterKid(r,ph,remember){
   const e=$("pErr"); window.G365PH=ph; await loadCtl(r.id);
-  if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ "+r.n+" এর ID এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, ID আবার চালু হবে।"; e.hidden=false; return false; }
+  if(CTL&&CTL.s==="blocked"){ e.textContent="⛔ "+r.n+" এর স্টুডেন্ট আইডি এখন বন্ধ আছে। মাসিক ফি পরিশোধ করে শিক্ষককে জানান, আইডি আবার চালু হবে।"; e.hidden=false; return false; }
   if(remember){ try{ localStorage.setItem("g365:guardian",JSON.stringify({id:r.id,ph})); }catch(_){} }
   const kp=$("kidPick"); if(kp) kp.hidden=true;
   renderPortal(r); return true;
@@ -1100,24 +1106,24 @@ async function enterKid(r,ph,remember){
 function showKidPicker(kids,ph,remember){
   const box=$("kidPick"); box.replaceChildren(); box.hidden=false;
   box.append(el("b",{style:"display:block;margin:4px 0 8px"},"👨‍👩‍👧 কার জন্য দেখবেন? বাছাই করুন"));
-  kids.forEach(k=>box.append(el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px;text-align:left",onclick:async()=>{ $("pGo").disabled=true; const ok=await enterKid(k,ph,remember); $("pGo").disabled=false; if(!ok) box.hidden=false; }},"🎒 "+k.n+" · "+k.p+" · "+k.id)));
+  kids.forEach(k=>box.append(el("button",{type:"button",class:"btn ghost",style:"width:100%;margin-top:8px;text-align:left",onclick:async()=>{ $("pGo").disabled=true; const ok=await enterKid(k,ph,remember); $("pGo").disabled=false; if(!ok) box.hidden=false; }},"🎒 "+k.n+" · "+k.p+" · Student ID: "+k.id)));
   $("pLogin").hidden=false; const v=$("pView"); v.hidden=true; { const n=document.getElementById("snav"); if(n) n.remove(); document.body.classList.remove("hasnav"); }
   $("pPh").value=ph; box.scrollIntoView({behavior:"smooth",block:"center"});
 }
 async function portalLogin(id,ph,remember){
   const e=$("pErr"); e.hidden=true;
   id=toEn(id).trim().toUpperCase().replace(/\s+/g,""); ph=toEn(ph).replace(/[\s-]/g,"").replace(/^\+?88/,"");
-  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent=id?"সঠিক ID এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।":"১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
+  if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent=id?"সঠিক স্টুডেন্ট আইডি এবং ১১ অঙ্কের WhatsApp নম্বর লেখো।":"১১ অঙ্কের WhatsApp নম্বর লেখো।"; e.hidden=false; return false; }
   $("pGo").disabled=true; $("pGo").textContent="খোলা হচ্ছে…";
   const done=()=>{ $("pGo").disabled=false; $("pGo").textContent="আপডেট দেখো"; };
   if(!id){ /* শুধু নম্বর দিয়ে: সব সন্তান */
     let kids=await kidsOf(ph); if(!kids.length && await freshCheck()) return false; done();
-    if(!kids.length){ e.textContent="এই নম্বরে কোনো ভর্তি পাওয়া যায়নি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও, অথবা ক্লাস ও ID বাছাই করো। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
+    if(!kids.length){ e.textContent="এই নম্বরে কোনো ভর্তি পাওয়া যায়নি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও, অথবা ক্লাস ও স্টুডেন্ট আইডি বাছাই করো। নতুন ভর্তি হলে ১ ঘণ্টা পর আবার লগইন করো। তারপরও সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
     G365KIDS=kids; if(kids.length===1) return enterKid(kids[0],ph,remember);
     showKidPicker(kids,ph,remember); return true;
   }
   let r=await openRecord(id,ph); if(!r && await freshCheck()) return false;
-  if(!r){ done(); e.textContent="ID বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
+  if(!r){ done(); e.textContent="স্টুডেন্ট আইডি বা নম্বর মেলেনি। ভর্তির সময় দেওয়া WhatsApp নম্বরটি দাও। নতুন ভর্তি হলে ১ ঘণ্টা পর আবার লগইন করো। তারপরও সমস্যা হলে শিক্ষককে WhatsApp করো।"; e.hidden=false; return false; }
   G365KIDS=await kidsOf(ph); if(!G365KIDS.some(k=>k.id===r.id)) G365KIDS.push(r); done();
   return enterKid(r,ph,remember);
 }
@@ -1129,7 +1135,7 @@ async function portalLogin(id,ph,remember){
     for(let i=1;i<=(cnt[c]||0);i++){ const id="G365-"+c+"-"+String(i).padStart(3,"0"); if(GD.rec[await sha16("g365|"+id)]) L.push(id); }
     if(me!==run) return;
     const op=id=>el("option",{value:id},id), G=[]; for(let i=0;i<L.length;i+=50) G.push(L.slice(i,i+50));
-    ns.replaceChildren(el("option",{value:""},"এখানে চেপে ID বাছো"),...(G.length>1?G.map(g=>el("optgroup",{label:g[0].slice(-3)+" – "+g[g.length-1].slice(-3)},...g.map(op))):L.map(op)));
+    ns.replaceChildren(el("option",{value:""},"এখানে চেপে স্টুডেন্ট আইডি বাছো"),...(G.length>1?G.map(g=>el("optgroup",{label:g[0].slice(-3)+" – "+g[g.length-1].slice(-3)},...g.map(op))):L.map(op)));
     if(L.length===1){ ns.value=L[0]; $("pId").value=L[0]; }
     $("pNoW").hidden=false; }
   ns.addEventListener("change",()=>{ $("pId").value=ns.value; $("pErr").hidden=true; });
@@ -1139,7 +1145,7 @@ $("pGo").addEventListener("click",()=>portalLogin($("pId").value,$("pPh").value,
 /* ID ভুলে গেলে: নম্বরসহ শিক্ষককে WhatsApp মেসেজ */
 $("pForgot").addEventListener("click",()=>{ const e=$("pErr"), ph=toEn($("pPh").value).replace(/[\s-]/g,"").replace(/^\+?88/,"");
   if(!/^01[3-9]\d{8}$/.test(ph)){ e.textContent="আগে উপরের ঘরে ভর্তির সময় দেওয়া WhatsApp নম্বরটি লেখো, তারপর আবার এই বাটনে চাপো।"; e.hidden=false; $("pPh").focus(); return; }
-  e.hidden=true; window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("আসসালামু আলাইকুম, আমি আমার আইডি ভুলে গেছি। আমার WhatsApp নম্বর: "+ph),"_blank"); });
+  e.hidden=true; window.open("https://wa.me/"+TEACHER_WA+"?text="+encodeURIComponent("আসসালামু আলাইকুম, আমি আমার স্টুডেন্ট আইডি (Student ID) ভুলে গেছি। আমার WhatsApp নম্বর: "+ph+APPTXT),"_blank"); });
 $("pDemo").addEventListener("click",()=>{ $("pId").value="G365-DEMO-000"; $("pPh").value="01700000000"; portalLogin("G365-DEMO-000","01700000000",false); });
 [ "pPh" ].forEach(i=>$(i).addEventListener("keydown",ev=>{ if(ev.key==="Enter") $("pGo").click(); }));
 function showTab(t){
