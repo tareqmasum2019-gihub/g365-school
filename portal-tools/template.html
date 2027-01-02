@@ -183,6 +183,23 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .oex,.oex.live{border-radius:14px;padding:12px 14px;margin:10px 0;min-height:64px;box-shadow:none}
 .oex{background:var(--head)}.oex.live{background:#16a34a}
 .oex .oi{background:none;width:auto;height:auto;font-size:30px;line-height:1}.oex b{font-size:18px}
+/* আজকের নতুন পাঠ: Home-এর কার্ড, বাকি পড়ার নোটিশ, অভিনন্দন */
+.les{margin:10px 0;border-radius:16px;overflow:hidden;background:var(--card);border:2px solid var(--gold)}.les.ok{border-color:#16a34a}.les.late{border-color:#dc2626}
+.lesH{display:flex;align-items:center;gap:12px;padding:12px 14px;background:var(--head);color:#fff}.les.ok .lesH{background:#15803d}.les.late .lesH{background:#b91c1c}
+.lesH i{font-style:normal;font-size:30px;line-height:1;flex:none}.lesH b{display:block;font-size:19px;line-height:1.35}.lesH small{display:block;font-size:14px;line-height:1.45;opacity:.95}
+.lesB{padding:12px 14px}.lesT{font-weight:700;font-size:16px;margin:0 0 8px}.lesT+*{margin-top:0}
+.lesR{display:flex;align-items:center;gap:10px;width:100%;min-height:56px;margin:8px 0 0;padding:8px 12px;border:0;border-radius:12px;background:var(--gold);color:#241a00;text-align:left;font:inherit;cursor:pointer}.lesR div{flex:1;min-width:0}.lesR b{display:block;font-size:17px;line-height:1.35}.lesR small{display:block;font-size:13px;line-height:1.35}.lesR em{font-style:normal;font-weight:700;flex:none}
+.lesR.dn{background:transparent;border:1px solid #16a34a;color:var(--ink)}.lesR.dn em{color:#16a34a}
+.lesL{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}.lesL button,.lesL span{min-height:44px;padding:6px 12px;border-radius:12px;border:2px solid #dc2626;background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center}.lesL span{border-color:transparent;color:var(--muted);cursor:default;padding:6px 2px}
+.lesW{display:flex;gap:6px;margin-top:14px}.lesW div{flex:1;text-align:center;font-size:12px;color:var(--muted);min-width:0}.lesW i{font-style:normal;display:grid;place-items:center;width:32px;height:32px;margin:0 auto 3px;border-radius:50%;font-weight:700;font-size:15px;background:var(--chip);color:var(--muted)}.lesW .y i{background:#16a34a;color:#fff}.lesW .n i{background:#dc2626;color:#fff}.lesW .t i{box-shadow:0 0 0 3px var(--gold)}
+.lesF{margin-top:12px;padding-top:10px;border-top:1px solid var(--line);font-size:14px;color:var(--muted);line-height:1.5}.lesF b{color:var(--ink);font-variant-numeric:tabular-nums}
+.lesR:focus-visible,.lesL button:focus-visible{outline:3px solid #1971c2;outline-offset:2px}
+.lesO{position:fixed;inset:0;z-index:9998;background:#060b1ecc;display:flex;align-items:center;justify-content:center;padding:20px;overflow:hidden}
+.lesC{position:relative;width:100%;max-width:340px;box-sizing:border-box;padding:24px 20px 18px;border-radius:22px;background:linear-gradient(180deg,#1d2f6b,#101b42);border:2px solid #f2b705;color:#fff;text-align:center;animation:lesIn .35s ease-out}@keyframes lesIn{from{transform:translateY(24px) scale(.96);opacity:0}}
+.lesC .m{font-size:58px;line-height:1.1}.lesC h3{margin:6px 0 2px;font-size:27px;line-height:1.3;color:#ffd84d}.lesC p{margin:0;font-size:18px;line-height:1.5}.lesC .d{display:inline-block;margin:12px 0 0;padding:6px 14px;border-radius:99px;background:#ffffff1f;font-weight:700;font-size:15px}.lesC .k{margin-top:12px;font-size:16px;line-height:1.5}.lesC .lesR{justify-content:center;margin-top:16px;font-size:18px;font-weight:700}
+.lesO s{position:absolute;top:-20px;width:9px;height:15px;border-radius:2px;animation:lesFall 2.6s linear both}@keyframes lesFall{to{transform:translateY(110vh) rotate(620deg);opacity:.5}}
+.lesM{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);z-index:9997;width:max-content;max-width:88vw;box-sizing:border-box;padding:12px 18px;border:0;border-radius:14px;background:#15803d;color:#fff;font:inherit;font-weight:700;font-size:16px;line-height:1.45;text-align:center;box-shadow:0 8px 24px #0006}.lesM.nw{background:var(--gold);color:#241a00;cursor:pointer}
+@media (prefers-reduced-motion:reduce){.lesC{animation:none}.lesO s{display:none}}
 .exlive{margin:10px 0;border-radius:16px;overflow:hidden;border:2px solid #16a34a;background:var(--card)}.exlive .oex.live{margin:0;border-radius:0;animation:none}
 .exbox{padding:14px}.exbox ol{list-style:none;margin:0;padding:0}.exbox li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}.exbox li:first-child{border-top:0;padding-top:0}.exbox li:last-child{padding-bottom:0}
 .exbox li>i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#15803d;color:#fff;font-weight:700;display:grid;place-items:center}.exbox li>div>b{display:block;font-size:17px;line-height:1.4;padding-top:4px}
@@ -776,6 +793,88 @@ function refundOpen(r,cls){
     demo?el("div",{class:"rfN no"},"এটা ডেমো আইডি, এখান থেকে আবেদন করা যায় না।"):F.ok?el("div",{class:"rfN ok"},"পছন্দ না হলে সমস্যা নেই। "+MON[+F.mon.slice(5)-1]+" মাসের ফি পুরোটা ফেরত পাবেন। নিচে নম্বর দিন।"):el("div",{class:"rfN no"},el("b",{},"এই মাসের ফি এখনো পরিশোধ হয়নি।")," তাই ফেরতের আবেদন করা যাবে না। ফি দিয়ে থাকলে শিক্ষককে জানান, হিসাবে উঠলে আবেদন খুলে যাবে।"),fs);
   ov.append(box); document.body.append(ov); document.addEventListener("keydown",esc); box.querySelector(".hd button").focus();
 }
+/* ===== আজকের নতুন পাঠ =====
+   Plan ট্যাবের Day থেকে: কোন Day-তে কোন পাতা, কোনটা খোলা হয়েছে, কয় দিনের বাকি। হিসাব এই ফোনে থাকে; প্রথমবার যেদিন অ্যাপ খোলে সেদিন থেকে গোনা শুরু।
+   ভোর ৬টা ঢাকা = ০০:০০ UTC, তাই UTC তারিখই "পাঠের দিন" (ভোর ৬টা থেকে পরের ভোর ৬টা)। */
+const lesToday=()=>new Date().toISOString().slice(0,10), lesFri=()=>new Date().getUTCDay()===5;
+const lesInfo=k=>CTL&&CTL.d?CTL.d[String(k).toLowerCase().replace(/\s+/g," ").trim()]:null;
+let LESUP=[];
+function lesPlan(prog){
+  const B=[prog,prog+" Grammar"].filter(k=>MYBOOKS[k]).map(k=>{ const d=lesInfo(k), o=CTL&&CTL.o?Number(CTL.o[k.toLowerCase()]):0; return d&&!d.man&&d.n>0&&o>0?{k,n:d.n,o,per:Math.max(1,Math.ceil(o/d.n)),t:d.t||""}:null; }).filter(Boolean);
+  if(!B.length) return null;
+  return {B,N:Math.max(...B.map(b=>b.n)),t:B.map(b=>b.t).filter(Boolean).sort()[0]||""};
+}
+const lesPages=(b,x)=>{ const a=[]; if(x<=b.n) for(let i=(x-1)*b.per+1;i<=Math.min(x*b.per,b.o);i++) a.push(i); return a; };
+const lesKid=(prog,sid)=>sid===DEMO_ID?sid+"-"+prog:sid;
+function lesLoad(prog,sid,N){ const k="g365:les:"+lesKid(prog,sid); let d=null; try{ d=JSON.parse(localStorage.getItem(k)||"null"); }catch(_){}
+  if(!d||!(d.s>0)||d.p!==prog||d.s>N+1){ d={p:prog,s:lesFri()?N+1:N,sat:[],op:{}}; lesSave(prog,sid,d); } return d; }
+function lesSave(prog,sid,d){ try{ localStorage.setItem("g365:les:"+lesKid(prog,sid),JSON.stringify(d)); }catch(_){} }
+function lesState(prog,sid){
+  const P=lesPlan(prog); if(!P) return null; const d=lesLoad(prog,sid,P.N);
+  const dn={}; P.B.forEach(b=>{ dn[b.k]=bkDoneSet(b.k,sid); });
+  const left=(b,x)=>lesPages(b,x).filter(i=>!(d.op[b.k]||[]).includes(i)&&!dn[b.k].has(i+((MYBOOKS[b.k]||{}).off||0)));
+  const day=x=>({x,B:P.B.map(b=>({k:b.k,all:lesPages(b,x),left:left(b,x)})).filter(b=>b.all.length)});
+  /* শুক্রবার নতুন পাঠ নেই, তাই বৃহস্পতিবারের পাঠও তখন আগের দিনের */
+  const E=lesFri()?P.N:P.N-1, late=[]; for(let x=d.s;x<=E;x++){ const q=day(x); if(q.B.some(b=>b.left.length)) late.push(q); }
+  const now=day(P.N), last=Math.max(d.s-1,...d.sat); let run=0; for(let x=d.sat.includes(P.N)?P.N:E;d.sat.includes(x);x--) run++;
+  return {P,d,late,now,ok:E===P.N||!now.B.some(b=>b.left.length),gone:Math.max(0,E-last),run};
+}
+const lesPg=a=>"পাতা "+bnD(a[0])+(a.length>1?"–"+bnD(a[a.length-1]):"");
+const lesBk=(k,prog)=>MYBOOKS[prog+" Grammar"]?PAPN(/ Grammar$/.test(k)?2:1):"English for Today";
+/* বইয়ের পাতা চোখের সামনে এলে ডাকা হয় (i = ★ নম্বর) */
+function lesSeen(bk,sid,i){
+  const prog=bk.replace(/ Grammar$/,""), P=lesPlan(prog); if(!P||i<1) return; const b=P.B.find(z=>z.k===bk); if(!b||i>b.o) return;
+  const d=lesLoad(prog,sid,P.N), x=Math.ceil(i/b.per), op=d.op[bk]=d.op[bk]||[]; if(x<d.s||op.includes(i)) return;
+  const first=!lesPages(b,x).some(q=>op.includes(q)), was=lesState(prog,sid).gone;
+  op.push(i); if(!d.sat.includes(P.N)) d.sat.push(P.N); lesSave(prog,sid,d); lesPaint();
+  const S=lesState(prog,sid);
+  if(x===P.N&&!lesFri()){ if(first) lesCheer(S,lesBk(bk,prog)+" · "+lesPg(lesPages(b,x)),was); }
+  else if(!S.late.some(q=>q.x===x)) lesToast(S.late.length?"👏 Day "+bnD(x)+"-এর পড়া ধরেছ। আর "+bnD(S.late.length)+" দিনের পড়া বাকি।":"🏆 দারুণ! আগের সব পড়া ধরে ফেলেছ।");
+}
+function lesPaint(){ LESUP=LESUP.filter(f=>f()!==false); }
+function lesToast(t,go){ document.querySelectorAll(".lesM").forEach(x=>x.remove()); const m=el(go?"button":"div",{class:"lesM"+(go?" nw":""),role:"status",...(go?{type:"button",onclick:()=>{ m.remove(); go(); }}:{})},t); document.body.append(m); if(!go) setTimeout(()=>m.remove(),4200); }
+function lesCheer(S,what,was){
+  const close=()=>{ o.remove(); document.removeEventListener("keydown",esc); }, esc=e=>{ if(e.key==="Escape") close(); };
+  const go=el("button",{type:"button",class:"lesR",onclick:close},"পড়া শুরু করি");
+  const o=el("div",{class:"lesO",role:"dialog","aria-modal":"true","aria-label":"অভিনন্দন",onclick:e=>{ if(e.target===o) close(); }},
+    ...Array.from({length:26},(_,i)=>el("s",{"aria-hidden":"true",style:"left:"+(i*3.9+Math.random()*3)+"%;background:"+["#f2b705","#22c55e","#38bdf8","#fb7185","#fff"][i%5]+";animation-delay:"+(Math.random()*1.1).toFixed(2)+"s"})),
+    el("div",{class:"lesC"},el("div",{class:"m","aria-hidden":"true"},S.run>=3?"🏆":"🎉"),el("h3",{},"অভিনন্দন!"),el("p",{},"নতুন পাতায় তোমাকে স্বাগতম"),el("div",{class:"d"},"Day "+bnD(S.P.N)+" · "+what),
+      el("div",{class:"k"},was?"আবার পড়তে বসেছ, খুব ভালো! "+(S.late.length?"আগের "+bnD(S.late.length)+" দিনের পড়াও ধরে ফেলো।":""):S.run>1?"🔥 টানা "+bnD(S.run)+" দিন নিয়মিত পড়ছ। এভাবেই চলো!":"প্রতিদিন নতুন পাতা খুললে এখানে তোমার টানা দিন গোনা হবে।"),go));
+  document.body.append(o); document.addEventListener("keydown",esc); go.focus({preventScroll:true});
+}
+/* Home-এর কার্ড। open(বই, ★পাতা) বইটা ওই পাতায় খোলে */
+function lesCard(prog,sid,open){
+  const root=el("div",{id:"lesBox"}); let cls=prog, tm=null;
+  const row=(b,pg)=>{ const dn=!b.left.length; return el("button",{type:"button",class:"lesR"+(dn?" dn":""),onclick:()=>open(b.k,dn?b.all[0]:b.left[0])},el("div",{},el("b",{},lesPg(b.all)),el("small",{},lesBk(b.k,cls))),el("em",{},dn?"✓ খুলেছ":"পাতা খোলো ›")); };
+  function paint(){
+    clearInterval(tm); const S=lesState(cls,sid); if(!S){ root.replaceChildren(); return; }
+    const n=S.late.length, fri=lesFri(), c=n?"late":S.ok?"ok":"";
+    const head=n?[S.gone?"⏰":"📌",S.gone?"তুমি "+bnD(S.gone)+" দিন পড়তে বসোনি":bnD(n)+" দিনের পড়া বাকি আছে",S.gone?bnD(n)+" দিনের পড়া বাকি। এখনই পড়তে বসো!":"আগের পড়াটুকু শেষ করে ফেলো।"]
+      :S.ok?["✅",fri?"আজ শুক্রবার, Revision-এর দিন":"আজকের পাঠ খুলেছ",S.run>1?"🔥 টানা "+bnD(S.run)+" দিন নিয়মিত পড়ছ। অভিনন্দন!":fri?"নতুন পাতা নেই, আগের পাতা আবার পড়ো।":"খুব ভালো! পাতাটা ৩ বার জোরে পড়ো।"]
+      :["📖","আজকের নতুন পাঠ এসেছে","Day "+bnD(S.P.N)+" · পড়তে বসো"];
+    const body=el("div",{class:"lesB"});
+    if(n){ body.append(el("div",{class:"lesT"},"বাকি পড়া (চাপ দিয়ে খোলো)")); const L=el("div",{class:"lesL"});
+      S.late.slice(0,6).forEach(q=>{ const b=q.B.find(z=>z.left.length); L.append(el("button",{type:"button",onclick:()=>open(b.k,b.left[0])},"Day "+bnD(q.x)+" · "+lesPg(b.all))); });
+      if(n>6) L.append(el("span",{},"আরও "+bnD(n-6)+" দিন")); body.append(L); }
+    if(!fri||!n) body.append(el("div",{class:"lesT"},(fri?"সবশেষ পাঠ":"আজকের পাঠ")+" · Day "+bnD(S.P.N)),...S.now.B.map(b=>row(b)));
+    if(fri) body.append(el("div",{class:"note",style:"margin-top:10px"},"আজ শুক্রবার, নতুন পাতা নেই। সপ্তাহের পাতা আর Quiz আবার পড়ো।"));
+    const W=el("div",{class:"lesW"}); for(let x=Math.max(S.d.s,S.P.N-5);x<=S.P.N;x++){ const l=S.late.some(q=>q.x===x), t=x===S.P.N&&!fri, y=t?S.ok:!l; W.append(el("div",{class:(y?"y":l?"n":"")+(t?" t":"")},el("i",{},y?"✓":l?"!":"•"),t?"আজ":"Day "+bnD(x))); }
+    if(W.children.length>1) body.append(W);
+    if(S.P.t){ const end=Date.parse(S.P.t+"T00:00:00Z"), v=el("b",{}), f=()=>{ const m=Math.max(0,Math.ceil((end-Date.now())/60000)), h=Math.floor(m/60); v.textContent=m?(h?bnD(h)+" ঘণ্টা ":"")+bnD(m%60)+" মিনিট":"এখনই"; }; f(); tm=setInterval(()=>{ if(root.isConnected) f(); else clearInterval(tm); },20000);
+      body.append(el("div",{class:"lesF"},"🌅 পরের নতুন পাতা "+(end-Date.now()>24*3600e3?bnD(Number(S.P.t.slice(8)))+" "+MON[Number(S.P.t.slice(5,7))-1]+" ":"")+"ভোর ৬টায়। বাকি ",v)); }
+    root.replaceChildren(el("div",{class:"les "+c},el("div",{class:"lesH"},el("i",{"aria-hidden":"true"},head[0]),el("div",{},el("b",{},head[1]),el("small",{},head[2]))),body));
+  }
+  root.pick=k=>{ cls=k; paint(); }; root.cls=()=>cls; paint(); LESUP.push(paint); return root;
+}
+/* অ্যাপ খোলা থাকতেই ভোর ৬টা বাজলে তালিকা আবার আনে; পাতা পড়ার মাঝে কিছু সরায় না, শুধু বোতাম দেখায় */
+let LESW=null;
+function lesWatch(r,isHome){
+  if(LESW) LESW(); let busy=false, lastTry=0; const wait=Math.random()*20000;
+  const due=()=>CTL&&CTL.d&&Object.keys(CTL.d).some(k=>k.indexOf(r.id===DEMO_ID?"class":r.p.toLowerCase())===0&&CTL.d[k].t&&CTL.d[k].t<=lesToday());
+  const chk=async()=>{ if(busy||document.hidden||$("pView").hidden||Date.now()-lastTry<60000||!due()) return; busy=true; lastTry=Date.now(); await new Promise(z=>setTimeout(z,wait)); await loadCtl(r.id); busy=false;
+    if(due()||$("pView").hidden) return; if(CTL&&CTL.s==="blocked") return; if(isHome()) renderPortal(r); else lesToast("🌅 নতুন পাতা খুলেছে! চাপ দিয়ে দেখো",()=>renderPortal(r)); };
+  const iv=setInterval(chk,15000); document.addEventListener("visibilitychange",chk); LESW=()=>{ clearInterval(iv); document.removeEventListener("visibilitychange",chk); };
+}
 /* ===== My Class: শিক্ষকের ড্যাশবোর্ডের মতো ফোল্ডার ===== */
 const U1SETS=[
  ["Lesson 1: Good Morning (1)",["Good morning.","How are you?","I am fine.","Thank you."]],
@@ -803,6 +902,7 @@ function classPane(prog,sid,onBack){
   const tile=(n,ic,bg,sub)=>el("button",{type:"button",class:"bigc",style:"background:"+bg,onclick:()=>openPaper(n)},el("div",{style:"flex:none;font-size:38px"},ic),el("div",{style:"min-width:0"},el("div",{class:"a"},prog),el("div",{class:"b"},PAPN(n)),el("div",{class:"c"},sub+" ›")),nb(()=>todoPaper(prog,sid,n)));
   chooser.append(rHead(prog,onBack),el("div",{class:"note",style:"margin:6px 0 10px"},"Two classrooms: choose one."),tile(1,"📖","#6b5a1d","English for Today"),tile(2,"📘","#1d4f6b","English Grammar and Composition"));
   root.append(chooser,host); ctx(prog);
+  root.openLesson=(k,i)=>{ openPaper(/ Grammar$/.test(k)?2:1); cur.openLesson(k,i); };
   root.goLast=()=>{ if(cur&&cur.goLast) cur.goLast(); };
   root.openTo=(n,w,i)=>{ openPaper(n); cur.openTo(n,w,i); };
   return root;
@@ -819,6 +919,7 @@ function demoPane(prog,sid){
     list.forEach(x=>{ const on=x===k, b=btns[x]; b.setAttribute("aria-pressed",String(on)); b.style.background=on?"#f2b705":"#16254f"; b.style.color=on?"#241a00":"#fff"; }); }
   list.forEach(k=>{ btns[k]=el("button",{type:"button","aria-label":k,style:"min-height:44px;padding:0;border:0;border-radius:12px;font-weight:700;font-size:17px;cursor:pointer",onclick:()=>{ pick(k); if(root.onpick) root.onpick(k); }},k.slice(6)); row.append(btns[k]); });
   pick(list.includes(prog)?prog:list[0]);
+  root.openLesson=(k,i)=>cur.openLesson(k,i);
   root.goLast=()=>{ if(cur&&cur.goLast) cur.goLast(); };
   root.openTo=(n,w,i)=>cur.openTo(n,w,i);
   return root;
@@ -839,9 +940,13 @@ function classPaneP(prog,sid,paper,onBack){
   }
   function sntBtn(day){ const k=sntKey(prog,sid), b=el("button",{type:"button",class:"btn",style:"margin-top:10px",onclick:()=>{ const s=new Set(lsArr(k)); if(s.has(day)) s.delete(day); else s.add(day); try{ localStorage.setItem(k,JSON.stringify([...s])); }catch(_){} pt(); nbPaint(); }});
     const pt=()=>{ const on=lsArr(k).includes(day); b.className="btn "+(on?"green":"ghost"); b.textContent=on?"✓ পড়া শেষ":"পড়া শেষ হলে এখানে চাপো"; b.setAttribute("aria-pressed",String(on)); }; pt(); return b; }
+  /* এই বইয়ের আজকের / বাকি পাঠ */
+  function lesBtn(){ const S=bookEl?lesState(prog,sid):null; if(!S) return null; const q=[...(lesFri()?[]:[S.now]),...S.late].map(x=>({x:x.x,b:x.B.find(b=>b.k===bkKey)})).filter(x=>x.b&&x.b.left.length); if(!q.length) return null;
+    const f=q[0], isN=f.x===S.P.N; return el("button",{type:"button",class:"lesR",style:"margin:0 0 10px",onclick:()=>root.openLesson(bkKey,f.b.left[0])},el("div",{},el("b",{},(isN&&!lesFri()?"🌅 আজকের নতুন পাঠ: ":"📌 বাকি পড়া: ")+lesPg(f.b.all)),el("small",{},q.length>1?"মোট "+bnD(q.length)+" দিনের পাঠ বাকি":"Day "+bnD(f.x))),el("em",{},"খোলো ›")); }
   function open(name){
     grid.hidden=true; view.hidden=false; view.replaceChildren(rHead(ttl+" › "+name,showGrid)); ctx(ttl+" › "+name); window.scrollTo(0,0);
     if(name==="Books"){
+      const lb=lesBtn(); if(lb) view.append(lb);
       view.append(el("button",{type:"button",class:"bigc bk",style:"background:"+(paper===2?"#1d4f6b":"#6b5a1d"),onclick:openBook},el("img",{alt:"Cover",src:B.dir+"001.webp"}),
         el("div",{style:"min-width:0"},el("div",{class:"a"},"National Curriculum Textbook"),el("div",{class:"b"},B.name),el("div",{class:"c"},(paper===2?"Second Paper":"First Paper")+" · Open ›")),nb(()=>todoBook(bkKey,sid))),bookEl.cnt); return; }
     if(name==="Sentence"){
@@ -858,6 +963,7 @@ function classPaneP(prog,sid,paper,onBack){
   folders.forEach(([nm,ic,on],i)=>g.append(el("button",{type:"button",class:on?"":"soon",style:"background:"+hue(i),onclick:()=>open(nm)},el("span",{},el("span",{class:"ic"},ic),nm),el("small",{},on?"Open":"Soon"),nm==="Books"&&B?nb(()=>todoBook(bkKey,sid)):nm==="Sentence"&&paper!==2&&on?nb(()=>todoSnt(prog,sid)):null)));
   grid.append(rHead(ttl,onBack),g);
   root.append(grid,view); ctx(ttl);
+  root.openLesson=(k,i)=>{ if(!bookEl) return; bookEl.setTo(i); openBook(); };
   root.goLast=()=>{ if(!view.hidden&&bookEl&&view.contains(bookEl)) bookEl.goLast(); };
   root.openTo=(n,w,i)=>{ anStop(); if(w==="snt"){ open("Sentence"); return; } openBook(); bookEl.goTo(i); };
   return root;
@@ -1169,7 +1275,7 @@ function bookPane(prog,sid){
   function readOnce(){ if(rdC||p<=OFF) return; rdC=true; rdAdd(prog,sid,p); }
   list.addEventListener("click",e=>{ if(e.target.closest(".hs")) readOnce(); },true);
   function readWatch(){ clearInterval(rdT); rdC=false; if(p<=OFF) return; let s=0; rdT=setInterval(()=>{ if(!root.isConnected){ clearInterval(rdT); return; } if(document.hidden||!wrap.clientWidth||locked||end) return; if(++s>=10){ clearInterval(rdT); readOnce(); if(!vp.includes(p)) bkSeen(prog,sid,p); } },1000); }
-  function go(i){ end=false; i=Math.max(ra,Math.min(rb,Math.round(i)||ra)); if(i!==p) anStop(); setP(i); readWatch(); vis(); fit(); snap(); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); }
+  function go(i){ end=false; i=Math.max(ra,Math.min(rb,Math.round(i)||ra)); if(i!==p) anStop(); setP(i); readWatch(); vis(); fit(); snap(); if(wrap.clientWidth) lesSeen(prog,sid,i-OFF); [i+1,i+2].forEach(j=>{ if(j<=LIM){ const x=new Image(); x.src=src(j); } }); }
   const tabs=el("div",{class:"bkTabs"});
   function drawTabs(){
     const r1=el("div",{},el("button",{type:"button",class:"bk",onclick:()=>root.onback&&root.onback()},"← Back")); let on=null;
@@ -1181,7 +1287,7 @@ function bookPane(prog,sid){
   function selUnit(k,to){ const u=UN[k]; lsOpen=(k===ut&&to===undefined)?!lsOpen:false; ut=k; end=false; locked=u.a>LIM; ra=u.a; rb=Math.min(LIM,u.b);
     if(locked){ drawTabs(); anStop(); vis(); window.scrollTo(0,0); return; }
     try{ localStorage.setItem(ukey,String(k)); }catch(_){} drawTabs(); go(to||((p<ra||p>rb)?ra:p)); }
-  const root=el("div",{},tabs,tb,wrap,lockCard,bar); root.cnt=cnt; root.goTo=i=>selUnit(0,i);
+  const root=el("div",{},tabs,tb,wrap,lockCard,bar); root.cnt=cnt; root.goTo=i=>selUnit(0,i); root.setTo=i=>selUnit(0,Math.max(1,Math.min(LIM,i+OFF)));
   if(p<ra||p>rb) p=ra;
   boxes.forEach((_,i)=>paint(i+1)); upCnt(); drawTabs(); setP(p); vis();
   window.addEventListener("resize",()=>{ if(root.isConnected) fit(); });
@@ -1231,7 +1337,8 @@ function renderPortal(r){
     if(G365KIDS.length>1){ hero.append(el("button",{type:"button",class:"btn ghost",style:"margin-top:10px;padding:6px 14px;min-height:36px;font-size:14px",onclick:()=>showKidPicker(G365KIDS,window.G365PH,true)},"🔄 অন্য সন্তান ("+bnD(G365KIDS.length)+" জন)")); }
     top.push(hero); }
   const lv=examBox(r);
-  const home=el("div",{id:"stHome"},top,lv);
+  LESUP=[]; const ls=lesCard(r.p,r.id,(k,i)=>{ sel("cls"); panes.cls.firstChild.openLesson(k,i); });
+  const home=el("div",{id:"stHome"},top,ls,lv);
   if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); home.append(c); }
   if(last){
     let imp=null;
@@ -1270,7 +1377,8 @@ function renderPortal(r){
   const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); if(k==="home") lv.fresh(); if(panes[k].draw) panes[k].draw(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
   items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t,k==="cls"?nb(()=>todoClass(navCls,r.id)):k==="work"?nb(()=>todoClass(navCls,r.id)+(lv.list||[]).filter(x=>!exOpened(r.id).has(x.u)).length):null); nav.append(btns[k]); });
   document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
-  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ navCls=k; nbPaint(); lv.pick(k); sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
+  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ navCls=k; nbPaint(); lv.pick(k); ls.pick(k); sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
+  lesWatch(r,()=>!panes.home.hidden);
   sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
