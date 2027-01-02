@@ -559,6 +559,8 @@ $("again").addEventListener("click", ()=>{
   $("doneView").hidden = true; $("formView").hidden = false; window.scrollTo(0,0);
 });
 </script>
+<script>/* দুর্বল ইন্টারনেটেও শেষ ভালো পেজটা খোলে (sw.js) */
+if("serviceWorker" in navigator) addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 <script type="application/json" id="gdata">__GDATA__</script>
 
 <script>
