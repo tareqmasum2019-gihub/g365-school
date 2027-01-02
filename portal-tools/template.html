@@ -183,6 +183,11 @@ input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 
 .oex,.oex.live{border-radius:14px;padding:12px 14px;margin:10px 0;min-height:64px;box-shadow:none}
 .oex{background:var(--head)}.oex.live{background:#16a34a}
 .oex .oi{background:none;width:auto;height:auto;font-size:30px;line-height:1}.oex b{font-size:18px}
+.exlive{margin:10px 0;border-radius:16px;overflow:hidden;border:2px solid #16a34a;background:var(--card)}.exlive .oex.live{margin:0;border-radius:0;animation:none}
+.exbox{padding:14px}.exbox ol{list-style:none;margin:0;padding:0}.exbox li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:14px 0;border-top:1px solid var(--line)}.exbox li:first-child{border-top:0;padding-top:0}.exbox li:last-child{padding-bottom:0}
+.exbox li>i{font-style:normal;width:34px;height:34px;border-radius:50%;background:#15803d;color:#fff;font-weight:700;display:grid;place-items:center}.exbox li>div>b{display:block;font-size:17px;line-height:1.4;padding-top:4px}
+.exone{margin-top:8px}.exgo{display:flex;align-items:center;justify-content:center;min-height:56px;border-radius:14px;background:#15803d;color:#fff;font-size:19px;font-weight:700;text-decoration:none;margin-top:6px}.exgo:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.exleft{text-align:center;font-size:15px;margin-top:8px;font-variant-numeric:tabular-nums}.exwarn{margin-top:8px;border-radius:12px;padding:10px 12px;background:#fef3c7;color:#713f12;font-weight:700}
 .pickbtn{border:1px solid var(--line);background:var(--card);box-shadow:none;min-height:46px;border-radius:10px}
 .step .n{background:var(--gold);box-shadow:none}
 .rhead{display:flex;gap:8px;align-items:center;margin:4px 0 10px}.rhead .btn{flex:none}.rhead b{flex:1;min-width:0;font-size:20px;line-height:1.25}
@@ -543,31 +548,47 @@ function chart(points){
   return svg;
 }
 
-function loadLive(prog,box,cb){
-  if(!SHEET_URL){ if(cb) cb(0); return; }
-  fetch(SHEET_URL+"?live=1&t="+Date.now()).then(x=>x.json()).then(list=>{
-    if(!Array.isArray(list)) return;
-    const mine=list.filter(x=>/^https:\/\//.test(x.u||"") && (!x.c || /^(সব|all)/i.test(x.c) || x.c.toLowerCase()===String(prog).toLowerCase())).slice(-3).reverse();
-    mine.forEach(x=>{
-      box.append(el("div",{class:"card",style:"border:2px solid #15803d"},el("b",{},"🎯 লাইভ ক্লাস (Kahoot)"),
-        x.w?el("div",{class:"note",style:"margin-top:4px"},"🕒 "+x.w):"",
-        x.n?el("div",{style:"margin-top:4px;white-space:pre-wrap"},x.n):"",
-        el("a",{class:"btn green",href:x.u,target:"_blank",rel:"noopener"},"▶ Kahoot ক্লাসে যোগ দাও")));
-    });
-    if(cb) cb(mine.length);
-  }).catch(()=>{ if(cb) cb(0); });
+/* লিংকের মেয়াদ: Live ট্যাবের সময়ের ঘরে [শেষ সময় সেকেন্ডে/ঘন্টা] থাকলে কাউন্টডাউন চলে, শেষ হলে লিংক আর দেখায় না */
+function examTime(w){ const m=/\[(\d{10})\/(\d+)\]/.exec(w||""); return m?{end:+m[1]*1000,h:+m[2]}:null; }
+function examLeft(t){ return Math.min(t.end-Date.now(),t.h*3600e3); }
+function leftTxt(ms){ const s=Math.max(0,Math.floor(ms/1000)); return Math.floor(s/3600)+" ঘন্টা "+Math.floor(s%3600/60)+" মিনিট "+s%60+" সেকেন্ড"; }
+function examTick(node,t,done,end){ const f=()=>{ const l=examLeft(t); if(l<=0){ clearInterval(iv); done(); return; } node.textContent=leftTxt(l)+(end||""); }; const iv=setInterval(()=>{ if(!node.isConnected){ clearInterval(iv); return; } f(); },1000); f(); }
+function liveList(prog){
+  if(!SHEET_URL) return Promise.resolve([]);
+  return fetch(SHEET_URL+"?live=1&t="+Date.now()).then(x=>x.json()).then(list=>!Array.isArray(list)?[]:list.filter(x=>/^https:\/\//.test(x.u||"") && (!x.c || /^(সব|all)/i.test(x.c) || x.c.toLowerCase()===String(prog).toLowerCase()))
+    .map(x=>({...x,t:examTime(x.w)})).filter(x=>!x.t||examLeft(x.t)>0).slice(-3).reverse());
+}
+/* Home-এর Online Exam বক্স। পরীক্ষা চালু থাকলে একই বক্সে তিন ধাপ: আইডি কপি, পরীক্ষা খোলা, নামের ঘরে আইডি। না থাকলে নিচে শুধু আইডির কার্ড। */
+function examBox(r){
+  const root=el("div",{id:"liveBox"}); let cls=r.p, no=0, last=0;
+  const face=(live,sub,go)=>el(go?"button":"div",{class:"oex"+(live?" live":""),style:"box-sizing:border-box",...(go?{type:"button",onclick:go}:{})},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1;min-width:0"},el("b",{},"Online Exam"),el("small",{},sub)),go?el("div",{style:"font-size:22px","aria-hidden":"true"},"⌄"):null);
+  const idle=t=>root.replaceChildren(face(false,t||"এখন কোনো পরীক্ষা চালু নেই। পরীক্ষা শুরু হলে এখানেই পাবে।"),idCard(r));
+  const step=(n,t,...k)=>el("li",{},el("i",{"aria-hidden":"true"},bnD(n)),el("div",{},el("b",{},t),...k));
+  const start=x=>{ const a=el("a",{class:"exgo",href:x.u,target:"_blank",rel:"noopener"},"▶ পরীক্ষা শুরু করো"), b=el("div",{class:"exone"},x.n?el("div",{class:"note"},x.n):null,a);
+    if(x.t){ const n=el("b",{}); b.append(el("div",{class:"exleft"},"⏳ আর ",n," বাকি")); setTimeout(()=>examTick(n,x.t,load),0); } return b; };
+  const paint=L=>{ if(!L.length){ idle(); return; }
+    const box=el("div",{class:"exbox"},el("ol",{},step(1,"তোমার স্টুডেন্ট আইডি কপি করো",idRow(r)),step(2,"পরীক্ষা খোলো",...L.map(start)),step(3,"নামের ঘরে শুধু আইডি দাও",el("div",{class:"note"},"“Your player identifier” লেখা ঘরে আইডিটা পেস্ট করে “OK, go!” চাপো।"),el("div",{class:"exwarn"},"⚠️ নাম লিখবে না, শুধু স্টুডেন্ট আইডি"))));
+    root.replaceChildren(el("div",{class:"exlive"},face(true,"🟢 পরীক্ষা চালু আছে। নিচের ৩ ধাপ দেখো",()=>box.querySelector(".exgo").scrollIntoView({behavior:"smooth",block:"center"})),box)); };
+  function load(){ const k=++no; last=Date.now(); liveList(cls).then(L=>{ if(k===no) paint(L); }).catch(()=>{ if(k===no&&!root.querySelector(".live")) idle(); }); }
+  idle("পরীক্ষার তথ্য দেখা হচ্ছে…"); load();
+  root.pick=c=>{ if(c===cls) return; cls=c; idle("পরীক্ষার তথ্য দেখা হচ্ছে…"); load(); };
+  root.fresh=()=>{ if(Date.now()-last>20000) load(); };
+  document.addEventListener("visibilitychange",function v(){ if(!root.isConnected){ document.removeEventListener("visibilitychange",v); return; } if(!document.hidden) root.fresh(); });
+  return root;
 }
 
 /* Kahoot-এর "Your player identifier" ঘরের জন্য: শুধু আইডি, এক চাপে কপি */
 function kahootId(r){ return String(r.id||"").trim(); }
 async function copyText(t){ try{ await navigator.clipboard.writeText(t); return true; }catch(_){}
   const a=el("textarea",{readonly:"",style:"position:fixed;top:0;left:0;opacity:0"}); a.value=t; document.body.append(a); a.select(); a.setSelectionRange(0,t.length); let ok=false; try{ ok=document.execCommand("copy"); }catch(_){} a.remove(); return ok; }
-function idCard(r){
+function idRow(r){
   const t=kahootId(r), nm=el("div",{style:"flex:1;min-width:0;font-weight:700;font-size:17px;overflow-wrap:anywhere;user-select:all;-webkit-user-select:all"},t);
   const b=el("button",{type:"button",class:"btn",style:"flex:none;width:auto;margin:0;min-height:46px;padding:8px 16px",onclick:async()=>{ const ok=await copyText(t); b.textContent=ok?"কপি হয়েছে ✓":"আইডিটা চেপে ধরে কপি করো"; clearTimeout(b.tm); b.tm=setTimeout(()=>{ b.textContent="কপি করো"; },4000); }},"কপি করো");
-  return el("div",{class:"card",id:"kidCard"},el("b",{},"🏷️ তোমার স্টুডেন্ট আইডি (Student ID)"),
-    el("div",{style:"display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 8px 8px 12px;border:2px dashed var(--gold);border-radius:12px"},nm,b),
-    el("div",{class:"note"},"Kahoot-এ এই স্টুডেন্ট আইডি লাগবে। আগে আইডিটা কপি করো, তারপর পরীক্ষা খোলো। “Your player identifier” লেখা ঘরে আইডিটা পেস্ট করে “OK, go!” চাপো। প্রতিবার এই আইডিটাই দেবে।"));
+  return el("div",{style:"display:flex;gap:10px;align-items:center;margin:8px 0;padding:8px 8px 8px 12px;border:2px dashed var(--gold);border-radius:12px"},nm,b);
+}
+function idCard(r){
+  return el("div",{class:"card",id:"kidCard"},el("b",{},"🏷️ তোমার স্টুডেন্ট আইডি (Student ID)"),idRow(r),
+    el("div",{class:"note"},"Kahoot পরীক্ষায় নামের ঘরে নাম নয়, শুধু এই আইডি দেবে।"));
 }
 function stuClsOk(it,prog){ return !it.c || String(it.c).toLowerCase()===String(prog).toLowerCase() || /^(সব|all)/i.test(it.c); }
 function emptyCard(icon,title,txt){ return el("div",{class:"card emp"},el("div",{class:"ei"},icon),el("b",{},title),el("div",{class:"note"},txt)); }
@@ -1035,10 +1056,8 @@ function renderPortal(r){
   { const hero=el("div",{class:"hero"},el("div",{class:"nm"},r.n),el("div",{class:"sm"},"Student ID: "+r.id+" · "+r.p+(r.j?" · ভর্তি: "+r.j:"")));
     if(G365KIDS.length>1){ hero.append(el("button",{type:"button",class:"btn ghost",style:"margin-top:10px;padding:6px 14px;min-height:36px;font-size:14px",onclick:()=>showKidPicker(G365KIDS,window.G365PH,true)},"🔄 অন্য সন্তান ("+bnD(G365KIDS.length)+" জন)")); }
     top.push(hero); }
-  const oex=el("button",{class:"oex",type:"button"},el("div",{class:"oi"},"🎯"),el("div",{style:"flex:1"},el("b",{},"Online Exam"),el("small",{},"পরীক্ষার তথ্য দেখা হচ্ছে…")),el("div",{style:"font-size:22px"},"›"));
-  const lv=el("div",{id:"liveBox"});
-  loadLive(r.p,lv,n=>{ const sm=oex.querySelector("small"); if(n>0){ oex.classList.add("live"); sm.textContent="🟢 এখন চালু আছে, নিচে যোগ দাও"; oex.onclick=()=>lv.scrollIntoView({behavior:"smooth",block:"center"}); } else { sm.textContent="এখন কোনো অনলাইন পরীক্ষা চালু নেই"; oex.onclick=()=>{ sm.textContent="পরীক্ষা শুরু হলে এখানেই লিংক আসবে। আপডেটের জন্য আসতে থাকো।"; }; } });
-  const home=el("div",{id:"stHome"},top,oex,idCard(r),lv);
+  const lv=examBox(r);
+  const home=el("div",{id:"stHome"},top,lv);
   if(r.up&&r.up.length){ const c=el("div",{class:"card"},el("b",{},"📢 নতুন আপডেট")); r.up.slice(0,8).forEach(u=>c.append(el("div",{class:"upd"},el("div",{class:"d"},fmtD(u.d)+(u.p?" · "+u.p:"")),el("div",{style:"white-space:pre-wrap"},u.t)))); home.append(c); }
   if(last){
     let imp=null;
@@ -1070,10 +1089,10 @@ function renderPortal(r){
   const old=document.getElementById("snav"); if(old) old.remove();
   const items=[["home","🏠","Home"],["cls","📁","Class"],["note","📝","My Note"],["prop","🏆","My Property"],["prac","🧪","Offline Practical"]];
   const nav=el("nav",{class:"snav",id:"snav"}); const btns={};
-  const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
+  const sel=k=>{ Object.keys(panes).forEach(x=>panes[x].hidden=x!==k); Object.keys(btns).forEach(x=>btns[x].classList.toggle("on",x===k)); if(k!=="cls") anStop(); if(k==="home") lv.fresh(); CTXON=k==="cls"; ctxPaint(); window.scrollTo(0,0); if(k==="cls"){ const bp=panes.cls.firstChild; if(bp&&bp.goLast) bp.goLast(); } };
   items.forEach(([k,ic,t])=>{ btns[k]=el("button",{type:"button",onclick:()=>sel(k)},el("span",{},ic),t); nav.append(btns[k]); });
   document.body.append(nav); document.body.classList.add("hasnav"); nav.hidden=$("portalView").hidden;
-  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
+  { const dp=panes.cls.firstChild; if(dp&&dp.picker){ const hero=home.querySelector(".hero"), sm=hero.querySelector(".sm"); hero.after(dp.picker); dp.onpick=k=>{ lv.pick(k); sm.textContent="Student ID: "+r.id+" · "+k; sel("cls"); }; dp.onhome=()=>sel("home"); } }
   sel("home");
   $("pLogin").hidden=true; v.hidden=false; window.scrollTo(0,0);
 }
